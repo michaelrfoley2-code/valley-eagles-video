@@ -186,6 +186,50 @@
         "#7",
         "#66"
       ]
+    },
+    {
+      "id": "20261205-roc-2",
+      "game": "2026-12-05-roc",
+      "type": "against",
+      "title": "Learning moment: two go, three hold, and protect the puck under pressure",
+      "order": 2,
+      "video": "videos/ROC_Goal_2.mp4",
+      "keyMoment": null,
+      "concepts": [
+        "Offensive Spacing",
+        "Puck Protection",
+        "Neutral Zone Play",
+        "Transition",
+        "Defensive Zone Play"
+      ],
+      "status": "approved",
+      "breakdown": "It starts well: we get a scoring chance at the Rochester net and work hard for it. But our forwards bunch up and all end up below the puck, so nobody is high to support. The puck comes out to the neutral zone, and with pressure coming through the middle, our defenseman tries a pass across to his partner. That pass goes right into the pressure, Rochester takes it, and they go the other way to score.",
+      "didWell": [
+        "We create a real scoring chance and work hard at the Rochester net.",
+        "Our players compete and keep battling all the way back to our crease."
+      ],
+      "learn": [
+        "Spacing: two go, three hold. When all our forwards are below the puck, nobody is high to support or defend if the puck turns over.",
+        "Under pressure from the middle, don't pass across the middle. Make an escape turn toward the wall and use the wall to protect the puck.",
+        "If the pressure is too close, chip it up the wall. A safe play beats a turnover in the middle."
+      ],
+      "think": [
+        {
+          "q": "The pressure is coming through the middle of the ice. Where is the safest place to move the puck?",
+          "a": "Toward the wall, away from the pressure. An escape turn to the boards lets you protect the puck with your body and the wall. If there's no time, chip it up the wall."
+        },
+        {
+          "q": "Why does it matter if all of our forwards are below the puck?",
+          "a": "Nobody is high to support the D or stop a counterattack. Two go and three hold keeps us safe and still lets us attack."
+        }
+      ],
+      "takeaway": "Under pressure in the middle: escape turn to the wall and protect it, or chip it out. Never force a pass across the middle.",
+      "when": "2nd period, 8:20",
+      "system": {
+        "name": "2-3 OZone Forecheck",
+        "rule": "Rule 2: Two go, three hold.",
+        "note": "In their zone, two forwards attack the puck while F3 and the D hold the line and protect the middle. That keeps someone high, so if they win it, we're already in position."
+      }
     }
   ]
 }
