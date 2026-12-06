@@ -31,7 +31,7 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:
 .brand{display:flex;flex-direction:column;margin-right:auto}
 .brand b{font:800 22px/1 "Saira Condensed",sans-serif;letter-spacing:.02em}
 .brand small{color:var(--gold);font-size:13px}
-nav{display:flex;gap:6px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
 nav a[aria-current=page]{background:var(--gold);color:#111}
 #coachbar{display:none;background:var(--gold);color:#111;font-weight:600;font-size:14px;padding:8px 0}
@@ -41,7 +41,7 @@ nav .coachonly{display:none}body.coach nav .coachonly{display:flex}
 <header><div class="wrap">
   <img class="crest" src="logo.png" alt="Valley Eagles logo">
   <div class="brand"><b>VALLEY EAGLES</b><small>13U AA · 2013 · 2026–27 Video Center</small></div>
-  <nav><a href="#" data-nav="home">Home</a><a href="#library" data-nav="library">Library</a><a href="#plus-minus" data-nav="pm" class="coachonly">+/−</a></nav>
+  <nav><a href="#" data-nav="home">Home</a><a href="#library" data-nav="library">Library</a><a href="#full-games" data-nav="games">Full Games</a><a href="#plus-minus" data-nav="pm" class="coachonly">+/−</a></nav>
 </div></header>
 <div id="coachbar"><div class="wrap">Coach view — drafts are showing. Players only see clips marked approved.</div></div>
 
@@ -124,6 +124,8 @@ const navSet=n=>document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset
 
 const fullGames=()=>{const gs=D.games.filter(g=>g.fullGame?.url).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   return gs.length?`<section class="sec"><h2>Full games</h2><div class="grid">${gs.map(g=>`<div class="card game"><div class="b"><span class="badge for" style="align-self:flex-start">Full game</span><h3>vs ${esc(g.opponent)}</h3><div class="meta">${esc(fmtDate(g.date))} · ${esc(g.event||'')}${g.result?` · ${esc(g.result)}`:''}</div><a class="btn" href="${esc(g.fullGame.url)}" target="_blank" rel="noopener">Watch full game ↗</a><small class="meta">Opens ${esc(g.fullGame.source||'the game film')} in a new tab</small></div></div>`).join('')}</div></section>`:''};
+function gamesPage(){navSet('games');const g=fullGames();
+  app.innerHTML=g?g.replace('<section class="sec"><h2>Full games</h2>','<section><h1 style="font-size:clamp(32px,4vw,44px);margin-bottom:16px">Full games</h1>'):'<div class="panel empty"><h2>No full games posted yet</h2><p>Check back after the next game.</p></div>'}
 function home(){
   navSet('home');const v=visible();const f=D.featuredConcept;
   if(!v.length){app.innerHTML=`<div class="panel empty"><h2>New highlights are on the way</h2><p>Your coaches are reviewing the latest game. Check back soon.</p></div>`+fullGames();return}
@@ -196,7 +198,7 @@ function pm(){
 }
 
 function route(){if(!D)return;const h=location.hash.slice(1);
-  if(h.startsWith('clip-'))clip(h.slice(5));else if(h==='plus-minus'&&coach)pm();else if(h==='library')library();else home();window.scrollTo(0,0)}
+  if(h.startsWith('clip-'))clip(h.slice(5));else if(h==='plus-minus'&&coach)pm();else if(h==='library')library();else if(h==='full-games')gamesPage();else home();window.scrollTo(0,0)}
 document.getElementById('coachToggle').addEventListener('click',()=>{setCoach(!coach);route()});
 setCoach(coach);
 window.addEventListener('hashchange',route);
