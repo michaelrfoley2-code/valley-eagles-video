@@ -17,5 +17,62 @@
       "result": "Rochester 4, Valley 3"
     }
   ],
-  "clips": []
+  "clips": [
+    {
+      "id": "20261205-val-1",
+      "game": "2026-12-05-roc",
+      "type": "for",
+      "title": "Win it low, skate it out, D joins the rush",
+      "order": 1,
+      "scorer": "#72",
+      "video": "videos/Valley_Goal_1.mp4",
+      "keyMoment": {
+        "t": 21,
+        "label": "Finish at the net (approx.)"
+      },
+      "concepts": [
+        "Defensive Zone Play",
+        "Puck Support",
+        "Puck Retrievals",
+        "Breakouts",
+        "Transition",
+        "Moving Without the Puck"
+      ],
+      "status": "approved",
+      "breakdown": "Rochester has the puck low in our zone. #19 comes down to support our defense and wins the puck. #81 picks it up and skates it out of the zone, and #72, one of our defensemen, jumps up to join the rush. We leave our zone with speed and numbers, and #72 finishes from #81.",
+      "didWell": [
+        "#19 plays Support Man: second quick down low, and wins the puck for us.",
+        "#81 skates the puck out with control instead of just throwing it away, which turns defense into offense.",
+        "#72 reads the play and joins the rush from the back end. A defenseman jumping up gives us an extra attacker.",
+        "We leave the zone with speed together, so we arrive at the Rochester net in numbers."
+      ],
+      "think": [
+        {
+          "q": "Why does it matter that #19 came down low to help the defense?",
+          "a": "It makes it 2-on-1 on the puck in our corner. We win more battles when a forward supports the D, and the turnover starts our breakout."
+        },
+        {
+          "q": "When is a good time for a defenseman to join the rush?",
+          "a": "When we have clean possession moving up ice, there's speed in the play, and a forward or partner can cover behind. Joining then adds an attacker without leaving us exposed."
+        }
+      ],
+      "takeaway": "Support Man: be second quick and win it. Once we have it: head up, attack, and D, activate when the play has speed.",
+      "when": "2nd period, 13:19",
+      "assists": [
+        "#81"
+      ],
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 3: Second man wins it. Rule 5: Win it → attack.",
+        "note": "#19 is our Support Man: second quick, wins the loose puck. Then it's Win It → Head Up → Attack. #81 skates it out and #72 activates from the D. That's our five-man game: defensemen can activate, forwards fill."
+      },
+      "onIce": [
+        "#72",
+        "#19",
+        "#81",
+        "#3",
+        "#71"
+      ]
+    }
+  ]
 }
