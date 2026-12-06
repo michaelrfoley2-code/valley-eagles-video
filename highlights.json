@@ -31,6 +31,7 @@
       "date": "2026-11-22",
       "opponent": "Philadelphia Blazers",
       "event": "AHF",
+      "result": "Blazers 5, Valley 3",
       "fullGame": {
         "url": "https://benchiq.hockey/gf/7358afbbd9964f419d1a525e59ee2db0",
         "source": "BenchIQ"
@@ -368,6 +369,52 @@
         "name": "Trench D-Zone",
         "rule": "Rule 1: Protect the middle. Net Man: protect the house.",
         "note": "The Net Man stays near the net, takes away the most dangerous player, and is the communicator and stabilizer. Five players, one unit: protect, pressure, outnumber. But someone always protects the house."
+      }
+    },
+    {
+      "id": "20261122-val-1",
+      "type": "for",
+      "order": 1,
+      "title": "Win the draw, retrieve, read it, and put it to the net",
+      "video": "videos/2026-11-22_PHI_Valley_Goal_1.mp4",
+      "when": "1st period, 13:50 left",
+      "keyMoment": {
+        "t": 20,
+        "label": "Goal at the net (approx.)"
+      },
+      "concepts": [
+        "Offensive Zone Play",
+        "Puck Retrievals",
+        "Net-Front Presence",
+        "Shooting and Scoring",
+        "Rebounds and Secondary Opportunities"
+      ],
+      "breakdown": "We win the offensive-zone faceoff and get a shot on net with players in front. The puck goes to the corner and #38 retrieves it. The Blazers take away the pass up the wall to our D, so #38 reads it and puts the puck in front instead. It takes a lucky bounce and goes in. Even without the bounce, we had two players at the net, one of them open at the back door.",
+      "didWell": [
+        "We win the faceoff and get the puck to the net right away.",
+        "#38 wins the puck retrieval in the corner.",
+        "#38 reads the play: when the wall pass is taken away, he goes to the next option and puts it in front.",
+        "We have two players at the net, including one open at the back door, so this was a good chance even without the bounce."
+      ],
+      "think": [
+        {
+          "q": "The Blazers took away the pass up the wall. What else could #38 do?",
+          "a": "Find the next option. Here it's the front of the net, where we have two players. A puck to the net area with bodies there creates chances, even off a bounce."
+        },
+        {
+          "q": "Why do we call the back-door player a big deal even though he didn't score?",
+          "a": "An open player at the back door is one of the best chances in hockey. If the puck had come across, it's an easy finish. Being there is the habit we want, every time."
+        }
+      ],
+      "takeaway": "Win your retrieval, get your head up, and if the wall is taken away, put it to the net. Off the puck: get to the net and find the back door.",
+      "game": "2026-11-22-phi",
+      "status": "approved",
+      "scorer": "#38",
+      "assists": [],
+      "system": {
+        "name": "2-3 OZone Forecheck",
+        "rule": "Rule 4: Loose puck = reset. Rule 3: Possession = five attack.",
+        "note": "When the puck goes to the corner, the closest player goes and wins it. Then head up, read your options, and attack the net. Our players go to the net for rebounds, exactly where they should be."
       }
     }
   ]
