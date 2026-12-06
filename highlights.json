@@ -129,6 +129,63 @@
         "#13",
         "#96"
       ]
+    },
+    {
+      "id": "20261205-val-3",
+      "game": "2026-12-05-roc",
+      "type": "for",
+      "title": "Move it with purpose: wide pass, hustle, drive the net",
+      "order": 3,
+      "scorer": "#11",
+      "video": "videos/Valley_Goal_3.mp4",
+      "keyMoment": {
+        "t": 20,
+        "label": "Crease scramble (approx.)"
+      },
+      "concepts": [
+        "Breakouts",
+        "Zone Exits",
+        "Passing and Receiving",
+        "Transition",
+        "Moving Without the Puck",
+        "Net-Front Presence"
+      ],
+      "status": "approved",
+      "breakdown": "This one starts in our defensive zone. Instead of throwing the puck up the boards, #7 makes a smart pass wide to #19. #19 hustles to get to the puck and carries the attack up ice. #11 skates hard alongside as the net driver and goes straight to the Rochester net, where #19 finds him for the goal. Another hard-work goal that starts with moving the puck with purpose.",
+      "didWell": [
+        "#7 moves the puck with purpose. A pass wide to a teammate instead of a blind chip up the boards keeps possession.",
+        "#19 hustles to the puck and turns a breakout pass into a rush.",
+        "#11 is the net driver: skates hard with #19 the whole way and takes the puck to the net.",
+        "Hard work from all three. The goal comes from effort and smart decisions, not luck."
+      ],
+      "think": [
+        {
+          "q": "Why is a pass to a teammate better than throwing the puck up the boards?",
+          "a": "Throwing it up the boards usually gives the puck back to the other team. A good pass keeps possession, and with the puck we can attack right away."
+        },
+        {
+          "q": "What is the net driver's job on a rush?",
+          "a": "Skate hard to the net. It pushes the defense back, gives the puck carrier a target, and puts you in position for a pass or a rebound."
+        }
+      ],
+      "takeaway": "Breakouts this week: head up, find the open teammate, and move it with purpose. Off the puck, be the net driver and skate hard to the net.",
+      "when": "3rd period, 11:13",
+      "assists": [
+        "#19",
+        "#7"
+      ],
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 5: Win it → attack.",
+        "note": "Win It → Head Up → Attack. #7 gets his head up and finds an option instead of just clearing it. Then it's a first wave going together: #19 with the puck, #11 driving the net. Transition fast, create offense."
+      },
+      "onIce": [
+        "#11",
+        "#19",
+        "#72",
+        "#7",
+        "#66"
+      ]
     }
   ]
 }
