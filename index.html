@@ -166,6 +166,7 @@ function clip(id){
   ${c.system?`<div class="block"><h2>Connect to our system</h2><div class="sys"><b>${esc(c.system.name)}</b><div class="rule">${esc(c.system.rule)}</div>${esc(c.system.note)}</div></div>`:''}
   <div class="block"><h2>Think about it</h2>${c.think.map(t=>`<div class="q"><p>${esc(t.q)}</p><button class="btn ghost" data-act="reveal">Show coach's answer</button><div class="a">${esc(t.a)}</div></div>`).join('')}</div>
   <div class="block"><h2>Take it to the ice</h2><div class="take">${esc(c.takeaway)}</div></div>
+  ${coach&&c.coachNotes?`<div class="block confirm"><b>Coach only:</b> ${esc(c.coachNotes)}</div>`:''}
   ${coach&&c.coachToConfirm?.length?`<div class="block confirm"><b>Coach to confirm before approving:</b><ul>${c.coachToConfirm.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   </div></div>`;
   const vid=document.getElementById('vid');
