@@ -423,6 +423,49 @@
         "#66",
         "#72"
       ]
+    },
+    {
+      "id": "20261122-phi-2",
+      "type": "against",
+      "order": 2,
+      "title": "Learning moment: short-handed off the faceoff, gap up and keep them wide",
+      "video": "videos/2026-11-22_PHI_Blazer_Goal_2.mp4",
+      "when": "2nd period, 15:52 left (Blazers power play, 8 seconds in)",
+      "keyMoment": null,
+      "concepts": [
+        "Special Teams",
+        "Gap Control",
+        "Neutral Zone Play",
+        "Goaltending"
+      ],
+      "breakdown": "We start the second period short-handed. The Blazers win the opening faceoff and carry the puck straight at us. Our killers don't close the gap or push them wide, so the Blazers get a shot from far out, and it goes in just 8 seconds into the period.",
+      "didWell": [
+        "We're set and ready for the faceoff, even though we start the period a man down.",
+        "Our players are skating back to defend the rush."
+      ],
+      "learn": [
+        "Even a man down, gap up. Close the space so the puck carrier can't come at us with speed.",
+        "Be a little more conservative on the PK, but always force them wide. No middle.",
+        "Goalies: check your angles and challenge a shooter from that far out. Come out to cut down the angle and make the net look small."
+      ],
+      "think": [
+        {
+          "q": "We're a man down. Why should we still gap up instead of backing off?",
+          "a": "Backing off gives the puck carrier speed and time to pick a spot. A good gap still lets us be careful, but it pushes them wide and takes away the shot from the middle."
+        },
+        {
+          "q": "Goalies: why come out to challenge a shooter who's far away?",
+          "a": "Coming out cuts down the angle so there's less net to shoot at. From far out, a goalie who's square and challenging should see it and stop it."
+        }
+      ],
+      "takeaway": "Short-handed off a faceoff: gap up, force them wide, no middle. Goalies: square up and challenge from the top.",
+      "game": "2026-11-22-phi",
+      "status": "approved",
+      "system": {
+        "name": "PK Forecheck",
+        "rule": "Pressure → Box → Outside → Stack. Rule 1: No middle.",
+        "note": "Without the puck on the penalty kill: make them uncomfortable, protect the middle, force them wide, and take away the blue line. Gap up and push the puck carrier outside. Stay connected, but don't give them a free lane through the middle."
+      }
     }
   ]
 }
