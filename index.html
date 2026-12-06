@@ -36,11 +36,12 @@ nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;m
 nav a[aria-current=page]{background:var(--gold);color:#111}
 #coachbar{display:none;background:var(--gold);color:#111;font-weight:600;font-size:14px;padding:8px 0}
 body.coach #coachbar{display:block}
+nav .coachonly{display:none}body.coach nav .coachonly{display:flex}
 </style>
 <header><div class="wrap">
   <svg class="crest" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 1 38 7v14c0 11-8 18-18 22C10 39 2 32 2 21V7z" fill="#f1b821"/><path d="M20 5 34 10v11c0 9-6 14-14 18C12 35 6 30 6 21V10z" fill="#0b0b0b"/><text x="20" y="27" text-anchor="middle" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="15" fill="#fff">VE</text></svg>
   <div class="brand"><b>VALLEY EAGLES</b><small>13U AA · 2013 · 2026–27 Video Center</small></div>
-  <nav><a href="#" data-nav="home">Home</a><a href="#library" data-nav="library">Library</a></nav>
+  <nav><a href="#" data-nav="home">Home</a><a href="#library" data-nav="library">Library</a><a href="#plus-minus" data-nav="pm" class="coachonly">+/−</a></nav>
 </div></header>
 <div id="coachbar"><div class="wrap">Coach view — drafts are showing. Players only see clips marked approved.</div></div>
 
@@ -75,6 +76,8 @@ main{padding:clamp(20px,3vw,40px) 0 48px}
 
 <style>
 .filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 12px}}
+.scroll{overflow-x:auto}
 @media(max-width:800px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}}
 .filters input,.filters select{font:16px Barlow,sans-serif;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
 .review{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
@@ -92,6 +95,10 @@ main{padding:clamp(20px,3vw,40px) 0 48px}
 .take{background:var(--blk);color:#fff;border-radius:12px;padding:16px 18px;border-left:6px solid var(--gold);font-size:18px}
 .confirm{border:2px dashed #c62828;border-radius:12px;padding:12px 16px;font-size:15px}
 .confirm b{color:#c62828}
+.pm{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+.pm th,.pm td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}.pm td.n,.pm th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:#1b8a3a;font-weight:700}.neg{color:#c62828;font-weight:700}
+.warn{background:light-dark(#fff4d6,#2a2412);border:1px solid var(--gold);border-radius:12px;padding:12px 16px;margin:0 0 16px}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 footer button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:8px 12px;min-height:44px}
@@ -110,6 +117,7 @@ const game=id=>D.games.find(g=>g.id===id)||{};
 const visible=()=>D.clips.filter(c=>coach||c.status==='approved').sort((a,b)=>b.game.localeCompare(a.game)||(a.type===b.type?a.order-b.order:a.type==='for'?-1:1));
 const badge=c=>(c.status==='draft'?'<span class="badge">DRAFT</span> ':'')+(c.type==='for'?'<span class="badge for">Valley goal</span>':'<span class="badge ag">Learning moment</span>');
 const card=c=>{const g=game(c.game);return `<a class="card" href="#clip-${esc(c.id)}"><video class="thumb" src="${esc(c.video)}#t=2" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><div class="b"><div>${badge(c)}</div><h3>${esc(c.title)}</h3><div class="meta">${esc(fmtDate(g.date))} · vs ${esc(g.opponent)}</div><div class="tags">${c.concepts.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div></a>`};
+const onIce=c=>{if(c.onIce)return c.onIce;const e=(game(c.game).events||[]).find(x=>x.clip===c.id);return e?e.onIce:[]};
 const navSet=n=>document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 
 function home(){
@@ -152,6 +160,7 @@ function clip(id){
   <div><div>${badge(c)}</div><h1>${esc(c.title)}</h1><div class="meta">${esc(fmtDate(g.date))} · vs ${esc(g.opponent)} · ${esc(g.event)}${c.when?` · ${esc(c.when)}`:''}</div>${good&&c.scorer?`<p style="margin:8px 0 0;font-weight:600">Goal: ${esc(c.scorer)}${c.assists?.length?` · Assist: ${c.assists.map(esc).join(', ')}`:' · Unassisted'}</p>`:''}
   <div class="tags" style="margin-top:10px">${c.concepts.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
   <div class="block"><h2>What we did well</h2><ul>${c.didWell.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  ${good&&onIce(c).length?`<p style="margin:10px 0 0"><b>On the ice:</b> ${onIce(c).map(esc).join(', ')}</p>`:''}
   ${c.learn?`<div class="block"><h2>What we can learn</h2><ul>${c.learn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   <div class="block"><h2>Think about it</h2>${c.think.map(t=>`<div class="q"><p>${esc(t.q)}</p><button class="btn ghost" data-act="reveal">Show coach's answer</button><div class="a">${esc(t.a)}</div></div>`).join('')}</div>
   <div class="block"><h2>Take it to the ice</h2><div class="take">${esc(c.takeaway)}</div></div>
@@ -166,8 +175,22 @@ function clip(id){
   }));
 }
 
+function pm(){
+  navSet('pm');const rows={};let missing=0,counted=0;const games=[...D.games].sort((a,b)=>b.date.localeCompare(a.date));
+  const counts=e=>e.type==='for'?(e.strength!=='PP'):(e.strength!=='SH');
+  for(const g of games)for(const e of g.events||[]){if(!e.onIce.length){missing++;continue}if(!counts(e))continue;counted++;
+    for(const p of e.onIce){const r=rows[p]||(rows[p]={p,plus:0,minus:0,games:new Set()});r.games.add(g.id);if(e.type==='for')r.plus++;else r.minus++}}
+  const list=Object.values(rows).sort((a,b)=>parseInt(a.p.replace(/\D/g,''))-parseInt(b.p.replace(/\D/g,'')));
+  const sg=n=>n>0?`<span class="pos">+${n}</span>`:n<0?`<span class="neg">${n}</span>`:'0';
+  app.innerHTML=`<h1 style="font-size:clamp(32px,4vw,44px);margin-bottom:6px">Plus/minus</h1><p class="meta" style="margin:0 0 16px">Coach only. Never shown on the public site. ${esc(D.plusMinusRules||'')}</p>
+  ${missing?`<div class="warn"><b>${missing} goal${missing>1?'s':''} still need the on-ice skaters.</b> Send the five Valley skaters for each and they'll be added.</div>`:''}
+  ${list.length?`<div class="scroll"><table class="pm"><thead><tr><th>Player</th><th class="n">GP</th><th class="n">+</th><th class="n">−</th><th class="n">+/−</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.p)}</td><td class="n">${r.games.size}</td><td class="n">${r.plus}</td><td class="n">${r.minus}</td><td class="n">${sg(r.plus-r.minus)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No on-ice data yet.</p>'}
+  <section class="sec"><h2>By game</h2>${games.map(g=>`<div class="panel" style="margin-bottom:12px"><h3 style="font-size:22px">${esc(fmtDate(g.date))} vs ${esc(g.opponent)}${g.result?` · ${esc(g.result)}`:''}</h3>
+  <table class="pm stack" style="margin-top:8px"><thead><tr><th>Goal</th><th>Time</th><th>Strength</th><th>On ice</th></tr></thead><tbody>${(g.events||[]).map(e=>`<tr><td>${e.type==='for'?'Valley':esc(g.opponent)}</td><td>P${e.period} ${esc(e.time)}</td><td>${esc(e.strength)}</td><td>${e.onIce.length?e.onIce.map(esc).join(', '):'<span class="neg">needed</span>'}</td></tr>`).join('')}</tbody></table></div>`).join('')}</section>`;
+}
+
 function route(){if(!D)return;const h=location.hash.slice(1);
-  if(h.startsWith('clip-'))clip(h.slice(5));else if(h==='library')library();else home();window.scrollTo(0,0)}
+  if(h.startsWith('clip-'))clip(h.slice(5));else if(h==='plus-minus'&&coach)pm();else if(h==='library')library();else home();window.scrollTo(0,0)}
 document.getElementById('coachToggle').addEventListener('click',()=>{setCoach(!coach);route()});
 setCoach(coach);
 window.addEventListener('hashchange',route);

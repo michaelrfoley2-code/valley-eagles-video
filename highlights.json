@@ -7,14 +7,15 @@
     "name": "Net-Front Presence",
     "why": "All three of our goals against Rochester finished at the top of the crease. Pucks that get to the net are dangerous when we have bodies there to find the loose puck."
   },
+  "publicSite": true,
   "games": [
     {
       "id": "2026-12-05-roc",
       "date": "2026-12-05",
       "opponent": "Rochester",
-      "event": "Regular season game"
+      "event": "Regular season game",
+      "result": "Rochester 4, Valley 3"
     }
   ],
-  "publicSite": true,
   "clips": []
 }
