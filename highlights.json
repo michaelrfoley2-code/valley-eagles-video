@@ -425,6 +425,52 @@
       ]
     },
     {
+      "id": "20261122-phi-1",
+      "type": "against",
+      "order": 1,
+      "title": "Learning moment: penalty kill, good structure, but react on time",
+      "video": "videos/2026-11-22_PHI_Blazer_Goal_1.mp4",
+      "when": "1st period, 11:35 left (Blazers power play)",
+      "keyMoment": null,
+      "concepts": [
+        "Special Teams",
+        "Defensive Zone Play",
+        "Gap Control",
+        "Communication",
+        "Goaltending"
+      ],
+      "breakdown": "We're a man down. Our penalty kill has good structure, but we're packed in too tight around our net. A Blazers player makes a move toward the net and we stay flat-footed, then react late. Our top forward steps out to challenge, when it should have been the low defenseman, and the shot from out high goes in.",
+      "didWell": [
+        "Good penalty-kill structure: we're in our shape and protecting the house.",
+        "Everyone is working to defend as a unit."
+      ],
+      "learn": [
+        "Don't pack in too tight. Keep enough space in the box to get to shooters.",
+        "Stay on your toes. When the puck carrier moves toward the net, react right away instead of standing flat-footed.",
+        "Know who challenges: the low D steps up to the shooter, and the top forward stays in his lane.",
+        "Active sticks: keep your stick on the ice and in the shooting and passing lanes, so even when you're a step late, your stick takes something away.",
+        "Goalies: challenge the shooter and focus on the angle. On a shot from that far out, be at the top of your blue paint."
+      ],
+      "think": [
+        {
+          "q": "Why is being packed in too tight a problem on the penalty kill?",
+          "a": "It leaves shooters wide open with time. A good box protects the middle but is still spread enough for a player to step out and take away the shot."
+        },
+        {
+          "q": "Goalies: where should you be for a shot from out near the blue line?",
+          "a": "Square to the shooter at the top of your crease (the end of the blue paint). That cuts down the angle so you see it and stop it."
+        }
+      ],
+      "takeaway": "PK: keep the box, don't get bunched, stay on your toes, and keep sticks active in the lanes. Low D challenges the shooter. Goalies: top of the blue on long shots.",
+      "game": "2026-11-22-phi",
+      "status": "approved",
+      "system": {
+        "name": "PK Forecheck",
+        "rule": "Box. Rule 2: Don't chase. Rule 3: Stay connected.",
+        "note": "On the PK we keep our box and stay connected, but connected doesn't mean bunched up. Keep the box wide enough to reach shooters, and know whose job it is to step out so the right player challenges."
+      }
+    },
+    {
       "id": "20261122-phi-2",
       "type": "against",
       "order": 2,
