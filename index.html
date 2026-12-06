@@ -65,6 +65,7 @@ main{padding:clamp(20px,3vw,40px) 0 48px}
 .card .thumb{pointer-events:none;width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
 .card .b{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px}
 .card h3{font-size:22px}
+.card.game .btn{margin-top:6px;align-self:flex-start}
 .meta{color:var(--mute);font-size:14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:light-dark(#f3ead2,#2a2412);color:var(--goldink)}
@@ -121,16 +122,18 @@ const card=c=>{const g=game(c.game);return `<a class="card" href="#clip-${esc(c.
 const onIce=c=>{if(c.onIce)return c.onIce;const e=(game(c.game).events||[]).find(x=>x.clip===c.id);return e?e.onIce:[]};
 const navSet=n=>document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 
+const fullGames=()=>{const gs=D.games.filter(g=>g.fullGame?.url).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  return gs.length?`<section class="sec"><h2>Full games</h2><div class="grid">${gs.map(g=>`<div class="card game"><div class="b"><span class="badge for" style="align-self:flex-start">Full game</span><h3>vs ${esc(g.opponent)}</h3><div class="meta">${esc(fmtDate(g.date))} · ${esc(g.event||'')}${g.result?` · ${esc(g.result)}`:''}</div><a class="btn" href="${esc(g.fullGame.url)}" target="_blank" rel="noopener">Watch full game ↗</a><small class="meta">Opens ${esc(g.fullGame.source||'the game film')} in a new tab</small></div></div>`).join('')}</div></section>`:''};
 function home(){
   navSet('home');const v=visible();const f=D.featuredConcept;
-  if(!v.length){app.innerHTML=`<div class="panel empty"><h2>New highlights are on the way</h2><p>Your coaches are reviewing the latest game. Check back soon.</p></div>`;return}
+  if(!v.length){app.innerHTML=`<div class="panel empty"><h2>New highlights are on the way</h2><p>Your coaches are reviewing the latest game. Check back soon.</p></div>`+fullGames();return}
   const top=v.find(c=>c.type==='for')||v[0];const g=game(top.game);
   app.innerHTML=`<section class="hero"><div><div class="player"><video src="${esc(top.video)}#t=1" controls playsinline preload="metadata"></video></div></div>
   <div><p class="kicker">Latest · ${esc(fmtDate(g.date))} vs ${esc(g.opponent)}</p><h1>${esc(top.title)}</h1><p>${esc(top.breakdown.split('. ')[0])}.</p>
   <a class="btn" href="#clip-${esc(top.id)}">Open the full review</a>
   <div class="concept"><h3>Featured concept: ${esc(f.name)}</h3><p style="margin:0">${esc(f.why)}</p></div></div></section>
   <section class="sec"><h2>Recently added</h2><div class="grid">${v.slice(0,6).map(card).join('')}</div>
-  <p style="margin-top:18px"><a class="btn ghost" href="#library">See the whole library</a></p></section>`;
+  <p style="margin-top:18px"><a class="btn ghost" href="#library">See the whole library</a></p></section>`+fullGames();
 }
 
 function library(){
@@ -156,7 +159,7 @@ function clip(id){
   const g=game(c.game);const good=c.type==='for';
   app.innerHTML=`<p><a href="#library">← Library</a></p><div class="review"><div>
   <div class="player"><video id="vid" src="${esc(c.video)}#t=1" controls playsinline preload="metadata"></video></div>
-  <div class="ctrl"><button class="btn ghost" data-act="back">⟲ Back 5 sec</button><button class="btn ghost" data-act="slow">Slow-mo: off</button>${c.keyMoment?`<button class="btn" data-act="key">Jump to: ${esc(c.keyMoment.label)}</button>`:''}<a class="btn ghost" href="${esc(c.video)}" target="_blank" rel="noopener">Open video</a></div>
+  <div class="ctrl"><button class="btn ghost" data-act="back">⟲ Back 5 sec</button><button class="btn ghost" data-act="slow">Slow-mo: off</button>${c.keyMoment?`<button class="btn" data-act="key">Jump to: ${esc(c.keyMoment.label)}</button>`:''}<a class="btn ghost" href="${esc(c.video)}" target="_blank" rel="noopener">Open video</a>${g.fullGame?.url?`<a class="btn ghost" href="${esc(g.fullGame.url)}" target="_blank" rel="noopener">Full game ↗</a>`:''}</div>
   <div class="block"><h2>Watch the play</h2><p style="margin:0">${esc(c.breakdown)}</p></div></div>
   <div><div>${badge(c)}</div><h1>${esc(c.title)}</h1><div class="meta">${esc(fmtDate(g.date))} · vs ${esc(g.opponent)} · ${esc(g.event)}${c.when?` · ${esc(c.when)}`:''}</div>${good&&c.scorer?`<p style="margin:8px 0 0;font-weight:600">Goal: ${esc(c.scorer)}${c.assists?.length?` · Assist: ${c.assists.map(esc).join(', ')}`:' · Unassisted'}</p>`:''}
   <div class="tags" style="margin-top:10px">${c.concepts.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
