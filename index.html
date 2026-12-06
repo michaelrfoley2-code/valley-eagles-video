@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valley Eagles Video Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: locker-room whiteboard — direct, encouraging, built for 12–13 year olds
+   IDEA: the team's video room — a game sheet + film reel, one clip at a time
+   PICTURE: the latest clip, big and playable, on the first screen
+   COLOUR/TYPE: team black, varsity gold, white; Saira Condensed + Barlow
+   LAYOUT: one column on phones; grid of clip cards; review page stacks video then sections */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#0b0b0b);--card:light-dark(#fff,#161616);--ink:light-dark(#111,#f3f3f3);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#e2ddcf,#2a2a2a);--gold:#f1b821;--goldink:light-dark(#8a6300,#f1b821);--blk:#0b0b0b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blk);color:#fff;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.crest{width:40px;height:44px;flex:none}
+.brand{display:flex;flex-direction:column;margin-right:auto}
+.brand b{font:800 22px/1 "Saira Condensed",sans-serif;letter-spacing:.02em}
+.brand small{color:var(--gold);font-size:13px}
+nav{display:flex;gap:6px}
+nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--gold);color:#111}
+#coachbar{display:none;background:var(--gold);color:#111;font-weight:600;font-size:14px;padding:8px 0}
+body.coach #coachbar{display:block}
+</style>
+<header><div class="wrap">
+  <svg class="crest" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 1 38 7v14c0 11-8 18-18 22C10 39 2 32 2 21V7z" fill="#f1b821"/><path d="M20 5 34 10v11c0 9-6 14-14 18C12 35 6 30 6 21V10z" fill="#0b0b0b"/><text x="20" y="27" text-anchor="middle" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="15" fill="#fff">VE</text></svg>
+  <div class="brand"><b>VALLEY EAGLES</b><small>13U AA · 2013 · 2026–27 Video Center</small></div>
+  <nav><a href="#" data-nav="home">Home</a><a href="#library" data-nav="library">Library</a></nav>
+</div></header>
+<div id="coachbar"><div class="wrap">Coach view — drafts are showing. Players only see clips marked approved.</div></div>
+
+<style>
+main{padding:clamp(20px,3vw,40px) 0 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+.player{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;width:100%}
+.player video{width:100%;height:100%;display:block;background:#000}
+.kicker{color:var(--goldink);font-weight:600;font-size:15px;margin:0 0 6px}
+.hero h1{font-size:clamp(32px,4.4vw,48px)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.concept{background:var(--blk);color:#fff;border-radius:14px;padding:20px;border-top:4px solid var(--gold);margin-top:16px}
+.concept h3{font-size:26px;color:var(--gold);margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--gold);background:var(--gold);color:#111;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.sec{margin-top:clamp(28px,4vw,48px)}
+.sec h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card .thumb{pointer-events:none;width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
+.card .b{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:22px}
+.meta{color:var(--mute);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:light-dark(#f3ead2,#2a2412);color:var(--goldink)}
+.badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#c62828;color:#fff;align-self:flex-start}
+.badge.for{background:var(--gold);color:#111}.badge.ag{background:light-dark(#333,#444);color:#fff}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+</style>
+<main class="wrap" id="app" aria-live="polite"><p class="empty">Loading highlights…</p></main>
+
+<style>
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:800px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}}
+.filters input,.filters select{font:16px Barlow,sans-serif;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.review{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:900px){.review{grid-template-columns:minmax(0,1fr)}}
+.review h1{font-size:clamp(30px,4vw,44px);margin:6px 0 8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.block{margin-top:18px}
+.block h2{font-size:24px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.block h2::before{content:"";width:10px;height:22px;background:var(--gold);border-radius:2px}
+.block ul{margin:0;padding-left:20px}.block li{margin:6px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q .a{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.q.open .a{display:block}
+.take{background:var(--blk);color:#fff;border-radius:12px;padding:16px 18px;border-left:6px solid var(--gold);font-size:18px}
+.confirm{border:2px dashed #c62828;border-radius:12px;padding:12px 16px;font-size:15px}
+.confirm b{color:#c62828}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:8px 12px;min-height:44px}
+</style>
+<footer><div class="wrap"><span>Team use only — please don't repost clips. Clip analysis is reviewed by the coaching staff.</span><button id="coachToggle" type="button">Coach view</button></div></footer>
+
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,coach=false;
+try{coach=localStorage.getItem('ve-coach')==='1'}catch(e){}
+const setCoach=v=>{coach=v;document.body.classList.toggle('coach',v);document.getElementById('coachToggle').textContent=v?'Exit coach view':'Coach view';try{localStorage.setItem('ve-coach',v?'1':'0')}catch(e){}};
+const fmtDate=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const game=id=>D.games.find(g=>g.id===id)||{};
+const visible=()=>D.clips.filter(c=>coach||c.status==='approved').sort((a,b)=>b.game.localeCompare(a.game)||(a.type===b.type?a.order-b.order:a.type==='for'?-1:1));
+const badge=c=>(c.status==='draft'?'<span class="badge">DRAFT</span> ':'')+(c.type==='for'?'<span class="badge for">Valley goal</span>':'<span class="badge ag">Learning moment</span>');
+const card=c=>{const g=game(c.game);return `<a class="card" href="#clip-${esc(c.id)}"><video class="thumb" src="${esc(c.video)}#t=2" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><div class="b"><div>${badge(c)}</div><h3>${esc(c.title)}</h3><div class="meta">${esc(fmtDate(g.date))} · vs ${esc(g.opponent)}</div><div class="tags">${c.concepts.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div></a>`};
+const navSet=n=>document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+
+function home(){
+  navSet('home');const v=visible();const f=D.featuredConcept;
+  if(!v.length){app.innerHTML=`<div class="panel empty"><h2>New highlights are on the way</h2><p>Your coaches are reviewing the latest game. Check back soon.</p></div>`;return}
+  const top=v.find(c=>c.type==='for')||v[0];const g=game(top.game);
+  app.innerHTML=`<section class="hero"><div><div class="player"><video src="${esc(top.video)}#t=1" controls playsinline preload="metadata"></video></div></div>
+  <div><p class="kicker">Latest · ${esc(fmtDate(g.date))} vs ${esc(g.opponent)}</p><h1>${esc(top.title)}</h1><p>${esc(top.breakdown.split('. ')[0])}.</p>
+  <a class="btn" href="#clip-${esc(top.id)}">Open the full review</a>
+  <div class="concept"><h3>Featured concept: ${esc(f.name)}</h3><p style="margin:0">${esc(f.why)}</p></div></div></section>
+  <section class="sec"><h2>Recently added</h2><div class="grid">${v.slice(0,6).map(card).join('')}</div>
+  <p style="margin-top:18px"><a class="btn ghost" href="#library">See the whole library</a></p></section>`;
+}
+
+function library(){
+  navSet('library');const v=visible();
+  const opts=(arr,label)=>`<option value="">${label}</option>`+[...new Set(arr)].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+  app.innerHTML=`<h1 style="font-size:clamp(32px,4vw,44px);margin-bottom:16px">Video library</h1>
+  <div class="filters"><input id="fq" type="search" placeholder="Search clips, concepts, opponents" aria-label="Search">
+  <select id="fg" aria-label="Game">${opts(D.games.map(g=>`${g.date} vs ${g.opponent}`),'All games')}</select>
+  <select id="fc" aria-label="Concept">${opts(v.flatMap(c=>c.concepts),'All concepts')}</select>
+  <select id="ft" aria-label="Type"><option value="">Goals for & learning moments</option><option value="for">Valley goals</option><option value="against">Learning moments</option></select></div>
+  <div id="res" class="grid"></div>`;
+  const run=()=>{const q=fq.value.toLowerCase(),gv=fg.value,cv=fc.value,tv=ft.value;
+    const r=v.filter(c=>{const g=game(c.game);const hay=[c.title,c.breakdown,c.scorer,g.opponent,g.event,...c.concepts].join(' ').toLowerCase();
+      return(!q||hay.includes(q))&&(!gv||`${g.date} vs ${g.opponent}`===gv)&&(!cv||c.concepts.includes(cv))&&(!tv||c.type===tv)});
+    res.innerHTML=r.length?r.map(card).join(''):'<p class="empty">No clips match. Try clearing a filter.</p>'};
+  const fq=document.getElementById('fq'),fg=document.getElementById('fg'),fc=document.getElementById('fc'),ft=document.getElementById('ft'),res=document.getElementById('res');
+  [fq,fg,fc,ft].forEach(el=>el.addEventListener('input',run));run();
+}
+
+function clip(id){
+  navSet('library');const c=D.clips.find(x=>x.id===id);
+  if(!c||(!coach&&c.status!=='approved')){app.innerHTML='<div class="panel empty"><h2>Clip not available yet</h2><p><a href="#library">Back to the library</a></p></div>';return}
+  const g=game(c.game);const good=c.type==='for';
+  app.innerHTML=`<p><a href="#library">← Library</a></p><div class="review"><div>
+  <div class="player"><video id="vid" src="${esc(c.video)}#t=1" controls playsinline preload="metadata"></video></div>
+  <div class="ctrl"><button class="btn ghost" data-act="back">⟲ Back 5 sec</button><button class="btn ghost" data-act="slow">Slow-mo: off</button>${c.keyMoment?`<button class="btn" data-act="key">Jump to: ${esc(c.keyMoment.label)}</button>`:''}<a class="btn ghost" href="${esc(c.video)}" target="_blank" rel="noopener">Open video</a></div>
+  <div class="block"><h2>Watch the play</h2><p style="margin:0">${esc(c.breakdown)}</p></div></div>
+  <div><div>${badge(c)}</div><h1>${esc(c.title)}</h1><div class="meta">${esc(fmtDate(g.date))} · vs ${esc(g.opponent)} · ${esc(g.event)}${good?` · Scorer: ${esc(c.scorer)}`:''}</div>
+  <div class="tags" style="margin-top:10px">${c.concepts.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <div class="block"><h2>What we did well</h2><ul>${c.didWell.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  ${c.learn?`<div class="block"><h2>What we can learn</h2><ul>${c.learn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  <div class="block"><h2>Think about it</h2>${c.think.map(t=>`<div class="q"><p>${esc(t.q)}</p><button class="btn ghost" data-act="reveal">Show coach's answer</button><div class="a">${esc(t.a)}</div></div>`).join('')}</div>
+  <div class="block"><h2>Take it to the ice</h2><div class="take">${esc(c.takeaway)}</div></div>
+  ${coach&&c.coachToConfirm?.length?`<div class="block confirm"><b>Coach to confirm before approving:</b><ul>${c.coachToConfirm.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  </div></div>`;
+  const vid=document.getElementById('vid');
+  app.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.act;
+    if(a==='back')vid.currentTime=Math.max(0,vid.currentTime-5);
+    if(a==='slow'){vid.playbackRate=vid.playbackRate===1?0.5:1;b.textContent='Slow-mo: '+(vid.playbackRate===1?'off':'on')}
+    if(a==='key'){vid.currentTime=Math.max(0,c.keyMoment.t-4);vid.play().catch(()=>{})}
+    if(a==='reveal'){const q=b.closest('.q');q.classList.toggle('open');b.textContent=q.classList.contains('open')?"Hide answer":"Show coach's answer"}
+  }));
+}
+
+function route(){if(!D)return;const h=location.hash.slice(1);
+  if(h.startsWith('clip-'))clip(h.slice(5));else if(h==='library')library();else home();window.scrollTo(0,0)}
+document.getElementById('coachToggle').addEventListener('click',()=>{setCoach(!coach);route()});
+setCoach(coach);
+window.addEventListener('hashchange',route);
+fetch('highlights.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;if(j.publicSite){setCoach(false);document.getElementById('coachToggle').hidden=true}route()}).catch(()=>{app.innerHTML='<p class="empty">Could not load the highlights. Try refreshing.</p>'});
+}
+</script>
+</body>
+</html>

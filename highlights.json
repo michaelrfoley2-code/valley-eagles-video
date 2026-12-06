@@ -1,0 +1,20 @@
+{
+  "team": "Valley Eagles",
+  "division": "13U AA",
+  "birthYear": 2013,
+  "season": "2026–2027",
+  "featuredConcept": {
+    "name": "Net-Front Presence",
+    "why": "All three of our goals against Rochester finished at the top of the crease. Pucks that get to the net are dangerous when we have bodies there to find the loose puck."
+  },
+  "games": [
+    {
+      "id": "2026-12-05-roc",
+      "date": "2026-12-05",
+      "opponent": "Rochester",
+      "event": "Regular season game"
+    }
+  ],
+  "publicSite": true,
+  "clips": []
+}
