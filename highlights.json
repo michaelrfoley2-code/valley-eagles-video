@@ -275,6 +275,50 @@
         "rule": "Rule 1: Protect the middle. Rule 5: Win it → attack.",
         "note": "Win It → Head Up → Attack means making a play with the puck, not throwing it away. Without it, Rule 1 comes first: protect the middle and force them to the outside. Our Point Man's job is middle first, stick in lane, push out."
       }
+    },
+    {
+      "id": "20261205-roc-4",
+      "game": "2026-12-05-roc",
+      "type": "against",
+      "title": "Learning moment: heads on a swivel, protect the house",
+      "order": 4,
+      "video": "videos/ROC_Goal_4.mp4",
+      "keyMoment": null,
+      "concepts": [
+        "Defensive Zone Play",
+        "Gap Control",
+        "Communication",
+        "Net-Front Presence"
+      ],
+      "status": "approved",
+      "breakdown": "Our defense doesn't close the gap, and Rochester gets past. Instead of recovering, we take the body late and the referee raises his arm for a delayed penalty. In our zone, all of our players lock onto the puck and nobody is watching the front of the net. A Rochester player is left wide open in front and scores.",
+      "didWell": [
+        "Our players work hard to get back into our zone.",
+        "Everyone is trying to get to the puck and compete for it."
+      ],
+      "learn": [
+        "D: close the gap early. If you get beat, keep skating and recover with your stick. Don't just take the body late.",
+        "Heads on a swivel: see the puck and your player. When everyone watches only the puck, someone gets left open.",
+        "Talk! Call out who has the man in front so nobody is left alone in the house.",
+        "Keep them outside the house. Our Net Man protects the front and takes away the most dangerous player."
+      ],
+      "think": [
+        {
+          "q": "Everyone on our team is looking at the puck. What's the problem with that?",
+          "a": "Nobody is watching the players without the puck. The most dangerous player is usually the one alone in front of our net, and that's who scores."
+        },
+        {
+          "q": "What does 'heads on a swivel' mean in our zone?",
+          "a": "Keep turning your head to see the puck and your check. Know where the puck is and who is near our net, and talk about it."
+        }
+      ],
+      "takeaway": "In our zone: see the puck AND your player, call out the man in front, and keep them outside the house.",
+      "when": "3rd period, 14:44",
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 1: Protect the middle. Net Man: protect the house.",
+        "note": "The Net Man stays near the net, takes away the most dangerous player, and is the communicator and stabilizer. Five players, one unit: protect, pressure, outnumber. But someone always protects the house."
+      }
     }
   ]
 }
