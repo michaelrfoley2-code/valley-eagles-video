@@ -415,7 +415,14 @@
         "name": "2-3 OZone Forecheck",
         "rule": "Rule 4: Loose puck = reset. Rule 3: Possession = five attack.",
         "note": "When the puck goes to the corner, the closest player goes and wins it. Then head up, read your options, and attack the net. Our players go to the net for rebounds, exactly where they should be."
-      }
+      },
+      "onIce": [
+        "#38",
+        "#96",
+        "#13",
+        "#66",
+        "#72"
+      ]
     }
   ]
 }
