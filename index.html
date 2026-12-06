@@ -134,7 +134,7 @@ function library(){
   <select id="ft" aria-label="Type"><option value="">Goals for & learning moments</option><option value="for">Valley goals</option><option value="against">Learning moments</option></select></div>
   <div id="res" class="grid"></div>`;
   const run=()=>{const q=fq.value.toLowerCase(),gv=fg.value,cv=fc.value,tv=ft.value;
-    const r=v.filter(c=>{const g=game(c.game);const hay=[c.title,c.breakdown,c.scorer,g.opponent,g.event,...c.concepts].join(' ').toLowerCase();
+    const r=v.filter(c=>{const g=game(c.game);const hay=[c.title,c.breakdown,c.scorer,...(c.assists||[]),g.opponent,g.event,...c.concepts].join(' ').toLowerCase();
       return(!q||hay.includes(q))&&(!gv||`${g.date} vs ${g.opponent}`===gv)&&(!cv||c.concepts.includes(cv))&&(!tv||c.type===tv)});
     res.innerHTML=r.length?r.map(card).join(''):'<p class="empty">No clips match. Try clearing a filter.</p>'};
   const fq=document.getElementById('fq'),fg=document.getElementById('fg'),fc=document.getElementById('fc'),ft=document.getElementById('ft'),res=document.getElementById('res');
@@ -149,7 +149,7 @@ function clip(id){
   <div class="player"><video id="vid" src="${esc(c.video)}#t=1" controls playsinline preload="metadata"></video></div>
   <div class="ctrl"><button class="btn ghost" data-act="back">⟲ Back 5 sec</button><button class="btn ghost" data-act="slow">Slow-mo: off</button>${c.keyMoment?`<button class="btn" data-act="key">Jump to: ${esc(c.keyMoment.label)}</button>`:''}<a class="btn ghost" href="${esc(c.video)}" target="_blank" rel="noopener">Open video</a></div>
   <div class="block"><h2>Watch the play</h2><p style="margin:0">${esc(c.breakdown)}</p></div></div>
-  <div><div>${badge(c)}</div><h1>${esc(c.title)}</h1><div class="meta">${esc(fmtDate(g.date))} · vs ${esc(g.opponent)} · ${esc(g.event)}${good?` · Scorer: ${esc(c.scorer)}`:''}</div>
+  <div><div>${badge(c)}</div><h1>${esc(c.title)}</h1><div class="meta">${esc(fmtDate(g.date))} · vs ${esc(g.opponent)} · ${esc(g.event)}${c.when?` · ${esc(c.when)}`:''}</div>${good&&c.scorer?`<p style="margin:8px 0 0;font-weight:600">Goal: ${esc(c.scorer)}${c.assists?.length?` · Assist: ${c.assists.map(esc).join(', ')}`:' · Unassisted'}</p>`:''}
   <div class="tags" style="margin-top:10px">${c.concepts.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
   <div class="block"><h2>What we did well</h2><ul>${c.didWell.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   ${c.learn?`<div class="block"><h2>What we can learn</h2><ul>${c.learn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
