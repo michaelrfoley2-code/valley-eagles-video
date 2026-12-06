@@ -230,6 +230,51 @@
         "rule": "Rule 2: Two go, three hold.",
         "note": "In their zone, two forwards attack the puck while F3 and the D hold the line and protect the middle. That keeps someone high, so if they win it, we're already in position."
       }
+    },
+    {
+      "id": "20261205-roc-3",
+      "game": "2026-12-05-roc",
+      "type": "against",
+      "title": "Learning moment: keep the puck, then close the gap and take the middle",
+      "order": 3,
+      "video": "videos/ROC_Goal_3.mp4",
+      "keyMoment": null,
+      "concepts": [
+        "Transition",
+        "Gap Control",
+        "Neutral Zone Play",
+        "Communication",
+        "Backchecking"
+      ],
+      "status": "approved",
+      "breakdown": "Rochester turns the puck over and our forwards have a chance to attack. Instead of keeping it, we throw the puck away and our forwards end up below the puck. Rochester gets it back and comes at us with an odd-man rush. Our defense doesn't close the gap or talk, so Rochester gets the middle of the ice. By the time we try to take the middle away, they're already past us.",
+      "didWell": [
+        "We force a Rochester turnover and give ourselves a chance to attack.",
+        "Our players keep skating back and don't quit on the play."
+      ],
+      "learn": [
+        "When we win the puck: head up and make a play. Throwing it away gives it right back.",
+        "Forwards: don't get caught below the puck. Get above it so you can support and backcheck.",
+        "D: close the gap early, about a stick-length, and take away the middle before they get speed.",
+        "Talk! Call out the rush and who has whom, so we react together instead of late."
+      ],
+      "think": [
+        {
+          "q": "On an odd-man rush against, why does the defenseman want to take away the middle?",
+          "a": "From the middle, the attacker can shoot or pass to either side. If we force them wide, the angle is bad, the boards help us, and our backcheckers have time to get back."
+        },
+        {
+          "q": "What should forwards do when we win the puck but have no clear play?",
+          "a": "Protect it, look up, and support each other. Make a short pass or carry it to space. Don't just throw it away and get caught below the puck."
+        }
+      ],
+      "takeaway": "D: gap up early and take the middle away. Forwards: when we win it, keep it, and stay above the puck.",
+      "when": "2nd period, 11:53",
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 1: Protect the middle. Rule 5: Win it → attack.",
+        "note": "Win It → Head Up → Attack means making a play with the puck, not throwing it away. Without it, Rule 1 comes first: protect the middle and force them to the outside. Our Point Man's job is middle first, stick in lane, push out."
+      }
     }
   ]
 }
