@@ -25,6 +25,16 @@
         "url": "https://benchiq.hockey/gf/978de833e5334f0eb388557d11e8d060",
         "source": "BenchIQ"
       }
+    },
+    {
+      "id": "2026-11-22-phi",
+      "date": "2026-11-22",
+      "opponent": "Philadelphia Blazers",
+      "event": "AHF",
+      "fullGame": {
+        "url": "https://benchiq.hockey/gf/7358afbbd9964f419d1a525e59ee2db0",
+        "source": "BenchIQ"
+      }
     }
   ],
   "clips": [
