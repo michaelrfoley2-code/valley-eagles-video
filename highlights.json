@@ -55,6 +55,16 @@
         "url": "https://benchiq.hockey/gf/58d1a4de160d4e95a0be14d4458cb2d5",
         "source": "BenchIQ"
       }
+    },
+    {
+      "id": "2026-11-21-wolf",
+      "date": "2026-11-21",
+      "opponent": "Wolfpack HC",
+      "event": "AHF",
+      "fullGame": {
+        "url": "https://benchiq.hockey/gf/224a3a7e690e4d1cbe88a2567888b264",
+        "source": "BenchIQ"
+      }
     }
   ],
   "clips": [
