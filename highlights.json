@@ -73,6 +73,62 @@
         "#3",
         "#71"
       ]
+    },
+    {
+      "id": "20261205-val-2",
+      "game": "2026-12-05-roc",
+      "type": "for",
+      "title": "Hold it in, D to D, shoot low, crash the net",
+      "order": 2,
+      "scorer": "#96",
+      "video": "videos/Valley_Goal_2.mp4",
+      "keyMoment": {
+        "t": 18,
+        "label": "Crease scramble (approx.)"
+      },
+      "concepts": [
+        "Offensive Zone Play",
+        "Passing and Receiving",
+        "Shooting and Scoring",
+        "Rebounds and Secondary Opportunities",
+        "Net-Front Presence"
+      ],
+      "status": "approved",
+      "breakdown": "Off an offensive-zone faceoff, #72 keeps the puck in at the blue line and doesn't hesitate: a quick pass across to his partner #66. #66 takes a low shot that the goalie can't control, which creates a rebound. Our forwards are already attacking the net, and #96 finishes the rebound. This is Valley Eagles hockey.",
+      "didWell": [
+        "#72 holds the puck in at the blue line and moves it right away. No hesitation means no time for Rochester to close in.",
+        "D to D: the quick cross to #66 shifts the goalie and opens a shooting lane.",
+        "#66 shoots low on purpose. Low shots are hard to catch cleanly and create rebounds.",
+        "Our forwards attack the net before the shot, so they're there when the rebound comes out. #96 finishes it."
+      ],
+      "think": [
+        {
+          "q": "Why is a low shot from the point better than a high, hard shot when our forwards are at the net?",
+          "a": "Low shots are harder for the goalie to catch or smother, so they create rebounds, and they're easier for our forwards to tip or redirect. A high shot often gets caught or misses the net."
+        },
+        {
+          "q": "Why did #72 move the puck right away instead of holding it?",
+          "a": "Holding it gives Rochester time to pressure him and block lanes. A quick D-to-D pass moves the goalie and the defenders before they're set."
+        }
+      ],
+      "takeaway": "D: keep it in, move it quick, shoot low for a rebound. Forwards: be at the net before the shot.",
+      "when": "3rd period, 8:17",
+      "assists": [
+        "#66",
+        "#13"
+      ],
+      "system": {
+        "name": "2-3 OZone Forecheck",
+        "rule": "Keepers: keep it in. Rule 3: Possession = five attack.",
+        "note": "#72 and #66 are our Keepers: own the blue line and keep the puck in the zone. Once we have it, everyone attacks. The D shoot from up top and the forwards go to the net for the rebound. Head up, pass first, shoot when it's there."
+      },
+      "onIce": [
+        "#38",
+        "#72",
+        "#66",
+        "#13",
+        "#96"
+      ]
     }
   ]
 }
