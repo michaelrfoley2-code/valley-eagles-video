@@ -831,6 +831,51 @@
       }
     },
     {
+      "id": "20261122-sky-3",
+      "game": "2026-11-22-sky",
+      "type": "against",
+      "order": 3,
+      "status": "approved",
+      "title": "Learning moment: PK pressure, don't force the clear, and gap up",
+      "video": "videos/2026-11-22_SKY_Goal_3.mp4",
+      "when": "1st period, 9:52 left (Skylands power play)",
+      "keyMoment": null,
+      "concepts": [
+        "Special Teams",
+        "Forechecking",
+        "Zone Exits",
+        "Gap Control",
+        "Defensive Zone Play"
+      ],
+      "breakdown": "We're on the penalty kill. Nobody attacks the puck carrier, and we all back into our zone without stick-on-puck pressure. Skylands gets a shot, and we recover the puck. Then we try to thread a pass through three of their players, and it gets picked off. Now we have one player caught in the neutral zone and three back, we don't gap up, and they get a shot and score.",
+      "didWell": [
+        "We recover the puck after their first shot.",
+        "Our players keep working back into our zone."
+      ],
+      "think": [
+        {
+          "q": "On the penalty kill, why is the glass often the best play?",
+          "a": "It gets the puck out of our zone safely, away from their sticks. A cleared puck kills time on the penalty. A forced pass that gets picked off gives them another chance."
+        },
+        {
+          "q": "What happens when nobody pressures the puck carrier on the PK?",
+          "a": "He has time to look up, pick a pass and set up a shot. Stick-on-puck pressure rushes him and makes his choices harder."
+        }
+      ],
+      "takeaway": "PK: pressure the puck, get it out off the glass, never force it through the middle, and gap up after a turnover.",
+      "learn": [
+        "PK pressure: someone attacks the puck carrier with stick-on-puck pressure. Backing in gives them time and space.",
+        "Don't force the pass through traffic. Use the glass: bank it off the glass to the player exiting the zone, or swing the net, but don't force it.",
+        "Getting it out on the PK wins. A safe clear beats a pretty pass that gets picked off.",
+        "After a turnover, the players back gap up and take away the shot. Don't just back in."
+      ],
+      "system": {
+        "name": "PK Forecheck",
+        "rule": "Pressure → Box → Outside → Stack. Rule 1: No middle.",
+        "note": "PK starts with pressure: make them uncomfortable. When we win it, the job is to get it out: glass and out, or swing the net if there's time. Never force it through the middle."
+      }
+    },
+    {
       "id": "20261122-sky-7",
       "game": "2026-11-22-sky",
       "type": "against",
