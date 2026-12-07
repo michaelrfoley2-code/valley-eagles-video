@@ -686,6 +686,62 @@
       }
     },
     {
+      "id": "20261122-val-sky-1",
+      "game": "2026-11-22-sky",
+      "type": "for",
+      "order": 1,
+      "status": "approved",
+      "title": "Forecheck, keep it in, find the soft spot",
+      "video": "videos/2026-11-22_SKY_Valley_Goal_1.mp4",
+      "when": "3rd period, 12:27 left",
+      "keyMoment": null,
+      "concepts": [
+        "Forechecking",
+        "Offensive Zone Play",
+        "Moving Without the Puck",
+        "Communication",
+        "Shooting and Scoring"
+      ],
+      "breakdown": "F1 does a good job on the forecheck. Skylands throws the puck up to our D, and our D keep it in the zone. #72 finds a soft spot in front of the net, calls for the puck, and gets a quality shot that goes in. #71 and #34 get the assists.",
+      "didWell": [
+        "F1 forechecks hard and puts pressure on the puck.",
+        "Our D keep the puck in at the blue line when Skylands tries to clear it.",
+        "#72 finds open ice in front (a soft spot) instead of standing where the defenders are.",
+        "#72 calls for the puck, so his teammates know he's open, and gets a quality shot off."
+      ],
+      "think": [
+        {
+          "q": "What does finding a 'soft spot' mean?",
+          "a": "It means moving to open ice between or behind defenders, where nobody is covering you. If you're in a soft spot and you call for the puck, you get time and space to shoot."
+        },
+        {
+          "q": "F2, why is it important to read where F1 is going?",
+          "a": "If you know where F1 is pushing the puck carrier, you can be there to take away the escape and win the puck. Watching lets them get out of trouble."
+        }
+      ],
+      "takeaway": "Forecheckers: F1 pressures, F2 reads and attacks. Shooters: find the soft spot and call for it.",
+      "scorer": "#72",
+      "assists": [
+        "#71",
+        "#34"
+      ],
+      "learn": [
+        "F2 (the wing on the boards): be active, don't watch. Read where F1 is driving the play and get there to attack the puck."
+      ],
+      "system": {
+        "name": "2-3 OZone Forecheck",
+        "rule": "Rule 2: Two go, three hold. Keepers: keep it in.",
+        "note": "F1 pressures and F2 reads F1 and attacks. That's the two who go. Our D are the Keepers: own the blue line and keep the puck in. Once we have it, possession means five attack, so find open ice and be a shooter."
+      },
+      "onIce": [
+        "#71",
+        "#72",
+        "#34",
+        "#7",
+        "#52"
+      ]
+    },
+    {
       "id": "20261122-sky-1",
       "game": "2026-11-22-sky",
       "type": "against",
