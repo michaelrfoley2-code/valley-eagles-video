@@ -633,6 +633,52 @@
         "#3",
         "#73"
       ]
+    },
+    {
+      "id": "20261206-val-3",
+      "order": 3,
+      "title": "Power play: get it deep, two go, one holds, be there for the rebound",
+      "scorer": "#19",
+      "assists": [],
+      "when": "1st period, 8:09 left (power play)",
+      "video": "videos/2026-12-06_STB_Valley_Goal_3.mp4",
+      "keyMoment": {
+        "t": 20,
+        "label": "Goal (approx.)"
+      },
+      "concepts": [
+        "Special Teams",
+        "Forechecking",
+        "Puck Retrievals",
+        "Net-Front Presence",
+        "Rebounds and Secondary Opportunities"
+      ],
+      "breakdown": "On the power play, we do a good job getting the puck deep. Two forwards go in on the forecheck while the third stays higher. We win the puck and move it to the net, and #19 is right there for the rebound off the goalie, firing a quick shot to score.",
+      "game": "2026-12-06-stb",
+      "type": "for",
+      "status": "approved",
+      "didWell": [
+        "We get the puck deep instead of forcing it through traffic at the blue line.",
+        "Two forwards forecheck and the third stays higher: pressure and support at the same time.",
+        "We win the puck and get it to the net right away.",
+        "#19 is at the net for the rebound and shoots it quickly, before the goalie can recover."
+      ],
+      "think": [
+        {
+          "q": "Why does getting the puck deep help, even on the power play?",
+          "a": "If the blue line is crowded, a dump-in puts the puck where our forecheckers can win it back. That gets us set up in their zone instead of turning it over at the line."
+        },
+        {
+          "q": "Why did #19 shoot right away instead of settling the puck?",
+          "a": "Off a rebound, the goalie is moving and out of position. A quick shot beats him before he can get set again."
+        }
+      ],
+      "takeaway": "Get it deep, two go and one holds. At the net: stick on the ice, ready for the rebound, and shoot it quick.",
+      "system": {
+        "name": "2-3 OZone Forecheck",
+        "rule": "Rule 2: Two go, three hold.",
+        "note": "Two forwards attack the puck while F3 and the D hold. The third forward staying high keeps us safe and ready to support. Once we win it, possession = five attack: everyone goes to the net and shooting areas."
+      }
     }
   ]
 }
