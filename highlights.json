@@ -724,6 +724,51 @@
         "rule": "Pressure → Box → Outside → Stack. Rule 3: Stay connected.",
         "note": "Our PK forecheck did its job. Once they're set up, the box has to stay connected and aware of everyone, not just the puck. Same rule as our Backchecking card: don't puck watch, find your man, and when in doubt, take the weak side."
       }
+    },
+    {
+      "id": "20261122-sky-2",
+      "game": "2026-11-22-sky",
+      "type": "against",
+      "order": 2,
+      "status": "approved",
+      "title": "Learning moment: give your D a target, and don't puck watch at the net",
+      "video": "videos/2026-11-22_SKY_Goal_2.mp4",
+      "when": "1st period, 13:16 left",
+      "keyMoment": null,
+      "concepts": [
+        "Breakouts",
+        "Zone Exits",
+        "Defensive Zone Play",
+        "Communication",
+        "Net-Front Presence"
+      ],
+      "breakdown": "Our breakout pass goes to a winger who has his back to the play, so he can't see it coming. Skylands keeps the puck in our zone instead of us breaking it out. As the play goes on, we get very focused on the puck. We have three players around our net, but none of them picks up the Skylands player who gets the puck, and he scores.",
+      "didWell": [
+        "Our D wins the puck and tries to start the breakout.",
+        "We have bodies back around our net."
+      ],
+      "think": [
+        {
+          "q": "Why does it matter which way a winger is facing on the breakout?",
+          "a": "If your back is to the puck, you can't see the pass or the pressure coming. Pivoting to face the play lets you catch it and see your options, and gives the D a clear target."
+        },
+        {
+          "q": "We had three players near our net. How did a Skylands player still get open?",
+          "a": "All three were watching the puck. Nobody picked up the man, so when the puck got to him, he had time to score. Bodies near the net only help if each one has a job."
+        }
+      ],
+      "takeaway": "Breakouts: wingers pivot and show a stick, or D goes off the glass. In our zone: see the puck AND your man.",
+      "learn": [
+        "Wingers on the breakout: pivot so you can see the puck, and give your D a stick to pass to.",
+        "D: if your winger isn't ready, go high off the glass and get it out. A safe exit beats a turnover in our zone.",
+        "Around our net, don't puck watch. Three players near the net is good only if someone has the open man.",
+        "Talk: call out who you have, so the player who gets the puck is never alone."
+      ],
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 5: Win it → attack. Rule 1: Protect the middle.",
+        "note": "Win It → Head Up → Attack starts with a clean breakout: a winger ready with his stick on the ice, or the puck off the glass and out. If we don't get it out, it's Protect the Middle: the Net Man takes away the most dangerous player, and everyone knows their man, not just the puck."
+      }
     }
   ]
 }
