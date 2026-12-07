@@ -14,7 +14,11 @@
       "date": "2026-12-05",
       "opponent": "Rochester",
       "event": "Regular season game",
-      "result": "Rochester 4, Valley 3"
+      "result": "Rochester 4, Valley 3",
+      "fullGame": {
+        "url": "https://benchiq.hockey/gf/5ebc4df57c76416e9aa5922d98c3b756",
+        "source": "BenchIQ"
+      }
     },
     {
       "id": "2026-12-05-gen",
