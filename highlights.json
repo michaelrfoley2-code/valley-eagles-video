@@ -769,6 +769,51 @@
         "rule": "Rule 5: Win it → attack. Rule 1: Protect the middle.",
         "note": "Win It → Head Up → Attack starts with a clean breakout: a winger ready with his stick on the ice, or the puck off the glass and out. If we don't get it out, it's Protect the Middle: the Net Man takes away the most dangerous player, and everyone knows their man, not just the puck."
       }
+    },
+    {
+      "id": "20261122-sky-7",
+      "game": "2026-11-22-sky",
+      "type": "against",
+      "order": 7,
+      "status": "approved",
+      "title": "Learning moment: tie up off the faceoff, gap up, and goalies play your position",
+      "video": "videos/2026-11-22_SKY_Goal_6.mp4",
+      "when": "3rd period, 12:15 left",
+      "keyMoment": null,
+      "concepts": [
+        "Neutral Zone Play",
+        "Gap Control",
+        "Backchecking",
+        "Communication",
+        "Goaltending"
+      ],
+      "breakdown": "Right after we score, there's a faceoff at center ice. Our forwards don't tie up their opponents, two of our forwards run into each other, and one of our defensemen falls. When that happens, we don't gap up enough on the puck carrier. He gets the middle of the ice and has time to shoot, and it goes in, 12 seconds after our goal.",
+      "didWell": [
+        "We just scored, and we come out ready for the faceoff.",
+        "Our players keep working to recover after the play breaks down."
+      ],
+      "think": [
+        {
+          "q": "Why do we tie up our man right after the faceoff, even if we win the draw?",
+          "a": "It stops the other team from jumping into open ice with speed. A quick bump buys our team a second to get organized."
+        },
+        {
+          "q": "Goalies: why is staying in position better than selling out to make a big save?",
+          "a": "If you're square, centered in the shooting triangle and at the top of the crease, most shots hit you or miss the net, and you're still in place for a rebound. If you sell out and miss, you're out of the play."
+        }
+      ],
+      "takeaway": "Faceoffs: bump your man. Breakdowns: gap up harder and drive them wide. Goalies: stay set and in position.",
+      "learn": [
+        "On faceoffs, briefly tie up your man. Every forward engages with their opponent: just a bump, but enough to slow them down.",
+        "Know where your teammates are so we don't take each other out.",
+        "When something goes wrong (a fall, a lost draw), gap up even harder. Watch his middle and drive him wide.",
+        "Goalies: don't sell out and end up out of position. Get square to the puck (shoulders, hips and toes facing it), line up on the puck, not the shooter's body, and set your depth at the top of the blue crease. Challenge too far and he can skate around you or pass. Stay set so you're ready for the rebound or second shot."
+      ],
+      "system": {
+        "name": "Backchecking",
+        "rule": "Strong-side D: tight gap, force the attacker outside the dots.",
+        "note": "Count → Scan → Communicate → Match up. When a teammate falls, the next player recognizes it and closes the gap: tight gap, take away the middle, drive him wide. Backcheckers skate until they're goal-side."
+      }
     }
   ]
 }
