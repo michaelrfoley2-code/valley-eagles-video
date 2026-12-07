@@ -461,7 +461,7 @@
         "Stay on your toes. When the puck carrier moves toward the net, react right away instead of standing flat-footed.",
         "Know who challenges: the low D steps up to the shooter, and the top forward stays in his lane.",
         "Active sticks: keep your stick on the ice and in the shooting and passing lanes, so even when you're a step late, your stick takes something away.",
-        "Goalies: challenge the shooter and focus on the angle. On a shot from that far out, be at the top of your blue paint."
+        "Goalies: challenge the shooter and focus on the angle. Get square to the puck (shoulders, hips and toes facing it) and line up on the puck, not the shooter's body. On a shot from that far out, be at the top of your blue crease."
       ],
       "think": [
         {
@@ -470,7 +470,7 @@
         },
         {
           "q": "Goalies: where should you be for a shot from out near the blue line?",
-          "a": "Square to the shooter at the top of your crease (the end of the blue paint). That cuts down the angle so you see it and stop it."
+          "a": "Square to the puck, lined up on the puck (not the body), in the middle of the shooting triangle, at the top of your crease. That cuts down the angle so most shots hit you or miss the net."
         }
       ],
       "takeaway": "PK: keep the box, don't get bunched, stay on your toes, and keep sticks active in the lanes. Low D challenges the shooter. Goalies: top of the blue on long shots.",
@@ -504,7 +504,7 @@
       "learn": [
         "Even a man down, gap up. Close the space so the puck carrier can't come at us with speed.",
         "Be a little more conservative on the PK, but always force them wide. No middle.",
-        "Goalies: check your angles and challenge a shooter from that far out. Come out to cut down the angle and make the net look small."
+        "Goalies: check your angles and challenge a shooter from that far out. Checking your angles means getting in the middle of the shooting triangle (puck to both posts), square to the puck, at the top of your blue crease. Don't over-challenge, or he can skate around you or pass."
       ],
       "think": [
         {
@@ -513,10 +513,10 @@
         },
         {
           "q": "Goalies: why come out to challenge a shooter who's far away?",
-          "a": "Coming out cuts down the angle so there's less net to shoot at. From far out, a goalie who's square and challenging should see it and stop it."
+          "a": "Coming out to the top of the crease, square and centered in the shooting triangle, takes away the open net beside and above you. From far out, a goalie in that spot should see it and stop it."
         }
       ],
-      "takeaway": "Short-handed off a faceoff: gap up, force them wide, no middle. Goalies: square up and challenge from the top.",
+      "takeaway": "Short-handed off a faceoff: gap up, force them wide, no middle. Goalies: square, centered and at the top of the crease.",
       "game": "2026-11-22-phi",
       "status": "approved",
       "system": {
