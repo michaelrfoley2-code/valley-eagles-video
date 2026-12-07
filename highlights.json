@@ -333,9 +333,9 @@
       "takeaway": "D: gap up early and take the middle away. Forwards: when we win it, keep it, and stay above the puck.",
       "when": "2nd period, 11:53",
       "system": {
-        "name": "Trench D-Zone",
-        "rule": "Rule 1: Protect the middle. Rule 5: Win it → attack.",
-        "note": "Win It → Head Up → Attack means making a play with the puck, not throwing it away. Without it, Rule 1 comes first: protect the middle and force them to the outside. Our Point Man's job is middle first, stick in lane, push out."
+        "name": "Backchecking",
+        "rule": "Don't puck watch. Find your man. When in doubt, take the weak side.",
+        "note": "Count → Scan → Communicate → Match up. On a rush against, count heads and talk. The strong-side D keeps a tight gap, forces the attacker outside the dots and eliminates passes to the middle. Backcheckers skate until they're goal-side of their man."
       }
     },
     {
@@ -577,6 +577,61 @@
         "#15",
         "#71",
         "#96"
+      ]
+    },
+    {
+      "id": "20261206-val-2",
+      "order": 2,
+      "title": "Stand them up, support, and hit the line together",
+      "scorer": "#81",
+      "assists": [],
+      "when": "1st period, 10:45 left",
+      "video": "videos/2026-12-06_STB_Valley_Goal_2.mp4",
+      "keyMoment": {
+        "t": 19,
+        "label": "Goal (approx.)"
+      },
+      "concepts": [
+        "Neutral Zone Play",
+        "Forechecking",
+        "Gap Control",
+        "Puck Support",
+        "Transition",
+        "Zone Entries",
+        "Net-Front Presence"
+      ],
+      "breakdown": "Our defense does a good job standing up the Southern Tier player at the blue line. #81 finds the loose puck, protects it, and carries it into their zone, and all three forwards hit the blue line at the same time, with speed. #81 carries wide and drives to the net, with #38 as the net driver and #13 as the dot driver supporting him on the entry. #81 finishes.",
+      "game": "2026-12-06-stb",
+      "type": "for",
+      "status": "approved",
+      "didWell": [
+        "Our D stands up the puck carrier at the blue line with a good gap.",
+        "#81 finds the puck, keeps possession, and carries it in.",
+        "All three forwards hit the blue line together, with speed.",
+        "Support on the entry: #38 drives the net and #13 drives the dot, giving #81 options while he takes it wide and to the net."
+      ],
+      "think": [
+        {
+          "q": "Our D stands up the player at the blue line. What should the forwards be doing at that moment?",
+          "a": "Be ready to support. If the D wins it, be an option to go the other way. If the D doesn't win it, get there to help, so it doesn't become a rush against."
+        },
+        {
+          "q": "On the entry, what are the jobs of the net driver and the dot driver?",
+          "a": "The net driver skates hard to the net, which pushes the D back and gets to rebounds. The dot driver goes to the middle of the zone (the faceoff dot) as a pass or shot option. Together they give the carrier choices."
+        }
+      ],
+      "takeaway": "On the rush: hit the blue line together with speed. Carrier goes wide, one drives the net, one drives the dot.",
+      "system": {
+        "name": "2-3 Neutral Zone Forecheck",
+        "rule": "Strong-side D pressures the puck. F1/F2 backcheck inside the dots.",
+        "note": "Our strong-side D steps up and pressures the puck carrier at the blue line, just like the card. The forwards' job is to support: when the puck comes up ice, stop and backcheck inside the dots with sticks on the ice, so if the D doesn't win it, we're there. When we do win it, F3 is released and we go the other way together."
+      },
+      "onIce": [
+        "#13",
+        "#81",
+        "#38",
+        "#3",
+        "#73"
       ]
     }
   ]
