@@ -96,6 +96,9 @@ main{padding:clamp(20px,3vw,40px) 0 48px}
 .q .a{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .q.open .a{display:block}
 .sys{background:light-dark(#fbf3dc,#1d1a10);border:2px solid var(--gold);border-radius:12px;padding:14px 16px}.sys b{display:block;font-family:"Saira Condensed",sans-serif;font-size:20px}.sys .rule{color:var(--goldink);font-weight:600;margin:2px 0 6px}
+.gc dl{margin:0 0 8px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px}.gc dt{font-weight:700;color:var(--goldink)}.gc dd{margin:0}
+.refs td{font-size:14px;vertical-align:top}
+@media(max-width:600px){.gc dl{grid-template-columns:minmax(0,1fr)}}
 .take{background:var(--blk);color:#fff;border-radius:12px;padding:16px 18px;border-left:6px solid var(--gold);font-size:18px}
 .confirm{border:2px dashed #c62828;border-radius:12px;padding:12px 16px;font-size:15px}
 .confirm b{color:#c62828}
@@ -173,6 +176,8 @@ function clip(id){
   ${c.system?`<div class="block"><h2>Connect to our system</h2><div class="sys"><b>${esc(c.system.name)}</b><div class="rule">${esc(c.system.rule)}</div>${esc(c.system.note)}</div></div>`:''}
   <div class="block"><h2>Think about it</h2>${c.think.map(t=>`<div class="q"><p>${esc(t.q)}</p><button class="btn ghost" data-act="reveal">Show coach's answer</button><div class="a">${esc(t.a)}</div></div>`).join('')}</div>
   <div class="block"><h2>Take it to the ice</h2><div class="take">${esc(c.takeaway)}</div></div>
+  ${c.goalieCorner?`<div class="block gc"><h2>Goalie Corner</h2><dl><dt>Read the play</dt><dd>${esc(c.goalieCorner.read)}</dd><dt>Goalie concept</dt><dd>${esc(c.goalieCorner.concept)}</dd></dl><div class="q"><p>${esc(c.goalieCorner.question.q)}</p><button class="btn ghost" data-act="reveal">Show coach's answer</button><div class="a">${esc(c.goalieCorner.question.a)}</div></div><div class="take">Take it to the crease: ${esc(c.goalieCorner.take)}</div></div>`:''}
+  ${coach&&c.sources?.length?`<div class="block refs"><h2>Coach references</h2><table class="pm stack"><thead><tr><th>Source</th><th>Section</th><th>Concept</th><th>Application</th></tr></thead><tbody>${c.sources.map(r=>`<tr><td>${esc(r.doc)}</td><td>${esc(r.section)}</td><td>${esc(r.concept)}</td><td>${esc(r.application)}</td></tr>`).join('')}</tbody></table></div>`:''}
   ${coach&&c.coachNotes?`<div class="block confirm"><b>Coach only:</b> ${esc(c.coachNotes)}</div>`:''}
   ${coach&&c.coachToConfirm?.length?`<div class="block confirm"><b>Coach to confirm before approving:</b><ul>${c.coachToConfirm.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   </div></div>`;
