@@ -70,7 +70,9 @@
     {
       "id": "2026-12-06-stb",
       "date": "2026-12-06",
-      "opponent": "Southern Tier (Binghamton)",
+      "opponent": "Southern Tier Freeze (Binghamton)",
+      "event": "NYSAHA",
+      "result": "Valley 11, Southern Tier 1",
       "fullGame": {
         "url": "https://benchiq.hockey/gf/b112038f495249bfb7841e14d617f055",
         "source": "BenchIQ"
