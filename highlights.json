@@ -296,6 +296,15 @@
         "name": "2-3 OZone Forecheck",
         "rule": "Rule 2: Two go, three hold.",
         "note": "In their zone, two forwards attack the puck while F3 and the D hold the line and protect the middle. That keeps someone high, so if they win it, we're already in position."
+      },
+      "goalieCorner": {
+        "read": "After a turnover, the play comes at you fast. When it turns into a scramble at the crease, find the puck first and know where the extra attackers are.",
+        "concept": "Stay compact in a scramble: keep your body together, find the puck, and cover it if you can.",
+        "question": {
+          "q": "The puck is loose at the top of your crease with players around. What's your first job?",
+          "a": "Find the puck and stay compact so it can't squeeze through. If you can cover it, freeze it and get the whistle. Your D's job is the sticks. Yours is the puck."
+        },
+        "take": "Find it, stay compact, cover it."
       }
     },
     {
@@ -341,6 +350,15 @@
         "name": "Backchecking",
         "rule": "Don't puck watch. Find your man. When in doubt, take the weak side.",
         "note": "Count → Scan → Communicate → Match up. On a rush against, count heads and talk. The strong-side D keeps a tight gap, forces the attacker outside the dots and eliminates passes to the middle. Backcheckers skate until they're goal-side of their man."
+      },
+      "goalieCorner": {
+        "read": "This is an odd-man rush. Count the attackers and see where your D is. The puck carrier is the front door; the other attacker is the backdoor.",
+        "concept": "Front door first: stay square to the puck carrier while you know where the backdoor player is. Trust your D to take the pass across.",
+        "question": {
+          "q": "On a 2-on-1, who is the goalie's first responsibility?",
+          "a": "The puck carrier. Stay square to him and on your angle, and let the D take away the pass. If the pass gets through, push across and battle for the save."
+        },
+        "take": "Puck carrier first; know the backdoor; trust your D."
       }
     },
     {
@@ -385,6 +403,15 @@
         "name": "Trench D-Zone",
         "rule": "Rule 1: Protect the middle. Net Man: protect the house.",
         "note": "The Net Man stays near the net, takes away the most dangerous player, and is the communicator and stabilizer. Five players, one unit: protect, pressure, outnumber. But someone always protects the house."
+      },
+      "goalieCorner": {
+        "read": "On a delayed penalty they have an extra attacker. When the puck is in a quiet spot, take quick looks to see who's sneaking in front.",
+        "concept": "Scan early, track the puck late, and talk: tell your D who's open.",
+        "question": {
+          "q": "Your teammates are all watching the puck. You see an opponent alone in front. What do you do?",
+          "a": "Call it out loud ('man in front!') so your D can pick him up, then get back to tracking the puck. You see the whole ice, so you're the best communicator out there."
+        },
+        "take": "Scan, track, talk."
       }
     },
     {
@@ -464,26 +491,30 @@
         "Don't pack in too tight. Keep enough space in the box to get to shooters.",
         "Stay on your toes. When the puck carrier moves toward the net, react right away instead of standing flat-footed.",
         "Know who challenges: the low D steps up to the shooter, and the top forward stays in his lane.",
-        "Active sticks: keep your stick on the ice and in the shooting and passing lanes, so even when you're a step late, your stick takes something away.",
-        "Goalies: challenge the shooter and focus on the angle. Get square to the puck (shoulders, hips and toes facing it) and line up on the puck, not the shooter's body. On a shot from that far out, be at the top of your blue crease."
+        "Active sticks: keep your stick on the ice and in the shooting and passing lanes, so even when you're a step late, your stick takes something away."
       ],
       "think": [
         {
           "q": "Why is being packed in too tight a problem on the penalty kill?",
           "a": "It leaves shooters wide open with time. A good box protects the middle but is still spread enough for a player to step out and take away the shot."
-        },
-        {
-          "q": "Goalies: where should you be for a shot from out near the blue line?",
-          "a": "Square to the puck, lined up on the puck (not the body), in the middle of the shooting triangle, at the top of your crease. That cuts down the angle so most shots hit you or miss the net."
         }
       ],
-      "takeaway": "PK: keep the box, don't get bunched, stay on your toes, and keep sticks active in the lanes. Low D challenges the shooter. Goalies: top of the blue on long shots.",
+      "takeaway": "PK: keep the box, don't get bunched, stay on your toes, and keep sticks active in the lanes. Low D challenges the shooter.",
       "game": "2026-11-22-phi",
       "status": "approved",
       "system": {
         "name": "PK Forecheck",
         "rule": "Box. Rule 2: Don't chase. Rule 3: Stay connected.",
         "note": "On the PK we keep our box and stay connected, but connected doesn't mean bunched up. Keep the box wide enough to reach shooters, and know whose job it is to step out so the right player challenges."
+      },
+      "goalieCorner": {
+        "read": "A shot is coming from far out on the penalty kill. Line up early and be ready before he shoots.",
+        "concept": "Angle and depth: middle of the shooting triangle, square to the puck, at the top of the blue crease.",
+        "question": {
+          "q": "Where should you be for a shot from out near the blue line?",
+          "a": "Square to the puck, lined up on the puck (not the body), centered in the shooting triangle, at the top of your crease. That takes away the open net beside and above you."
+        },
+        "take": "Top of the blue, square, centered."
       }
     },
     {
@@ -507,26 +538,30 @@
       ],
       "learn": [
         "Even a man down, gap up. Close the space so the puck carrier can't come at us with speed.",
-        "Be a little more conservative on the PK, but always force them wide. No middle.",
-        "Goalies: check your angles and challenge a shooter from that far out. Checking your angles means getting in the middle of the shooting triangle (puck to both posts), square to the puck, at the top of your blue crease. Don't over-challenge, or he can skate around you or pass."
+        "Be a little more conservative on the PK, but always force them wide. No middle."
       ],
       "think": [
         {
           "q": "We're a man down. Why should we still gap up instead of backing off?",
           "a": "Backing off gives the puck carrier speed and time to pick a spot. A good gap still lets us be careful, but it pushes them wide and takes away the shot from the middle."
-        },
-        {
-          "q": "Goalies: why come out to challenge a shooter who's far away?",
-          "a": "Coming out to the top of the crease, square and centered in the shooting triangle, takes away the open net beside and above you. From far out, a goalie in that spot should see it and stop it."
         }
       ],
-      "takeaway": "Short-handed off a faceoff: gap up, force them wide, no middle. Goalies: square, centered and at the top of the crease.",
+      "takeaway": "Short-handed off a faceoff: gap up, force them wide, no middle.",
       "game": "2026-11-22-phi",
       "status": "approved",
       "system": {
         "name": "PK Forecheck",
         "rule": "Pressure → Box → Outside → Stack. Rule 1: No middle.",
         "note": "Without the puck on the penalty kill: make them uncomfortable, protect the middle, force them wide, and take away the blue line. Gap up and push the puck carrier outside. Stay connected, but don't give them a free lane through the middle."
+      },
+      "goalieCorner": {
+        "read": "Right off the faceoff, they come straight at you. Be ready from the drop of the puck, not after the first pass.",
+        "concept": "Check your angles: middle of the shooting triangle, square, top of the crease. Don't over-challenge.",
+        "question": {
+          "q": "Why come out to challenge a shooter who's far away?",
+          "a": "Coming out to the top of the crease, square and centered, takes away the open net beside and above you. From far out, a goalie in that spot should see it and stop it."
+        },
+        "take": "Ready at the drop; square, centered, top of the crease."
       }
     },
     {
@@ -783,6 +818,15 @@
         "name": "PK Forecheck",
         "rule": "Pressure → Box → Outside → Stack. Rule 3: Stay connected.",
         "note": "Our PK forecheck did its job. Once they're set up, the box has to stay connected and aware of everyone, not just the puck. Same rule as our Backchecking card: don't puck watch, find your man, and when in doubt, take the weak side."
+      },
+      "goalieCorner": {
+        "read": "On the PK, someone is always open. Before the pass comes across, know where the weak-side player is.",
+        "concept": "Front door and backdoor: stay square to the puck, but know the backdoor threat and be ready to push across.",
+        "question": {
+          "q": "How can a goalie help when a weak-side player is sneaking in on the PK?",
+          "a": "Take quick looks when the puck is in a quiet spot, call out the open player to your D, and stay square to the puck. If the pass comes, push hard across and get set."
+        },
+        "take": "Look, talk, stay square."
       }
     },
     {
@@ -828,6 +872,15 @@
         "name": "Trench D-Zone",
         "rule": "Rule 5: Win it → attack. Rule 1: Protect the middle.",
         "note": "Win It → Head Up → Attack starts with a clean breakout: a winger ready with his stick on the ice, or the puck off the glass and out. If we don't get it out, it's Protect the Middle: the Net Man takes away the most dangerous player, and everyone knows their man, not just the puck."
+      },
+      "goalieCorner": {
+        "read": "After the breakout fails, the puck stays in our zone. Re-read the play: who's open, and where is the puck going next?",
+        "concept": "Off-puck awareness: scan early, track the puck late, and talk to your teammates.",
+        "question": {
+          "q": "Three of your teammates are around the net, but an opponent is open. What can you do?",
+          "a": "Call out the open player so a teammate picks him up, and keep tracking the puck. Talking is one of a goalie's best defensive tools."
+        },
+        "take": "See it, say it."
       }
     },
     {
@@ -873,6 +926,15 @@
         "name": "PK Forecheck",
         "rule": "Pressure → Box → Outside → Stack. Rule 1: No middle.",
         "note": "PK starts with pressure: make them uncomfortable. When we win it, the job is to get it out: glass and out, or swing the net if there's time. Never force it through the middle."
+      },
+      "goalieCorner": {
+        "read": "On the PK, every whistle helps your team. When you make the first save, think about where the rebound goes.",
+        "concept": "Rebound control on the PK: catch it or cover it when you can, and steer low shots away from the slot.",
+        "question": {
+          "q": "You make a save on the PK and the puck is loose near you. Why might freezing it be the best play?",
+          "a": "A whistle stops their pressure, gives your team a breath and maybe a change. On the PK, a controlled save is better than a rebound into traffic."
+        },
+        "take": "Control it, freeze it, get the whistle."
       }
     },
     {
@@ -901,23 +963,27 @@
         {
           "q": "Why do we tie up our man right after the faceoff, even if we win the draw?",
           "a": "It stops the other team from jumping into open ice with speed. A quick bump buys our team a second to get organized."
-        },
-        {
-          "q": "Goalies: why is staying in position better than selling out to make a big save?",
-          "a": "If you're square, centered in the shooting triangle and at the top of the crease, most shots hit you or miss the net, and you're still in place for a rebound. If you sell out and miss, you're out of the play."
         }
       ],
-      "takeaway": "Faceoffs: bump your man. Breakdowns: gap up harder and drive them wide. Goalies: stay set and in position.",
+      "takeaway": "Faceoffs: bump your man. Breakdowns: gap up harder and drive them wide.",
       "learn": [
         "On faceoffs, briefly tie up your man. Every forward engages with their opponent: just a bump, but enough to slow them down.",
         "Know where your teammates are so we don't take each other out.",
-        "When something goes wrong (a fall, a lost draw), gap up even harder. Watch his middle and drive him wide.",
-        "Goalies: don't sell out and end up out of position. Get square to the puck (shoulders, hips and toes facing it), line up on the puck, not the shooter's body, and set your depth at the top of the blue crease. Challenge too far and he can skate around you or pass. Stay set so you're ready for the rebound or second shot."
+        "When something goes wrong (a fall, a lost draw), gap up even harder. Watch his middle and drive him wide."
       ],
       "system": {
         "name": "Backchecking",
         "rule": "Strong-side D: tight gap, force the attacker outside the dots.",
         "note": "Count → Scan → Communicate → Match up. When a teammate falls, the next player recognizes it and closes the gap: tight gap, take away the middle, drive him wide. Backcheckers skate until they're goal-side."
+      },
+      "goalieCorner": {
+        "read": "When the defense breaks down, you might face a shooter with time. Stay calm and make him beat you.",
+        "concept": "Stay set and don't sell out: square, on your angle, feet set, ready for the rebound.",
+        "question": {
+          "q": "Why is staying in position better than diving early to make a big save?",
+          "a": "If you're square, centered and set, most shots hit you or miss the net, and you're still in place for a rebound. If you sell out and miss, you're out of the play."
+        },
+        "take": "Stay set; make him beat you."
       }
     }
   ]
