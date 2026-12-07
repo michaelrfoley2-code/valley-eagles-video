@@ -523,6 +523,61 @@
         "rule": "Pressure → Box → Outside → Stack. Rule 1: No middle.",
         "note": "Without the puck on the penalty kill: make them uncomfortable, protect the middle, force them wide, and take away the blue line. Gap up and push the puck carrier outside. Stay connected, but don't give them a free lane through the middle."
       }
+    },
+    {
+      "id": "20261206-val-1",
+      "game": "2026-12-06-stb",
+      "type": "for",
+      "order": 1,
+      "status": "approved",
+      "title": "Keep it, give and go, shoot from the point",
+      "scorer": "#66",
+      "video": "videos/2026-12-06_STB_Valley_Goal_1.mp4",
+      "keyMoment": {
+        "t": 19,
+        "label": "The shot (approx.)"
+      },
+      "concepts": [
+        "Offensive Zone Play",
+        "Passing and Receiving",
+        "Moving Without the Puck",
+        "Shooting and Scoring"
+      ],
+      "breakdown": "Valley holds the puck in the offensive zone and moves it with patience. #52 and #96 work a give-and-go (pass, move to open ice, get it back) that opens up space, and the puck gets to #66 at the point for a good shot that goes in.",
+      "didWell": [
+        "Possession: we keep the puck in their zone and make them chase.",
+        "Give and go: #52 and #96 don't stand still after passing. They move to open ice to get it back.",
+        "Puck movement creates the shooting lane instead of forcing a shot into traffic.",
+        "#66 takes a good shot from the point when the lane opens."
+      ],
+      "system": {
+        "name": "2-3 OZone Forecheck",
+        "rule": "Rule 3: Possession = five attack.",
+        "note": "Once we have the puck in their zone, all five are part of the attack. Head up, read your options, pass first, and shoot when it's there. The D at the point are shooters too."
+      },
+      "think": [
+        {
+          "q": "In a give-and-go, what's the most important thing the passer does after the pass?",
+          "a": "Move! Skate to open ice right away so you're ready for the return pass. Standing still lets the defender stay with you."
+        },
+        {
+          "q": "Why is moving the puck before the shot better than shooting right away?",
+          "a": "Passing moves the defenders and the goalie. When they shift, a shooting lane opens, and the shot has a better chance of getting through."
+        }
+      ],
+      "takeaway": "In the O-zone: keep it, pass and move, and when the lane opens from the point, shoot.",
+      "assists": [
+        "#52",
+        "#96"
+      ],
+      "when": "1st period, 12:35 left",
+      "onIce": [
+        "#52",
+        "#66",
+        "#15",
+        "#71",
+        "#96"
+      ]
     }
   ]
 }
