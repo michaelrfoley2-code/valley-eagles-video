@@ -680,6 +680,50 @@
         "rule": "Rule 2: Two go, three hold.",
         "note": "Two forwards attack the puck while F3 and the D hold. The third forward staying high keeps us safe and ready to support. Once we win it, possession = five attack: everyone goes to the net and shooting areas."
       }
+    },
+    {
+      "id": "20261122-sky-1",
+      "game": "2026-11-22-sky",
+      "type": "against",
+      "order": 1,
+      "status": "approved",
+      "title": "Learning moment: PK forecheck works, then don't lose the weak side",
+      "video": "videos/2026-11-22_SKY_Goal_1.mp4",
+      "when": "1st period, 13:50 left (Skylands power play)",
+      "keyMoment": null,
+      "concepts": [
+        "Special Teams",
+        "Forechecking",
+        "Gap Control",
+        "Defensive Zone Play",
+        "Communication"
+      ],
+      "breakdown": "We're on the penalty kill. Our neutral-zone forecheck does a good job slowing Skylands down while we change, with an active stick in the lanes. Once the change is done, we don't gap up enough and we get too focused on the puck. A Skylands player on the weak side is left uncovered, they have time to get him the puck, and he scores wide open.",
+      "didWell": [
+        "A good neutral-zone forecheck on the PK that buys us time to change.",
+        "Active stick: it takes away passing lanes while we're changing."
+      ],
+      "think": [
+        {
+          "q": "Why did the weak-side player end up wide open?",
+          "a": "Everyone was watching the puck. Nobody had him, so when the pass came across, he had time and space to shoot."
+        },
+        {
+          "q": "After a successful change on the PK, what should we do right away?",
+          "a": "Get in our shape and gap up. Pressure the puck carrier and find the players away from the puck, so they can't pick an easy pass."
+        }
+      ],
+      "takeaway": "On the PK: active sticks, gap up after the change, and always know who has the weak side.",
+      "learn": [
+        "After the change, gap up. Close the space so they don't have time to set up and pick a pass.",
+        "Don't puck watch. Know where every opponent is, especially away from the puck.",
+        "Weak side: someone always has the player on the far side. When in doubt, take the weak side."
+      ],
+      "system": {
+        "name": "PK Forecheck",
+        "rule": "Pressure → Box → Outside → Stack. Rule 3: Stay connected.",
+        "note": "Our PK forecheck did its job. Once they're set up, the box has to stay connected and aware of everyone, not just the puck. Same rule as our Backchecking card: don't puck watch, find your man, and when in doubt, take the weak side."
+      }
     }
   ]
 }
