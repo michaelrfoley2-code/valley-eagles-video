@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Goalie shot log</title>
+<meta name="claude:search" content="A phone-friendly shot logging page for a youth hockey team. Tap where each shot came from on a half-rink drawing, mark extras like screens or tips, then record a save with its rebound result or a goal with where it went in the net. Similar to a hockey shot chart or stat tracker.">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rink-side clipboard — fast, thumb-sized, no thinking required
+   IDEA: the scorekeeper's shot chart, digitized
+   PICTURE: half rink with our net at top; tap = shot spot
+   COLOUR/TYPE: team black, varsity gold, white ice; Saira Condensed + Barlow
+   LAYOUT: one column; setup row, rink, extras, result, follow-up */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#0b0b0b);--card:light-dark(#fff,#171717);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#555,#a6a6a6);--line:light-dark(#ddd6c6,#2c2c2c);--gold:#f1b821;--red:#c62828;--blk:#0b0b0b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
+h1,h2{font-family:"Saira Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blk);color:#fff;border-bottom:4px solid var(--gold);padding:10px 0}
+header .wrap{display:flex;align-items:center;gap:10px}
+header img{height:42px}
+header h1{font-size:26px}
+header small{color:var(--gold);display:block;font-size:13px}
+#warn{display:none;background:var(--red);color:#fff;padding:10px 14px;font-weight:600}
+#warn.on{display:block}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0}
+.setup label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+.setup select,.setup input{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink)}
+.full{grid-column:1/-1}
+.setup label[hidden]{display:none}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.seg button,.chip,.big,.opt{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed=true],.chip[aria-pressed=true],.opt[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
+.lbl{font-family:"Saira Condensed",sans-serif;font-size:20px;margin:14px 0 4px}
+</style>
+<div id="warn"></div>
+<header><div class="wrap"><img src="../logo.png" alt="Valley Eagles"><div><h1>Goalie shot log</h1><small>One entry per shot on goal · Coach-only data</small></div></div></header>
+<main class="wrap">
+  <div class="setup">
+    <label class="full">Game<select id="game"></select></label>
+    <label class="full" id="otherWrap" hidden>Game (date and opponent)<input id="other" placeholder="12/12 vs Syracuse"></label>
+    <label>Goalie #<select id="goalie"><option>60</option><option>50</option><option value="other">Other #</option></select></label>
+    <label>Catches<select id="hand"><option value="L">Left (regular)</option><option value="R">Right</option></select></label>
+    <label class="full" id="gOtherWrap" hidden>Goalie number<input id="gOther" inputmode="numeric" maxlength="3" placeholder="#"></label>
+    <label class="full">Your initials<input id="who" maxlength="6" placeholder="e.g. JS" autocomplete="off"></label>
+  </div>
+  <div class="lbl">Period</div>
+  <div class="seg" id="per"><button data-v="1" aria-pressed="true">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="OT">OT</button></div>
+  <div class="lbl">Situation</div>
+  <div class="seg" id="sit"><button data-v="EV" aria-pressed="true">Even</button><button data-v="PP">Our PP</button><button data-v="PK">Our PK</button></div>
+
+<style>
+.rinkbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:10px}
+#rink{width:100%;height:auto;display:block;touch-action:manipulation;cursor:crosshair}
+.zone{font-weight:700;text-align:center;min-height:24px;margin-top:4px}
+</style>
+  <div class="lbl">1 · Tap where the shot came from</div>
+  <div class="rinkbox">
+    <svg id="rink" viewBox="-44 -2 88 81" role="img" aria-label="Half rink, our net at top. Tap to mark the shot location.">
+      <path d="M-42.5 74 V18 Q-42.5 -1 -23.5 -1 H23.5 Q42.5 -1 42.5 18 V74 Z" fill="#fff" stroke="#9aa" stroke-width=".6"/>
+      <line x1="-42" x2="42" y1="10" y2="10" stroke="#d33" stroke-width=".4"/>
+      <path d="M-6 10 A6 6 0 0 0 6 10 Z" fill="#cfe6ff" stroke="#d33" stroke-width=".3"/>
+      <rect x="-3" y="6.7" width="6" height="3.3" fill="none" stroke="#d33" stroke-width=".5"/>
+      <g fill="none" stroke="#d33" stroke-width=".35"><circle cx="-22" cy="30" r="15"/><circle cx="22" cy="30" r="15"/></g>
+      <g fill="#d33"><circle cx="-22" cy="30" r="1"/><circle cx="22" cy="30" r="1"/></g>
+      <rect x="-42.5" y="72.8" width="85" height="1.2" fill="#2a5bd7"/>
+      <g fill="rgba(241,184,33,.18)" stroke="rgba(180,130,0,.5)" stroke-width=".25" stroke-dasharray="1 1"><path id="z-in" d="M-3 10 L-11 35 H11 L3 10 Z"/></g>
+      <text x="0" y="5" font-size="3" text-anchor="middle" fill="#666">Our net</text>
+      <text x="0" y="78.6" font-size="2.6" text-anchor="middle" fill="#2a5bd7">Blue line</text>
+      <g id="mark"></g>
+    </svg>
+    <div class="zone" id="zone" aria-live="polite">No spot yet</div>
+  </div>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.big{min-height:64px;font-size:22px;font-family:"Saira Condensed",sans-serif}
+.big.save[aria-pressed=true]{background:#1b8a3a;border-color:#1b8a3a;color:#fff}
+.big.goal[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.big:disabled{opacity:.4}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.opt{min-height:56px}
+.net{border:3px solid var(--red);border-radius:6px;padding:6px;background:var(--card)}
+.netcap{font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+#step3{display:none}#step3.on{display:block}
+</style>
+  <div class="lbl">2 · Anything special? (tap all that apply)</div>
+  <div class="chips" id="extras">
+    <button class="chip" data-v="screen">Screened</button>
+    <button class="chip" data-v="tip">Tipped / deflected</button>
+    <button class="chip" data-v="pass">Pass across first</button>
+    <button class="chip" data-v="rebound">Rebound shot</button>
+    <button class="chip" data-v="rush">Breakaway / odd-man</button>
+  </div>
+  <div class="lbl">3 · Result</div>
+  <div class="res"><button class="big save" id="bSave" disabled>SAVE</button><button class="big goal" id="bGoal" disabled>GOAL</button></div>
+  <div id="step3">
+    <div id="rebWrap"><div class="lbl">4 · What happened to the puck?</div>
+      <div class="grid2" id="reb">
+        <button class="opt" data-v="frozen">Frozen (whistle)</button>
+        <button class="opt" data-v="safe">Steered to corner / safe</button>
+        <button class="opt" data-v="loose">Loose in front</button>
+        <button class="opt" data-v="slot">Kicked back to the slot</button>
+      </div></div>
+    <div id="netWrap"><div class="lbl">4 · Where did it go in? (looking from the shooter)</div>
+      <div class="net"><div class="grid3" id="netg"></div></div>
+      <div class="netcap" id="netcap"></div></div>
+  </div>
+
+<style>
+.foot{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.count{font-family:"Saira Condensed",sans-serif;font-size:22px}
+.ghost{min-height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600;padding:6px 14px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--blk);color:#fff;border:2px solid var(--gold);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.help{font-size:14px;color:var(--mute);margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+</style>
+  <div class="foot"><div class="count" id="count">0 shots this game</div><div><span id="pend" class="help" style="border:0;margin:0;padding:0"></span> <button class="ghost" id="undo">Undo last</button></div></div>
+  <p class="help">Log every shot on goal (saves and goals). Missed nets and blocked shots don't count. Tip: log from the BenchIQ game film so you can pause and replay.</p>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ===== CONFIG: filled in from the coach's Google Form pre-filled link ===== */
+const FORM={action:'',fields:{id:'',action:'',game:'',goalie:'',period:'',situation:'',zone:'',location:'',extras:'',result:'',rebound:'',netspot:'',loggedby:'',time:''}};
+/* ======================================================================== */
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('gl-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gl-'+k,JSON.stringify(v))}catch(e){}}};
+const ready=!!(FORM.action&&FORM.fields.id);
+if(!ready){$('#warn').textContent='Setup not finished: shots will be saved on this phone and sent once the coach connects the Google Form.';$('#warn').classList.add('on')}
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+const seg=(el,cb)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});
+const val=el=>el.querySelector('[aria-pressed=true]')?.dataset.v||'';
+let spot=null,result='';
+/* games */
+fetch('../highlights.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
+  const gs=[...j.games].sort((a,b)=>b.date.localeCompare(a.date));
+  $('#game').innerHTML=gs.map(g=>`<option value="${g.id}"></option>`).join('')+'<option value="other"></option>';
+  [...$('#game').options].forEach((o,i)=>{o.textContent=i<gs.length?`${gs[i].date.slice(5).replace('-','/')} vs ${gs[i].opponent}`:'Other game…'});
+  $('#game').value=store.get('game',gs[0]?.id||'other');onGame();
+}).catch(()=>{$('#game').innerHTML='<option value="other">Other game…</option>';onGame()});
+const onGame=()=>{$('#otherWrap').hidden=$('#game').value!=='other';store.set('game',$('#game').value);updCount()};
+$('#game').addEventListener('change',onGame);
+$('#other').value=store.get('other','');$('#other').addEventListener('input',e=>{store.set('other',e.target.value);updCount()});
+$('#who').value=store.get('who','');$('#who').addEventListener('input',e=>store.set('who',e.target.value));
+$('#goalie').value=store.get('goalie','60');$('#gOther').value=store.get('gOther','');
+const onG=()=>{$('#gOtherWrap').hidden=$('#goalie').value!=='other';store.set('goalie',$('#goalie').value)};onG();
+$('#goalie').addEventListener('change',onG);$('#gOther').addEventListener('input',e=>store.set('gOther',e.target.value));
+const goalieNo=()=>$('#goalie').value==='other'?$('#gOther').value.trim():$('#goalie').value;
+$('#hand').value=store.get('hand','L');$('#hand').addEventListener('change',e=>{store.set('hand',e.target.value);drawNet()});
+seg($('#per'));seg($('#sit'));
+$('#extras').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+/* rink tap */
+const svg=$('#rink');
+const zoneOf=(x,y)=>{const d=y-10,ax=Math.abs(x);
+  if(d<0)return'Behind the net';
+  if(d<=25&&ax<=3+d*0.32)return'Inner slot';
+  if(ax>22&&d<14)return'Sharp angle';
+  if(d<=40&&ax<=22)return'Outer slot';
+  if(d>48)return'Point';
+  return'Wing'};
+svg.addEventListener('click',e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+  const x=Math.max(-42,Math.min(42,q.x)),y=Math.max(-1,Math.min(73,q.y));
+  spot={x:Math.round(x),y:Math.round(y-10),zone:zoneOf(x,y)};
+  $('#mark').innerHTML=`<circle cx="${x}" cy="${y}" r="2.2" fill="#111" stroke="#f1b821" stroke-width=".9"/>`;
+  $('#zone').textContent=spot.zone;$('#bSave').disabled=$('#bGoal').disabled=false});
+/* net grid (shooter's view) */
+const drawNet=()=>{const L=$('#hand').value==='L';const g=L?['Blocker','Glove']:['Glove','Blocker'];
+  const cells=[[`high-${g[0].toLowerCase()}`,`High ${g[0].toLowerCase()}`],['high-middle','High middle'],[`high-${g[1].toLowerCase()}`,`High ${g[1].toLowerCase()}`],[`low-${g[0].toLowerCase()}`,`Low ${g[0].toLowerCase()}`],['five-hole','Five-hole'],[`low-${g[1].toLowerCase()}`,`Low ${g[1].toLowerCase()}`]];
+  $('#netg').innerHTML=cells.map(([v,t])=>`<button class="opt" data-v="${v}">${t}</button>`).join('');
+  $('#netcap').textContent=`Goalie catches ${L?'left (glove on your right)':'right (glove on your left)'}`};
+drawNet();
+const setResult=r=>{result=r;$('#bSave').setAttribute('aria-pressed',r==='save');$('#bGoal').setAttribute('aria-pressed',r==='goal');
+  $('#step3').classList.add('on');$('#rebWrap').hidden=r!=='save';$('#netWrap').hidden=r!=='goal';$('#step3').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('#bSave').addEventListener('click',()=>setResult('save'));
+$('#bGoal').addEventListener('click',()=>setResult('goal'));
+/* queue + send */
+let queue=store.get('queue',[]);let log=store.get('log',[]);
+const gameKey=()=>$('#game').value==='other'?('other:'+$('#other').value.trim()):$('#game').value;
+const updCount=()=>{const n=log.filter(s=>s.game===gameKey()).length;$('#count').textContent=`${n} shot${n===1?'':'s'} this game`;$('#pend').textContent=queue.length?`${queue.length} waiting to send ·`:''};
+const send=async row=>{if(!ready)throw new Error('not ready');const b=new URLSearchParams();for(const[k,id] of Object.entries(FORM.fields))if(id)b.append(id,row[k]??'');
+  await fetch(FORM.action,{method:'POST',mode:'no-cors',body:b})};
+let flushing=false;
+const flush=async()=>{if(flushing||!queue.length||!ready)return;flushing=true;
+  while(queue.length){try{await send(queue[0]);queue.shift();store.set('queue',queue)}catch(e){break}}
+  flushing=false;updCount()};
+window.addEventListener('online',flush);setInterval(flush,20000);
+const record=(extra)=>{if(!spot||!result)return;
+  if(!$('#who').value.trim()){toast('Add your initials first');$('#who').focus();return}
+  if($('#game').value==='other'&&!$('#other').value.trim()){toast('Type the game first');$('#other').focus();return}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const row={id,action:'SHOT',game:gameKey(),goalie:goalieNo(),period:val($('#per')),situation:val($('#sit')),zone:spot.zone,location:`${spot.x},${spot.y}`,
+    extras:[...$('#extras').querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.v).join(' '),result,rebound:result==='save'?extra:'',netspot:result==='goal'?extra:'',loggedby:$('#who').value.trim(),time:new Date().toLocaleString()};
+  queue.push(row);log.push({id,game:row.game});store.set('queue',queue);store.set('log',log.slice(-500));
+  toast(`Shot logged ✓ (${result==='save'?'save':'goal'})`);reset();updCount();flush()};
+const reset=()=>{spot=null;result='';$('#mark').innerHTML='';$('#zone').textContent='No spot yet';$('#bSave').disabled=$('#bGoal').disabled=true;
+  ['#bSave','#bGoal'].forEach(s=>$(s).setAttribute('aria-pressed',false));$('#extras').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',false));$('#step3').classList.remove('on');window.scrollTo({top:$('#rink').getBoundingClientRect().top+scrollY-80,behavior:'smooth'})};
+$('#reb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)record(b.dataset.v)});
+$('#netg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)record(b.dataset.v)});
+$('#undo').addEventListener('click',()=>{const last=[...log].reverse().find(s=>s.game===gameKey());if(!last){toast('Nothing to undo');return}
+  log=log.filter(s=>s.id!==last.id);store.set('log',log);
+  const qi=queue.findIndex(r=>r.id===last.id);
+  if(qi>=0){queue.splice(qi,1)}else{queue.push({id:last.id,action:'UNDO',game:last.game,loggedby:$('#who').value.trim(),time:new Date().toLocaleString()})}
+  store.set('queue',queue);toast('Last shot removed');updCount();flush()});
+updCount();flush();
+}
+</script>
+</body>
+</html>
