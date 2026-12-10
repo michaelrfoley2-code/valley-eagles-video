@@ -82,6 +82,46 @@
         "url": "https://benchiq.hockey/gf/b112038f495249bfb7841e14d617f055",
         "source": "BenchIQ"
       }
+    },
+    {
+      "id": "2026-12-11-nfc",
+      "date": "2026-12-11",
+      "time": "11:50",
+      "opponent": "Niagara Falls Canucks",
+      "event": "MHR Tournament",
+      "upcoming": true
+    },
+    {
+      "id": "2026-12-11-rja",
+      "date": "2026-12-11",
+      "time": "17:00",
+      "opponent": "Rochester Jr Americans",
+      "event": "MHR Tournament",
+      "upcoming": true
+    },
+    {
+      "id": "2026-12-12-glb",
+      "date": "2026-12-12",
+      "time": "12:00",
+      "opponent": "Glancaster Bombers",
+      "event": "MHR Tournament",
+      "upcoming": true
+    },
+    {
+      "id": "2026-12-12-mhr-cons",
+      "date": "2026-12-12",
+      "time": "20:40",
+      "opponent": "MHR Consolation, 3rd vs 4th (if we play)",
+      "event": "MHR Tournament",
+      "upcoming": true
+    },
+    {
+      "id": "2026-12-13-mhr-final",
+      "date": "2026-12-13",
+      "time": "13:00",
+      "opponent": "MHR Championship (if we play)",
+      "event": "MHR Tournament",
+      "upcoming": true
     }
   ],
   "clips": [

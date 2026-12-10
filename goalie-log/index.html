@@ -147,10 +147,15 @@ const val=el=>el.querySelector('[aria-pressed=true]')?.dataset.v||'';
 let spot=null,result='';
 /* games */
 fetch('../highlights.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
-  const gs=[...j.games].sort((a,b)=>b.date.localeCompare(a.date));
+  const key=g=>g.date+' '+(g.time||'00:00');const gs=[...j.games].sort((a,b)=>key(b).localeCompare(key(a)));
   $('#game').innerHTML=gs.map(g=>`<option value="${g.id}"></option>`).join('')+'<option value="other"></option>';
-  [...$('#game').options].forEach((o,i)=>{o.textContent=i<gs.length?`${gs[i].date.slice(5).replace('-','/')} vs ${gs[i].opponent}`:'Other game…'});
-  $('#game').value=store.get('game',gs[0]?.id||'other');onGame();
+  const t12=t=>{if(!t)return'';let[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return` ${h}:${String(m).padStart(2,'0')}${ap}`};
+  [...$('#game').options].forEach((o,i)=>{o.textContent=i<gs.length?`${gs[i].date.slice(5).replace('-','/')}${t12(gs[i].time)} vs ${gs[i].opponent}`:'Other game…'});
+  const now=new Date(),today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  const mins=now.getHours()*60+now.getMinutes();const toM=t=>{const[h,m]=(t||'0:0').split(':').map(Number);return h*60+m};
+  const live=gs.filter(g=>g.date===today&&g.time&&toM(g.time)-30<=mins).sort((a,b)=>toM(b.time)-toM(a.time))[0];
+  const saved=store.get('game',null);
+  $('#game').value=live?live.id:(saved&&gs.some(g=>g.id===saved)?saved:(gs.find(g=>!g.upcoming)?.id||'other'));onGame();
 }).catch(()=>{$('#game').innerHTML='<option value="other">Other game…</option>';onGame()});
 const onGame=()=>{$('#otherWrap').hidden=$('#game').value!=='other';store.set('game',$('#game').value);updCount()};
 $('#game').addEventListener('change',onGame);
