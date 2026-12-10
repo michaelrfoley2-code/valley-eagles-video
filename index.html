@@ -43,7 +43,7 @@ nav .coachonly{display:none}body.coach nav .coachonly{display:flex}
 <header><div class="wrap">
   <img class="crest" src="logo.png" alt="Valley Eagles logo">
   <div class="brand"><b>VALLEY EAGLES</b><small>13U AA · 2013 · 2026–27 Video Center</small></div>
-  <nav><a href="#" data-nav="home">Home</a><a href="#library" data-nav="library">Library</a><a href="#full-games" data-nav="games">Full Games</a><a href="#plus-minus" data-nav="pm" class="coachonly">+/−</a><a id="popout" href="#" target="_blank" rel="noopener" hidden>Open full window ↗</a></nav>
+  <nav><a href="#" data-nav="home">Home</a><a href="#library" data-nav="library">Library</a><a href="#full-games" data-nav="games">Full Games</a><a href="#plus-minus" data-nav="pm" class="coachonly">+/−</a><a href="#goalies" data-nav="gk" class="coachonly">Goalies</a><a id="popout" href="#" target="_blank" rel="noopener" hidden>Open full window ↗</a></nav>
 </div></header>
 <div id="coachbar"><div class="wrap">Coach view — drafts are showing. Players only see clips marked approved.</div></div>
 
@@ -106,6 +106,20 @@ main{padding:clamp(20px,3vw,40px) 0 48px}
 .pm th,.pm td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}.pm td.n,.pm th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pos{color:#1b8a3a;font-weight:700}.neg{color:#c62828;font-weight:700}
 .warn{background:light-dark(#fff4d6,#2a2412);border:1px solid var(--gold);border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile b{display:block;font:800 clamp(28px,6vw,38px)/1 "Saira Condensed",sans-serif}
+.tile span{font-size:14px;color:var(--mute)}
+.gk2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:800px){.gk2{grid-template-columns:minmax(0,1fr)}}
+.netbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border:4px solid #c62828;border-radius:8px;padding:4px;background:var(--card)}
+.netbox div{min-height:64px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;text-align:center;padding:4px}
+.netbox b{font:800 26px/1 "Saira Condensed",sans-serif}
+.bar{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--gold)}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;font-size:14px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 footer button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:8px 12px;min-height:44px}
@@ -204,8 +218,49 @@ function pm(){
   <table class="pm stack" style="margin-top:8px"><thead><tr><th>Goal</th><th>Time</th><th>Strength</th><th>On ice</th></tr></thead><tbody>${(g.events||[]).map(e=>`<tr><td>${e.type==='for'?'Valley':esc(g.opponent)}</td><td>${e.period?`P${e.period} ${esc(e.time)}`:'time needed'}</td><td>${esc(e.strength)}</td><td>${e.onIce.length?e.onIce.map(esc).join(', '):'<span class="neg">needed</span>'}</td></tr>`).join('')}</tbody></table></div>`).join('')}</section>`;
 }
 
+function goalies(){
+  navSet('gk');const all=D.goalieShots||[];
+  const gs=[...new Set(all.map(s=>s.goalie))].sort(),gm=[...new Set(all.map(s=>s.game))];
+  const gname=id=>{const g=game(id);return g.date?`${fmtDate(g.date)} vs ${g.opponent}`:id};
+  app.innerHTML=`<h1 style="font-size:clamp(32px,4vw,44px);margin-bottom:6px">Goalie report</h1>
+  <p class="meta" style="margin:0 0 12px">Coach only. Never shown on the public site. Built from the parent shot log. A goal against isn't automatically the goalie's fault, and small samples move a lot: read every number with its shot count.</p>
+  <div class="filters" style="grid-template-columns:repeat(2,minmax(0,1fr))"><select id="gkG" aria-label="Goalie"><option value="">All goalies</option>${gs.map(g=>`<option>${esc(g)}</option>`).join('')}</select>
+  <select id="gkM" aria-label="Game"><option value="">All logged games</option>${gm.map(g=>`<option value="${esc(g)}">${esc(gname(g))}</option>`).join('')}</select></div><div id="gkOut"></div>`;
+  const zoneOf=(x,y)=>{const ax=Math.abs(x);if(y<0)return'Behind the net';if(y<=25&&ax<=10)return'Inner slot';if(ax>22&&y<14)return'Sharp angle';if(y<=40&&ax<=22)return'Outer slot';if(y>48)return'Point';return'Wing'};
+  const HD=s=>zoneOf(s.x,s.y)==='Inner slot'||s.extras.some(e=>['tip','pass','rebound','rush'].includes(e));
+  const CLEAN=s=>!s.extras.some(e=>['screen','tip','pass','rebound'].includes(e));
+  const pct=(a,b)=>b?(a/b).toFixed(3).replace(/^0/,''):'—';
+  const run=()=>{const g=$gG.value,m=$gM.value;const S=all.filter(s=>(!g||s.goalie===g)&&(!m||s.game===m));
+    if(!S.length){out.innerHTML='<p class="empty">No shots logged for this selection yet.</p>';return}
+    const sv=L=>{const n=L.length,gl=L.filter(s=>s.result==='goal').length;return{n,gl,p:pct(n-gl,n)}};
+    const A=sv(S),H=sv(S.filter(HD)),C=sv(S.filter(CLEAN));const saves=S.filter(s=>s.result==='save'&&s.rebound);
+    const ctrl=saves.filter(s=>s.rebound==='frozen'||s.rebound==='safe').length;
+    const tile=(v,l,n)=>`<div class="tile"><b>${v}</b><span>${l}<br>${n}</span></div>`;
+    const zones=['Inner slot','Outer slot','Wing','Point','Sharp angle','Behind the net'].map(z=>({z,...sv(S.filter(s=>zoneOf(s.x,s.y)===z))})).filter(r=>r.n);
+    const net={};S.filter(s=>s.netspot).forEach(s=>net[s.netspot]=(net[s.netspot]||0)+1);
+    const cells=[['high-blocker','High blocker'],['high-middle','High middle'],['high-glove','High glove'],['low-blocker','Low blocker'],['five-hole','Five-hole'],['low-glove','Low glove']];
+    const rb={frozen:0,safe:0,loose:0,slot:0};saves.forEach(s=>rb[s.rebound]=(rb[s.rebound]||0)+1);const rbMax=Math.max(1,...Object.values(rb));
+    const notes=[...new Set(S.map(s=>s.game))].map(id=>D.goalieLogNotes?.[id]).filter(Boolean);
+    const flags=S.filter(s=>s.flag);
+    out.innerHTML=`<div class="tiles">${tile(A.p,'Save %',`${A.n-A.gl}/${A.n} shots`)}${tile(H.p,'High-danger save %',`${H.n-H.gl}/${H.n} shots`)}${tile(C.p,'Clean-shot save %',`${C.n-C.gl}/${C.n} shots`)}${tile(saves.length?Math.round(100*ctrl/saves.length)+'%':'—','Rebounds controlled',`${ctrl}/${saves.length} saves`)}</div>
+    <div class="gk2"><div class="panel"><h2 style="font-size:24px;margin-bottom:6px">Where shots came from</h2>
+      <svg viewBox="-44 -2 88 81" style="width:100%;height:auto;display:block" role="img" aria-label="Shot map">
+      <path d="M-42.5 74 V18 Q-42.5 -1 -23.5 -1 H23.5 Q42.5 -1 42.5 18 V74 Z" fill="#fff" stroke="#9aa" stroke-width=".6"/>
+      <line x1="-42" x2="42" y1="10" y2="10" stroke="#d33" stroke-width=".4"/><path d="M-6 10 A6 6 0 0 0 6 10 Z" fill="#cfe6ff" stroke="#d33" stroke-width=".3"/><rect x="-3" y="6.7" width="6" height="3.3" fill="none" stroke="#d33" stroke-width=".5"/>
+      <g fill="none" stroke="#d33" stroke-width=".35"><circle cx="-22" cy="30" r="15"/><circle cx="22" cy="30" r="15"/></g><rect x="-42.5" y="72.8" width="85" height="1.2" fill="#2a5bd7"/>
+      <rect x="-10" y="10" width="20" height="25" fill="rgba(241,184,33,.15)" stroke="rgba(180,130,0,.5)" stroke-width=".25" stroke-dasharray="1 1"/>
+      ${S.map(s=>`<circle cx="${+s.x}" cy="${+s.y+10}" r="${s.result==='goal'?2:1.5}" fill="${s.result==='goal'?'#c62828':'#1b8a3a'}" stroke="#fff" stroke-width=".4" opacity=".9"/>`).join('')}
+      </svg><div class="legend"><span><i class="dot" style="background:#1b8a3a"></i>Save</span><span><i class="dot" style="background:#c62828"></i>Goal</span><span>Shaded box = inner slot</span></div>
+      <table class="pm stack" style="margin-top:10px"><thead><tr><th>Zone</th><th class="n">Shots</th><th class="n">Goals</th><th class="n">Save %</th></tr></thead><tbody>${zones.map(r=>`<tr><td>${r.z}</td><td class="n">${r.n}</td><td class="n">${r.gl}</td><td class="n">${r.p}</td></tr>`).join('')}</tbody></table></div>
+    <div><div class="panel"><h2 style="font-size:24px;margin-bottom:6px">Where goals went in</h2><div class="netbox">${cells.map(([k,t])=>`<div style="background:${net[k]?'rgba(198,40,40,'+(0.15+0.25*net[k])+')':'transparent'}"><b>${net[k]||0}</b>${t}</div>`).join('')}</div><p class="meta" style="margin:6px 0 0">Shooter's view, left-catching goalie. ${A.gl} goal${A.gl===1?'':'s'}: too few to call a habit yet.</p></div>
+      <div class="panel" style="margin-top:14px"><h2 style="font-size:24px;margin-bottom:6px">After the save</h2>${[['frozen','Frozen (whistle)'],['safe','Steered safe'],['loose','Loose in front'],['slot','Back to the slot']].map(([k,t])=>`<div class="bar"><span>${t}</span><i style="width:${100*rb[k]/rbMax}%;${k==='slot'||k==='loose'?'background:#c62828':''}"></i><span class="n">${rb[k]}</span></div>`).join('')}</div></div></div>
+    ${notes.length||flags.length?`<div class="warn" style="margin-top:14px"><b>Data notes</b><ul style="margin:6px 0 0;padding-left:20px">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}${flags.map(f=>`<li>${esc(f.flag)}</li>`).join('')}</ul></div>`:''}`};
+  const $gG=document.getElementById('gkG'),$gM=document.getElementById('gkM'),out=document.getElementById('gkOut');
+  [$gG,$gM].forEach(el=>el.addEventListener('input',run));run();
+}
+
 function route(){if(!D)return;const h=location.hash.slice(1);
-  if(h.startsWith('clip-'))clip(h.slice(5));else if(h==='plus-minus'&&coach)pm();else if(h==='library')library();else if(h==='full-games')gamesPage();else home();window.scrollTo(0,0)}
+  if(h.startsWith('clip-'))clip(h.slice(5));else if(h==='plus-minus'&&coach)pm();else if(h==='goalies'&&coach)goalies();else if(h==='library')library();else if(h==='full-games')gamesPage();else home();window.scrollTo(0,0)}
 document.getElementById('coachToggle').addEventListener('click',()=>{setCoach(!coach);route()});
 setCoach(coach);
 const pop=document.getElementById('popout');

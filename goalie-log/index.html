@@ -74,7 +74,7 @@ header small{color:var(--gold);display:block;font-size:13px}
       <g fill="none" stroke="#d33" stroke-width=".35"><circle cx="-22" cy="30" r="15"/><circle cx="22" cy="30" r="15"/></g>
       <g fill="#d33"><circle cx="-22" cy="30" r="1"/><circle cx="22" cy="30" r="1"/></g>
       <rect x="-42.5" y="72.8" width="85" height="1.2" fill="#2a5bd7"/>
-      <g fill="rgba(241,184,33,.18)" stroke="rgba(180,130,0,.5)" stroke-width=".25" stroke-dasharray="1 1"><path id="z-in" d="M-3 10 L-11 35 H11 L3 10 Z"/></g>
+      <g fill="rgba(241,184,33,.18)" stroke="rgba(180,130,0,.5)" stroke-width=".25" stroke-dasharray="1 1"><path id="z-in" d="M-10 10 V35 H10 V10 Z"/></g>
       <text x="0" y="5" font-size="3" text-anchor="middle" fill="#666">Our net</text>
       <text x="0" y="78.6" font-size="2.6" text-anchor="middle" fill="#2a5bd7">Blue line</text>
       <g id="mark"></g>
@@ -167,7 +167,7 @@ $('#extras').addEventListener('click',e=>{const b=e.target.closest('button');if(
 const svg=$('#rink');
 const zoneOf=(x,y)=>{const d=y-10,ax=Math.abs(x);
   if(d<0)return'Behind the net';
-  if(d<=25&&ax<=3+d*0.32)return'Inner slot';
+  if(d<=25&&ax<=10)return'Inner slot';
   if(ax>22&&d<14)return'Sharp angle';
   if(d<=40&&ax<=22)return'Outer slot';
   if(d>48)return'Point';
@@ -207,9 +207,9 @@ const record=(extra)=>{if(!spot||!result)return;
   queue.push(row);log.push({id,game:row.game});store.set('queue',queue);store.set('log',log.slice(-500));
   toast(`Shot logged ✓ (${result==='save'?'save':'goal'})`);reset();updCount();flush()};
 const reset=()=>{spot=null;result='';$('#mark').innerHTML='';$('#zone').textContent='No spot yet';$('#bSave').disabled=$('#bGoal').disabled=true;
-  ['#bSave','#bGoal'].forEach(s=>$(s).setAttribute('aria-pressed',false));$('#extras').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',false));$('#step3').classList.remove('on');window.scrollTo({top:$('#rink').getBoundingClientRect().top+scrollY-80,behavior:'smooth'})};
-$('#reb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)record(b.dataset.v)});
-$('#netg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)record(b.dataset.v)});
+  ['#bSave','#bGoal'].forEach(s=>$(s).setAttribute('aria-pressed',false));$('#extras').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',false));$('#step3').classList.remove('on');window.scrollTo({top:$('#per').getBoundingClientRect().top+scrollY-50,behavior:'smooth'})};
+$('#reb').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&result==='save')record(b.dataset.v)});
+$('#netg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&result==='goal')record(b.dataset.v)});
 $('#undo').addEventListener('click',()=>{const last=[...log].reverse().find(s=>s.game===gameKey());if(!last){toast('Nothing to undo');return}
   log=log.filter(s=>s.id!==last.id);store.set('log',log);
   const qi=queue.findIndex(r=>r.id===last.id);
