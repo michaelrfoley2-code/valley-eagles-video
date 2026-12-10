@@ -135,7 +135,7 @@ header small{color:var(--gold);display:block;font-size:13px}
 <script>
 {
 /* ===== CONFIG: filled in from the coach's Google Form pre-filled link ===== */
-const FORM={action:'',fields:{id:'',action:'',game:'',goalie:'',period:'',situation:'',zone:'',location:'',extras:'',result:'',rebound:'',netspot:'',loggedby:'',time:''}};
+const FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSd39GN41VtBX8CZvjL5sP4N7DHCiIMFcMWWZdzybta3kv23kg/formResponse',fields:{id:'entry.1843122129',action:'entry.993639473',game:'entry.1814607424',goalie:'entry.1437103435',period:'entry.195421006',situation:'entry.2033458261',zone:'entry.1078157537',location:'entry.1010204707',extras:'entry.2101079328',result:'entry.1653115670',rebound:'entry.525556375',netspot:'entry.508641904',loggedby:'entry.104612670',time:'entry.502264818'}};
 /* ======================================================================== */
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem('gl-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gl-'+k,JSON.stringify(v))}catch(e){}}};
