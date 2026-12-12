@@ -100,7 +100,11 @@
       "date": "2026-12-11",
       "time": "17:00",
       "opponent": "Rochester Jr Americans",
-      "event": "MHR Tournament"
+      "event": "MHR Tournament",
+      "fullGame": {
+        "url": "https://benchiq.hockey/gf/e59c01f313d942fdafa6353fda6ff0b8",
+        "source": "BenchIQ"
+      }
     },
     {
       "id": "2026-12-12-glb",
