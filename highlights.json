@@ -1229,6 +1229,62 @@
         },
         "take": "Control the first save, recover square, and call the man in front."
       }
+    },
+    {
+      "id": "20261211-rja-3",
+      "game": "2026-12-11-rja",
+      "type": "against",
+      "order": 3,
+      "status": "approved",
+      "title": "Learning moment: keep him dot-wide, and someone takes the weak side",
+      "video": "videos/2026-12-11_RJA_Goal_3.mp4",
+      "when": "",
+      "keyMoment": {
+        "t": 12,
+        "label": "Our D retreating (watch the gap)"
+      },
+      "concepts": [
+        "Gap Control",
+        "Backchecking",
+        "Defensive Zone Play",
+        "Transition",
+        "Communication"
+      ],
+      "breakdown": "Rochester comes up ice and our defense is backing up. Watch at about 0:12: our strong-side defenseman doesn't focus on keeping the puck carrier outside the dots, so Rochester gets middle ice and scores. At the same time, three of our players are on the puck carrier, and the Rochester player on the weak side is uncovered. He didn't need to be the scorer this time, but he would have been a big threat on a rebound.",
+      "didWell": [
+        "Our players are working hard to get back and defend the rush.",
+        "We have numbers back in the play."
+      ],
+      "think": [
+        {
+          "q": "Why do we want the puck carrier outside the dots instead of in the middle?",
+          "a": "From the middle he has the whole net to shoot at and can pass either way. Outside the dots, the angle is bad, the boards help us, and our backcheckers have time to get there."
+        },
+        {
+          "q": "Three of our players went to the puck carrier. Why is that a problem even though it didn't cost us here?",
+          "a": "If three of us are on one player, somebody else is open. Here it was the weak-side player. On a rebound, he'd be alone in front of our net."
+        }
+      ],
+      "takeaway": "Rush against: strong-side D keeps him dot-wide, one player on the puck, and someone always takes the weak side.",
+      "learn": [
+        "Strong-side D: keep the puck carrier dot-wide. Force him outside the dots and take away middle ice.",
+        "One player plays the puck carrier, not three. Everyone else finds a man.",
+        "Someone always has the weak side. When in doubt, take the weak side, because that player is the rebound threat."
+      ],
+      "system": {
+        "name": "Backchecking",
+        "rule": "Strong-side D: tight gap, force the attacker outside the dots. When in doubt, take the weak side.",
+        "note": "Count → Scan → Communicate → Match up. The strong-side D keeps a tight gap and forces the attacker outside the dots. Backcheckers don't all go to the puck: find your man, and when in doubt, take the weak side."
+      },
+      "goalieCorner": {
+        "read": "As the rush comes in, see if the puck carrier is getting to the middle, and find the weak-side attacker before the shot.",
+        "concept": "Square to the shooter from the middle, and control the rebound away from the weak side, where the open player is.",
+        "question": {
+          "q": "A shooter is coming down the middle and an attacker is open on the far side. Where do you want a rebound to go?",
+          "a": "Nowhere near that open player. Catch it or cover it if you can. If not, steer it to the corner on the strong side, away from the weak-side attacker."
+        },
+        "take": "See the weak side, square to the shot, steer it away."
+      }
     }
   ]
 }
