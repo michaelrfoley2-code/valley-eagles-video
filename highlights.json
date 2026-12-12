@@ -1028,6 +1028,61 @@
         },
         "take": "Stay set; make him beat you."
       }
+    },
+    {
+      "id": "20261211-nfc-2",
+      "game": "2026-12-11-nfc",
+      "type": "against",
+      "order": 2,
+      "status": "approved",
+      "title": "Learning moment: short shifts, stay spread out, and backcheck all the way",
+      "video": "videos/2026-12-11_NFC_Goal_clip2.mp4",
+      "when": "",
+      "keyMoment": null,
+      "concepts": [
+        "Offensive Spacing",
+        "Transition",
+        "Gap Control",
+        "Backchecking",
+        "Communication"
+      ],
+      "breakdown": "This is a long shift, and you can see our players getting tired. It starts with four or five of our players on the same side of the ice in a small area, and our high forward has cheated too far over. Niagara Falls breaks the other way quickly. Our first defenseman commits too early instead of forcing the puck carrier wide, and his partner skates past the eventual goal scorer to cover for him. Our forwards are tired: one is hustling back but can't get there, and the other two are standing almost straight up instead of skating back. The Niagara Falls shooter is left wide open and scores.",
+      "didWell": [
+        "Our D partner reads that his teammate needs help and moves to cover.",
+        "One of our forwards hustles all the way back, even when he's tired. That's the effort we want from everyone."
+      ],
+      "think": [
+        {
+          "q": "Why does a long shift lead to goals against?",
+          "a": "Tired players are late everywhere: late to the puck, late to close the gap, and late getting back. A short, hard shift means fresh legs when the play turns the other way."
+        },
+        {
+          "q": "The puck carrier is coming at you on the rush. Why not lunge at him right away?",
+          "a": "If you commit too early, he can go around you and the play gets behind you. Keep a tight gap, stay between him and the net, and force him wide. Then your backcheckers have time to arrive."
+        }
+      ],
+      "takeaway": "Short shifts (30–45 seconds), stay spread out with F3 high, and on the way back: tight gap, force wide, backcheck until you're goal-side.",
+      "learn": [
+        "Shifts are 30–45 seconds. Go hard, then get off. A tired player can't win races back.",
+        "Spacing: don't let four or five of us get pulled into one small area. F3 stays high and in the middle, not cheating over.",
+        "D: don't commit too early. Keep a tight gap and force the puck carrier wide, outside the dots.",
+        "Backcheck all the way: skate until you're goal-side of your man. Standing up and coasting leaves someone wide open.",
+        "Count and talk on the rush back, so the open man gets picked up."
+      ],
+      "system": {
+        "name": "Backchecking",
+        "rule": "Count → Scan → Communicate → Match up. Don't puck watch. Skate until you're goal-side.",
+        "note": "When the puck turns over, every player counts heads, finds a man and talks. The strong-side D keeps a tight gap and forces the attacker outside the dots. Backcheckers skate hard until they're goal-side of their man. In the O-zone, Two go, three hold keeps F3 high so we're already in position when it turns over."
+      },
+      "goalieCorner": {
+        "read": "On a quick break the other way, count the attackers and see how many of your teammates are back. If an attacker is open away from the puck, he's the danger.",
+        "concept": "Read the numbers: stay square to the puck carrier, know where the open player is, and be ready to push across if the pass comes.",
+        "question": {
+          "q": "The rush is coming and one attacker is wide open on the far side. What do you do before the pass?",
+          "a": "Call it out so a teammate can pick him up, stay square to the puck carrier, and keep your depth so you can push across hard if the puck goes to the open man."
+        },
+        "take": "Count them, call it, be ready to push."
+      }
     }
   ]
 }
