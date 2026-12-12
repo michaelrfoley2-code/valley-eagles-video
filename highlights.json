@@ -1175,6 +1175,59 @@
         "Option 2: escape away from pressure and use your partner (D to D).",
         "Don't throw it away just to get rid of it. A rushed play gives the puck right back."
       ]
+    },
+    {
+      "id": "20261211-nfc-3",
+      "game": "2026-12-11-nfc",
+      "type": "against",
+      "order": 3,
+      "status": "approved",
+      "title": "Learning moment: stop watching, sticks active, and own the front for the rebound",
+      "video": "videos/2026-12-11_NFC_Goal_3.mp4",
+      "when": "",
+      "keyMoment": null,
+      "concepts": [
+        "Defensive Zone Play",
+        "Net-Front Presence",
+        "Rebounds and Secondary Opportunities",
+        "Communication"
+      ],
+      "breakdown": "There's a lot of watching on this play. Our sticks aren't active, we're flat-footed, and Niagara Falls is able to move us out of position in front of our net. The first shot comes in, and the Niagara Falls player in front is uncovered. He gets to the rebound and puts it in.",
+      "didWell": [
+        "We have players back in our zone and around the net.",
+        "Our goalie makes the first save."
+      ],
+      "think": [
+        {
+          "q": "Our goalie made the first save. Why did they still score?",
+          "a": "Nobody had the player in front. A rebound is only dangerous if an opponent gets to it first, so on every shot our job is to tie up the man in front and clear the puck."
+        },
+        {
+          "q": "What does 'flat-footed' mean, and why is it a problem?",
+          "a": "Standing still with your weight on your heels. When the puck moves, you're a step late to everything. On your toes with your feet moving, you can react right away."
+        }
+      ],
+      "takeaway": "In our zone: feet moving, sticks active, and on every shot, find your man in front and win the rebound.",
+      "learn": [
+        "Don't watch. Move your feet and stay on your toes so you can react.",
+        "Active sticks: stick on the ice and in the passing and shooting lanes.",
+        "Hold your position in front. Don't let them push or pull you out of the house.",
+        "On every shot, find a man in front and box him out so he can't get to the rebound."
+      ],
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 1: Protect the middle. Net Man: protect the house.",
+        "note": "Someone always protects the house and takes away the most dangerous player, and on a shot, the most dangerous player is the one waiting for the rebound. Same as the Backchecking card: don't puck watch, find your man."
+      },
+      "goalieCorner": {
+        "read": "There's an opponent at the top of your crease before the shot. That tells you a rebound in front is the biggest danger.",
+        "concept": "Rebound control: absorb or steer the first shot away from the slot, then recover fast and get square to where the puck went.",
+        "question": {
+          "q": "You make the first save and the puck drops in front with a player there. What now?",
+          "a": "Cover it if you can reach it. If not, recover right away and get square to the puck, staying compact so nothing squeezes through. And before the shot, call out the man in front so your D can tie him up."
+        },
+        "take": "Control the first save, recover square, and call the man in front."
+      }
     }
   ]
 }
