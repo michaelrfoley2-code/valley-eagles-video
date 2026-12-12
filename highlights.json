@@ -1394,6 +1394,64 @@
         },
         "take": "First save, then control it: cover it or steer it to the corner."
       }
+    },
+    {
+      "id": "20261211-val-5",
+      "game": "2026-12-11-nfc",
+      "type": "for",
+      "order": 5,
+      "status": "approved",
+      "title": "Chip it out, skate to space, fill the lanes, drive the net",
+      "scorer": "#38",
+      "assists": [
+        "#96",
+        "#13"
+      ],
+      "when": "3rd period, 5:32 left",
+      "video": "videos/2026-12-11_NFC_Valley_Goal_5.mp4",
+      "keyMoment": {
+        "t": 20,
+        "label": "Goal (approx.)"
+      },
+      "concepts": [
+        "Breakouts",
+        "Zone Exits",
+        "Transition",
+        "Zone Entries",
+        "Passing and Receiving",
+        "Net-Front Presence",
+        "Moving Without the Puck"
+      ],
+      "breakdown": "This is what we've been talking about. #38 moves the puck out of our zone using the boards. #13 chips it ahead to #96, who skates to space, recovers it and carries it up ice. All three forwards fill the lanes and hit the blue line together, with speed. #96 passes back to #13, who slides it across to #38, our net driver, and #38 puts it home.",
+      "didWell": [
+        "#38 gets the puck out of our zone simply, using the boards.",
+        "#13 chips it ahead instead of forcing a pass, and #96 skates to space to recover it.",
+        "All three forwards fill the lanes and hit the blue line together, with speed.",
+        "Good, simple passes: #96 to #13, #13 across to #38. #38 started the play and finished it by driving the net."
+      ],
+      "think": [
+        {
+          "q": "Why is chipping it off the boards a good breakout play here?",
+          "a": "It gets the puck past the pressure safely. If our forwards skate to open space, we get the puck back going the other way with speed."
+        },
+        {
+          "q": "What does 'fill the lanes' mean on a rush?",
+          "a": "Each forward takes a different lane (left, middle, right) so we're spread out. That gives the puck carrier options and makes it hard for the defense to cover everyone."
+        }
+      ],
+      "takeaway": "Keep it simple: get it out, chip it to space, fill the lanes, hit the line with speed, and drive the net.",
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 5: Win it → attack.",
+        "note": "Win It → Head Up → Attack. Get it out safely, then transition fast together: a first wave filling the lanes, one player driving the net. Same idea as our Binghamton goal: hit the blue line together, with a net driver and support."
+      },
+      "onIce": [
+        "#38",
+        "#13",
+        "#96",
+        "#18",
+        "#52"
+      ]
     }
   ]
 }
