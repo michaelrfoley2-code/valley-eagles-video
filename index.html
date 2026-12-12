@@ -43,7 +43,7 @@ nav .coachonly{display:none}body.coach nav .coachonly{display:flex}
 <header><div class="wrap">
   <img class="crest" src="logo.png" alt="Valley Eagles logo">
   <div class="brand"><b>VALLEY EAGLES</b><small>13U AA · 2013 · 2026–27 Video Center</small></div>
-  <nav><a href="#" data-nav="home">Home</a><a href="#library" data-nav="library">Library</a><a href="#full-games" data-nav="games">Full Games</a><a href="#plus-minus" data-nav="pm" class="coachonly">+/−</a><a href="#goalies" data-nav="gk" class="coachonly">Goalies</a><a id="popout" href="#" target="_blank" rel="noopener" hidden>Open full window ↗</a></nav>
+  <nav><a href="#" data-nav="home">Home</a><a href="#library" data-nav="library">Library</a><a href="#full-games" data-nav="games">Full Games</a><a href="#plus-minus" data-nav="pm" class="coachonly">+/−</a><a href="#goalies" data-nav="gk" class="coachonly">Goalies</a><a href="#add-clip" data-nav="add" class="coachonly acnav" hidden>＋ Add clip</a><a id="popout" href="#" target="_blank" rel="noopener" hidden>Open full window ↗</a></nav>
 </div></header>
 <div id="coachbar"><div class="wrap">Coach view — drafts are showing. Players only see clips marked approved.</div></div>
 
@@ -123,6 +123,26 @@ main{padding:clamp(20px,3vw,40px) 0 48px}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 footer button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:8px 12px;min-height:44px}
+</style>
+<style>
+.pgh{font-size:clamp(32px,4vw,44px);margin-bottom:6px}
+.acform{display:grid;gap:16px}.acform [hidden]{display:none}
+.fl{display:grid;gap:6px;font-weight:600}
+.fl input,.fl select,.fl textarea,.acq textarea{font:inherit;font-weight:400;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipb{min-width:58px;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:17px}
+.chipb[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
+.row3,.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;align-items:start}
+.acq{margin-bottom:14px;display:grid;gap:10px}
+.acqh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acv{width:100%;max-height:440px;border-radius:10px;background:#000}
+.acd{display:grid;gap:10px}
+.acb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.danger{border-color:#c62828;color:#c62828}
+.btn:disabled{opacity:.6;cursor:wait}
+.gcf{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:10px}
+body.coach nav a.acnav[hidden]{display:none}
 </style>
 <footer><div class="wrap"><span>Team use only — please don't repost clips. Clip analysis is reviewed by the coaching staff.</span><button id="coachToggle" type="button">Coach view</button></div></footer>
 
@@ -259,15 +279,248 @@ function goalies(){
   [$gG,$gM].forEach(el=>el.addEventListener('input',run));run();
 }
 
+// ---------- Add a clip (coach only, private page) ----------
+const AC={db:null,assets:null,sample:null,ready:false,subs:new Map(),dirty:new Set(),unsub:null,loaded:false,busy:new Set()};
+const ROSTER=()=>D.roster||{skaters:['#3','#7','#11','#13','#15','#18','#19','#34','#38','#52','#66','#71','#72','#73','#81','#96'],goalies:['#60','#50']};
+const CATS=['Offensive Zone Play','Defensive Zone Play','Neutral Zone Play','Breakouts','Zone Entries','Zone Exits','Forechecking','Backchecking','Transition','Puck Support','Offensive Spacing','Cycling','Net-Front Presence','Creating Passing Lanes','Moving Without the Puck','Puck Retrievals','Passing and Receiving','Gap Control','Angling','Puck Protection','Shooting and Scoring','Rebounds and Secondary Opportunities','Communication','Teamwork','Goaltending','Special Teams'];
+const PLAYBOOK=`VALLEY EAGLES TEAM SYSTEMS (use these names and rule wording in "system"):
+- Trench D-Zone: Rule 1 Protect the middle. Rule 3 Second man wins it (Support Man: second quick, wins the loose puck). Rule 5 Win it → attack (Win It → Head Up → Attack). Net Man: protects the house, takes away the most dangerous player, communicator. Five players, one unit: protect, pressure, outnumber. Defensemen can activate, forwards fill.
+- 2-3 OZone Forecheck: Rule 2 Two go, three hold (F1/F2 attack the puck, F3 and D hold; F3 stays high). Rule 3 Possession = five attack. Rule 4 Loose puck = reset. Keepers: the D own the blue line and keep it in.
+- 2-3 Neutral Zone Forecheck: strong-side D pressures the puck carrier at the blue line; F1/F2 backcheck inside the dots, sticks on the ice; F3 locks on / is released when we win it.
+- Neutral Zone Trap ("Genny") card.
+- PK Forecheck: Pressure → Box → Outside → Stack. Rule 1 No middle. Rule 2 Don't chase. Rule 3 Stay connected. Glass and out.
+- Backchecking: Count → Scan → Communicate → Match up. Don't puck watch, find your man. When in doubt, take the weak side. Strong-side D (D1): tight gap, force the attacker outside the dots, eliminate the middle. Backcheckers skate until goal-side.
+- O-Zone Faceoffs card: everyone set and engaged with their man off the draw (apply to other zones by principle).
+GOALTENDING SOURCES (for coach-only "sources" and the Goalie Corner): Valley Eagles Goaltending Knowledge Base concept IDs A101-01 shooting triangle, A101-02 squareness, A101-03 depth, A301-01 front door/backdoor, A301-02 trust your D, A301-03 holding ground, A301-06 don't over-challenge, A301-07 read time and space, A301-08 read off-puck threats, A301-10 read numerical advantage, A301-11 stay compact in rebound battles, ICE005-05 set feet before release. Goaltending Essentials (McKichan): Long Shots pp.128–129, Penalty Kill pp.135–136, Rebound Control pp.139–144.`;
+
+async function acInit(){
+  if(AC.ready||!window.claude||typeof window.claude.use!=='function'||D.publicSite)return;
+  AC.ready=true;
+  try{[AC.db,AC.assets,AC.sample]=await Promise.all([claude.use('db'),claude.use('assets'),claude.use('sample')])}catch(e){}
+  document.querySelectorAll('.acnav').forEach(a=>a.hidden=!AC.db);
+  if(AC.db&&!AC.unsub){
+    const t=setTimeout(()=>{if(!AC.loaded){AC.err='Saved clips can’t be reached yet.';acQueue()}},10000);
+    AC.unsub=AC.db.collection('submissions').orderBy('createdAt','desc').onSnapshot(s=>{
+      if(!s.metadata.fromCache){AC.loaded=true;clearTimeout(t);AC.err=''}
+      AC.subs=new Map(s.docs.map(d=>[d.id,d.data()]));acQueue()},e=>{clearTimeout(t);AC.err='Saved clips couldn’t load ('+e.code+').';acQueue()});
+  }
+  if(location.hash==='#add-clip')route();
+}
+
+const chipRow=(name,list,sel,multi)=>`<div class="chips" data-chips="${name}" data-multi="${multi?1:0}">${list.map(n=>`<button type="button" class="chipb" aria-pressed="${sel.includes(n)}" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
+
+function addClip(){
+  navSet('add');
+  if(!AC.db){app.innerHTML=`<h1 class="pgh">Add a clip</h1><p class="empty">${AC.ready?'Saving clips isn’t available in this view. Open the Video Center in Claude to add clips.':'Connecting…'}</p>`;return}
+  const R=ROSTER(),gs=[...D.games].sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
+  const today=new Date().toISOString().slice(0,10),def=(gs.find(g=>g.date<=today&&!g.upcoming)||gs[0]||{}).id;
+  const F=AC.form||(AC.form={game:def,type:'for',period:'',time:'',strength:'EV',scorer:[],assists:[],onIce:[],goalie:[],opp:'',oppA:'',notes:''});
+  app.innerHTML=`<h1 class="pgh">Add a clip</h1><p class="meta" style="margin:0 0 16px">Coach only. Upload the clip, tap who was involved, add your notes. Claude drafts the review here for you to edit and approve. Nothing reaches players until you approve it and it’s published.</p>
+  <form id="acf" class="panel acform" novalidate>
+   <label class="fl">Game<select id="acGame">${gs.map(g=>`<option value="${esc(g.id)}"${g.id===F.game?' selected':''}>${esc(fmtDate(g.date))} · vs ${esc(g.opponent)}${g.upcoming?' (upcoming)':''}</option>`).join('')}</select></label>
+   <div class="fl">Goal${chipRow('type',['Valley goal','Goal against'],[F.type==='for'?'Valley goal':'Goal against'],false)}</div>
+   <div class="row3"><div class="fl">Period${chipRow('period',['1','2','3','OT'],[F.period],false)}</div>
+    <label class="fl">Clock (time left)<input id="acTime" inputmode="numeric" placeholder="8:56" value="${esc(F.time)}" autocomplete="off"></label>
+    <div class="fl">Strength${chipRow('strength',['EV','PP','SH'],[F.strength],false)}<small class="meta">EV even · PP Valley power play · SH Valley short-handed</small></div></div>
+   <div id="acFor" ${F.type==='for'?'':'hidden'}>
+    <div class="fl">Scorer${chipRow('scorer',R.skaters,F.scorer,false)}</div>
+    <div class="fl">Assists <small class="meta">(up to 2)</small>${chipRow('assists',R.skaters,F.assists,true)}</div></div>
+   <div id="acAg" class="row2" ${F.type==='for'?'hidden':''}><label class="fl">Their scorer #<input id="acOpp" inputmode="numeric" value="${esc(F.opp)}" placeholder="e.g. 89"></label><label class="fl">Their assists<input id="acOppA" value="${esc(F.oppA)}" placeholder="e.g. 97, 5"></label></div>
+   <div class="fl">On the ice <small class="meta" id="acCount"></small>${chipRow('onIce',R.skaters,F.onIce,true)}</div>
+   <div class="fl">Goalie${chipRow('goalie',R.goalies,F.goalie,false)}</div>
+   <label class="fl">Video<input id="acFile" type="file" accept="video/*"></label>
+   <label class="fl">Your notes<textarea id="acNotes" rows="6" placeholder="What happened, what we did well, what players should learn…">${esc(F.notes)}</textarea></label>
+   <p id="acMsg" class="meta" role="status"></p>
+   <button class="btn" id="acGo" type="submit">Submit and draft the review</button>
+  </form>
+  <section class="sec"><h2>Clip queue</h2><p class="meta" style="margin:4px 0 12px">Edit any draft, then Approve. Approved clips wait here until they’re published to the public site.</p><div id="acQ"></div></section>`;
+  const f=document.getElementById('acf'),count=()=>{const n=F.onIce.length,need=F.strength==='SH'?4:5;document.getElementById('acCount').textContent=`${n} selected${n&&n!==need?` · usually ${need}`:''}`};
+  const paint=()=>f.querySelectorAll('[data-chips]').forEach(row=>{const k=row.dataset.chips;const sel=k==='type'?[F.type==='for'?'Valley goal':'Goal against']:k==='period'?[F.period]:k==='strength'?[F.strength]:F[k];row.querySelectorAll('.chipb').forEach(b=>b.setAttribute('aria-pressed',sel.includes(b.dataset.v)))});
+  f.addEventListener('click',e=>{const b=e.target.closest('.chipb');if(!b)return;const row=b.closest('[data-chips]'),k=row.dataset.chips,v=b.dataset.v;
+    if(k==='type'){F.type=v==='Valley goal'?'for':'against';document.getElementById('acFor').hidden=F.type!=='for';document.getElementById('acAg').hidden=F.type==='for'}
+    else if(k==='period')F.period=F.period===v?'':v;else if(k==='strength')F.strength=v;
+    else if(k==='scorer'){F.scorer=F.scorer[0]===v?[]:[v];F.assists=F.assists.filter(x=>x!==v);if(F.scorer.length&&!F.onIce.includes(v))F.onIce.push(v)}
+    else if(k==='assists'){if(F.assists.includes(v))F.assists=F.assists.filter(x=>x!==v);else if(F.scorer[0]!==v){F.assists=[...F.assists,v].slice(-2);if(!F.onIce.includes(v))F.onIce.push(v)}}
+    else if(k==='onIce'){if(F.onIce.includes(v)){if(F.type==='for'&&(F.scorer.includes(v)||F.assists.includes(v)))return;F.onIce=F.onIce.filter(x=>x!==v)}else F.onIce.push(v)}
+    else if(k==='goalie')F.goalie=F.goalie[0]===v?[]:[v];
+    paint();count()});
+  const bind=(id,k,fix)=>document.getElementById(id).addEventListener('input',e=>{let v=e.target.value;if(fix){v=fix(v);if(v!==e.target.value)e.target.value=v}F[k]=v});
+  bind('acGame','game');bind('acNotes','notes');bind('acOpp','opp');bind('acOppA','oppA');
+  bind('acTime','time',v=>{const d=v.replace(/\D/g,'').slice(0,4);return d.length>2?d.slice(0,-2)+':'+d.slice(-2):d});
+  count();
+  f.addEventListener('submit',e=>{e.preventDefault();acSubmit(F)});
+  acQueue();
+}
+
+const acMsg=t=>{const m=document.getElementById('acMsg');if(m)m.textContent=t};
+
+async function acSubmit(F){
+  const file=document.getElementById('acFile').files[0],go=document.getElementById('acGo');
+  if(!F.game)return acMsg('Pick a game.');if(!file)return acMsg('Choose the video file.');
+  if(file.size>32*1024*1024)return acMsg('That video is over 32 MB. Trim or export a shorter clip (about 30 seconds) and try again.');
+  if(!AC.assets)return acMsg('Video upload isn’t available in this view.');
+  go.disabled=true;
+  const ref=AC.db.collection('submissions').doc(),now=new Date().toISOString();
+  const sub={game:F.game,type:F.type,period:F.period,time:F.time,strength:F.strength,scorer:F.type==='for'?(F.scorer[0]||''):'',assists:F.type==='for'?F.assists:[],
+    oppScorer:F.type==='against'?F.opp.replace(/[^\d]/g,''):'',oppAssists:F.type==='against'?F.oppA:'',onIce:F.onIce,goalie:F.goalie[0]||'',notes:F.notes,
+    fileName:file.name,sizeBytes:file.size,status:'uploading',createdAt:now,updatedAt:now};
+  try{
+    acMsg('Uploading the video…');await ref.set(sub);
+    const a=await AC.assets.upload(file);
+    sub.assetId=a.id;sub.videoUrl=a.url;sub.status='drafting';await ref.update({assetId:a.id,videoUrl:a.url,status:'drafting',updatedAt:new Date().toISOString()});
+    acMsg('Uploaded. Grabbing frames and drafting the review (about a minute)…');
+    AC.form=null;addClip();location.hash='#add-clip';
+    acDraft(ref.id,sub,file);
+  }catch(err){go.disabled=false;acMsg('Upload failed: '+(err&&err.message||err)+'. Nothing was lost from the form; try again.');try{await ref.update({status:'error',error:String(err&&err.message||err)})}catch(e){}}
+}
+
+async function acFrames(src,n=8){
+  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+  v.src=typeof src==='string'?src:URL.createObjectURL(src);
+  await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error('video would not load'))});
+  const dur=v.duration||30,out=[],c=document.createElement('canvas'),w=Math.min(960,v.videoWidth||960);
+  c.width=w;c.height=Math.round(w*(v.videoHeight||540)/(v.videoWidth||960));const x=c.getContext('2d');
+  for(let i=0;i<n;i++){const t=Math.min(dur-0.2,dur*(i+0.5)/n);v.currentTime=t;
+    await new Promise(ok=>{const h=()=>{v.removeEventListener('seeked',h);ok()};v.addEventListener('seeked',h);setTimeout(ok,4000)});
+    x.drawImage(v,0,0,c.width,c.height);out.push({t:Math.round(t),blob:await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.72))})}
+  if(typeof src!=='string')URL.revokeObjectURL(v.src);return {frames:out,dur};
+}
+
+function acPrompt(s,dur,times){
+  const g=game(s.game),ex=t=>{const c=[...D.clips].reverse().find(c=>c.type===t&&c.status==='approved'&&c.breakdown);if(!c)return '';const {video,...rest}=c;return JSON.stringify(rest)};
+  const facts={game:`${fmtDate(g.date)} vs ${g.opponent}${g.event?' ('+g.event+')':''}`,jerseys:g.jersey||'',type:s.type==='for'?'Valley goal':'Goal against Valley (learning moment)',
+    period:s.period,clockTimeLeft:s.time,strength:s.strength+' (from Valley\'s view: EV even, PP Valley power play, SH Valley short-handed)',
+    scorer:s.type==='for'?s.scorer:(s.oppScorer?'Opponent #'+s.oppScorer:''),assists:s.type==='for'?s.assists:s.oppAssists,valleyOnIce:s.onIce,valleyGoalie:s.goalie};
+  return `You are the video analyst for the Valley Eagles 13U AA youth hockey team (players are 12–13). Draft a review of one goal clip for the head coach to edit and approve.
+You get ${times.length} still frames from a ${Math.round(dur)}-second clip (at seconds ${times.join(', ')}), the game facts, and the COACH'S NOTES. The coach's notes are the truth: build the review from them. Use the frames only to confirm general flow; never invent events, passes, numbers or player identities the notes and facts don't give. If something is unclear, leave it out and add it to coachToConfirm.
+
+GAME FACTS: ${JSON.stringify(facts)}
+COACH'S NOTES: """${s.notes||'(none given)'}"""
+
+RULES
+- Positive, constructive, age-appropriate, concise. Teach why the play worked or didn't, focused on repeatable habits.
+- Valley goal: credit Valley players by jersey number (#38 style) for good plays, including players away from the puck. No Goalie Corner (goalieCorner null). "learn" only if the coach notes something to improve (else []).
+- Goal against: it's a "learning moment". NEVER put a Valley jersey number in any player-facing field (title, breakdown, didWell, learn, think, takeaway, system, goalieCorner); describe by role ("our strong-side D", "our winger"). Put any numbers and individual detail the coach gave into coachNotes (start with "Coach's notes (private): "). Don't blame the goalie alone; evaluate the whole play. didWell has 1–2 genuine positives. title starts "Learning moment: ".
+- Goalie Corner (goals against only, when there's a real goaltending lesson): general teaching for our goalies, never an evaluation of our goalie. Fields read, concept, question{q,a}, take (a short cue).
+- concepts: 3–6 from this list only: ${CATS.join('; ')}.
+- think: 1–2 questions with answers. takeaway: one actionable line for the next practice or game.
+- system: link to the most fitting team system below, or null if none fits cleanly (don't force one).
+- sources (coach-only references): 2–5 items {doc,section,concept,application} naming the team card / knowledge-base section used, plus for goals against a final {doc:"Note",section:"Video limits",concept:"Goalie not individually evaluated",application:"..."}.
+- keyMoment: {t,label} only if the notes name a moment (like ":12"); else null.
+${PLAYBOOK}
+
+STYLE EXAMPLES (approved reviews; match tone and length):
+${ex('for')}
+${ex('against')}
+
+Answer with ONLY a JSON object: {"title":"","concepts":[],"breakdown":"","didWell":[],"learn":[],"think":[{"q":"","a":""}],"takeaway":"","system":{"name":"","rule":"","note":""}|null,"keyMoment":{"t":0,"label":""}|null,"goalieCorner":{"read":"","concept":"","question":{"q":"","a":""},"take":""}|null,"coachNotes":"","sources":[],"coachToConfirm":[]}`;
+}
+
+async function acDraft(id,s,file){
+  const ref=AC.db.collection('submissions').doc(id);AC.busy.add(id);acQueue();
+  try{
+    if(!AC.sample)throw new Error('Claude drafting isn’t available in this view');
+    const {frames,dur}=await acFrames(file||s.videoUrl);
+    const draft=await AC.sample.json(acPrompt(s,dur,frames.map(f=>f.t)),{images:frames.map(f=>f.blob),modelTier:'complex'});
+    if(!draft||typeof draft!=='object'||!draft.breakdown)throw new Error('the draft came back empty');
+    await ref.update({draft,status:'draft',error:'',updatedAt:new Date().toISOString()});
+  }catch(err){
+    const m=err&&err.code==='not_granted'?'Drafting needs your OK for this page to ask Claude.':(err&&err.message)||String(err);
+    try{await ref.update({status:'needs-draft',error:m,updatedAt:new Date().toISOString()})}catch(e){}
+  }finally{AC.busy.delete(id);acQueue()}
+}
+
+const lines=a=>(a||[]).join('\n'),unlines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
+const ST={uploading:'Uploading',drafting:'Drafting…',draft:'Draft ready',approved:'Approved · waiting to publish',published:'Published','needs-draft':'Needs a draft',error:'Upload error'};
+
+function acCard(id,s){
+  const g=game(s.game),d=s.draft||{},gc=d.goalieCorner||null,sys=d.system||null,busy=AC.busy.has(id)||s.status==='drafting';
+  const who=s.type==='for'?[s.scorer&&('Goal '+s.scorer),s.assists?.length&&('A '+s.assists.join(', '))].filter(Boolean).join(' · '):[s.oppScorer&&('Their #'+s.oppScorer),s.oppAssists&&('A '+s.oppAssists)].filter(Boolean).join(' · ');
+  const fld=(k,label,v,rows)=>`<label class="fl">${label}${rows?`<textarea data-k="${k}" rows="${rows}">${esc(v)}</textarea>`:`<input data-k="${k}" value="${esc(v)}">`}</label>`;
+  const editable=s.draft&&s.status!=='published';
+  return `<article class="panel acq" data-id="${esc(id)}">
+   <div class="acqh"><span class="badge ${s.status==='approved'||s.status==='published'?'for':''}">${esc(ST[s.status]||s.status)}</span><b>${s.type==='for'?'Valley goal':'Goal against'} · vs ${esc(g.opponent||'?')}</b><span class="meta">${esc([fmtDate(g.date||'2026-01-01'),s.period&&('P'+s.period),s.time&&(s.time+' left'),s.strength,who].filter(Boolean).join(' · '))}</span></div>
+   ${s.videoUrl&&String(s.videoUrl).startsWith('/_blob/')?`<video class="acv" src="${esc(s.videoUrl)}" controls playsinline preload="metadata"></video>`:''}
+   <p class="meta" style="margin:6px 0">On ice: ${s.onIce?.length?esc(s.onIce.join(', ')):'not entered'}${s.goalie?` · Goalie ${esc(s.goalie)}`:''}</p>
+   ${s.error&&s.status!=='draft'?`<p class="warn">${esc(s.error)}</p>`:''}
+   ${busy?'<p class="meta"><b>Claude is drafting this review…</b> It takes about a minute.</p>':''}
+   <details${editable&&s.status==='draft'?' open':''}><summary>Your notes</summary><textarea data-k="notes" rows="4">${esc(s.notes)}</textarea></details>
+   ${editable?`<div class="acd">
+     ${fld('title','Title',d.title)}
+     ${fld('breakdown','Play breakdown',d.breakdown,5)}
+     ${fld('didWell','What we did well (one per line)',lines(d.didWell),4)}
+     ${fld('learn','What to learn (one per line)',lines(d.learn),4)}
+     ${fld('think','Think About It (question, then answer on the next line)',(d.think||[]).map(t=>t.q+'\n'+t.a).join('\n'),4)}
+     ${fld('takeaway','Take It to the Ice',d.takeaway)}
+     ${fld('concepts','Hockey concepts (comma separated)',(d.concepts||[]).join(', '))}
+     <div class="row3">${fld('sysName','Team system',sys?.name||'')}${fld('sysRule','Rule',sys?.rule||'')}${fld('kmT','Jump-to second (optional)',d.keyMoment?.t??'')}</div>
+     ${fld('sysNote','System note',sys?.note||'',3)}
+     ${s.type==='against'?`<fieldset class="gcf"><legend>Goalie Corner (leave blank for none)</legend>${fld('gcRead','Read the Play',gc?.read||'',2)}${fld('gcConcept','Goalie Concept',gc?.concept||'',2)}${fld('gcQ','Goalie IQ question',gc?.question?.q||'')}${fld('gcA','Answer',gc?.question?.a||'',2)}${fld('gcTake','Take It to the Crease',gc?.take||'')}</fieldset>`:''}
+     ${fld('coachNotes','Coach notes (private, never public)',d.coachNotes||'',3)}
+     ${(d.coachToConfirm||[]).length?`<div class="confirm"><b>Claude flagged:</b> ${esc(d.coachToConfirm.join(' · '))}</div>`:''}
+     ${(d.sources||[]).length?`<details><summary>Coach references (${d.sources.length})</summary><ul>${d.sources.map(r=>`<li>${esc([r.doc,r.section,r.concept,r.application].filter(Boolean).join(' — '))}</li>`).join('')}</ul></details>`:''}
+   </div>`:''}
+   <div class="acb">
+    ${editable?`<button type="button" class="btn" data-a="approve">${s.status==='approved'?'Save changes':'Approve'}</button><button type="button" class="btn ghost" data-a="save">Save edits</button>`:''}
+    ${s.status!=='published'&&s.videoUrl&&!busy?`<button type="button" class="btn ghost" data-a="redo">${s.draft?'Redraft from my notes':'Draft it'}</button>`:''}
+    ${s.status!=='published'?`<button type="button" class="btn ghost danger" data-a="del">Delete</button>`:''}
+    <span class="meta acs" role="status"></span></div></article>`;
+}
+
+function acCollect(el,s){
+  const v=k=>{const x=el.querySelector(`[data-k="${k}"]`);return x?x.value.trim():''},d={...(s.draft||{})};
+  if(!s.draft)return {notes:v('notes')};
+  const th=unlines(v('think')),think=[];for(let i=0;i<th.length;i+=2)think.push({q:th[i],a:th[i+1]||''});
+  Object.assign(d,{title:v('title'),breakdown:v('breakdown'),didWell:unlines(v('didWell')),learn:unlines(v('learn')),think,takeaway:v('takeaway'),
+    concepts:v('concepts').split(',').map(x=>x.trim()).filter(Boolean),coachNotes:v('coachNotes'),
+    system:v('sysName')?{name:v('sysName'),rule:v('sysRule'),note:v('sysNote')}:null});
+  const t=parseInt(v('kmT'),10);d.keyMoment=Number.isFinite(t)?{t,label:d.keyMoment?.label||'Key moment'}:null;
+  if(s.type==='against'){const gc={read:v('gcRead'),concept:v('gcConcept'),question:{q:v('gcQ'),a:v('gcA')},take:v('gcTake')};d.goalieCorner=gc.read||gc.concept||gc.take?gc:null}
+  return {notes:v('notes'),draft:d};
+}
+
+function acQueue(){
+  const q=document.getElementById('acQ');if(!q)return;
+  const all=[...AC.subs.entries()],open=all.filter(([,s])=>s.status!=='published'),pub=all.filter(([,s])=>s.status==='published');
+  if(!all.length){q.innerHTML=`<p class="empty">${AC.err?esc(AC.err):AC.loaded?'No clips yet. Add your first one above.':'Loading saved clips…'}</p>`;return}
+  const keep=new Set(open.map(([id])=>id));
+  q.querySelectorAll('.acq').forEach(el=>{if(!keep.has(el.dataset.id))el.remove()});
+  let prev=null;
+  for(const [id,s] of open){
+    let el=q.querySelector(`.acq[data-id="${CSS.escape(id)}"]`);const sig=JSON.stringify(s)+AC.busy.has(id);
+    if(el&&(AC.dirty.has(id)||el.dataset.sig===sig)){prev=el;continue}
+    const t=document.createElement('div');t.innerHTML=acCard(id,s);const n=t.firstElementChild;n.dataset.sig=sig;
+    if(el)el.replaceWith(n);else if(prev)prev.after(n);else q.prepend(n);prev=n;
+  }
+  let p=q.querySelector('.acpub');if(!p){p=document.createElement('p');p.className='meta acpub';q.append(p)}
+  p.textContent=pub.length?`${pub.length} clip${pub.length>1?'s':''} already published to the public site.`:'';
+  if(!q.dataset.wired){q.dataset.wired=1;
+    q.addEventListener('input',e=>{const c=e.target.closest('.acq');if(c)AC.dirty.add(c.dataset.id)});
+    q.addEventListener('click',acAct)}
+}
+
+async function acAct(e){
+  const b=e.target.closest('[data-a]');if(!b)return;const el=b.closest('.acq'),id=el.dataset.id,s=AC.subs.get(id),st=el.querySelector('.acs'),ref=AC.db.collection('submissions').doc(id),a=b.dataset.a;
+  if(!s)return;
+  if(a==='del'){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Tap again to delete';return}
+    b.disabled=true;try{await ref.delete();AC.dirty.delete(id);if(s.assetId&&AC.assets)try{await AC.assets.delete(s.assetId)}catch(x){}}catch(x){st.textContent='Delete failed: '+(x.message||x.code);b.disabled=false}return}
+  const upd=acCollect(el,s);b.disabled=true;
+  try{
+    if(a==='redo'){await ref.update({notes:upd.notes,status:'drafting',updatedAt:new Date().toISOString()});AC.dirty.delete(id);acDraft(id,{...s,notes:upd.notes});return}
+    const patch={...upd,updatedAt:new Date().toISOString()};if(a==='approve')patch.status='approved';
+    await ref.update(patch);AC.dirty.delete(id);st.textContent=a==='approve'?'Approved. Tell Claude “publish approved” to put it on the public site.':'Saved.';
+  }catch(x){st.textContent='Couldn’t save: '+(x.message||x.code)}finally{b.disabled=false}
+}
+
 function route(){if(!D)return;const h=location.hash.slice(1);
-  if(h.startsWith('clip-'))clip(h.slice(5));else if(h==='plus-minus'&&coach)pm();else if(h==='goalies'&&coach)goalies();else if(h==='library')library();else if(h==='full-games')gamesPage();else home();window.scrollTo(0,0)}
-document.getElementById('coachToggle').addEventListener('click',()=>{setCoach(!coach);route()});
+  if(h.startsWith('clip-'))clip(h.slice(5));else if(h==='plus-minus'&&coach)pm();else if(h==='goalies'&&coach)goalies();else if(h==='add-clip'&&coach)addClip();else if(h==='library')library();else if(h==='full-games')gamesPage();else home();window.scrollTo(0,0)}
+document.getElementById('coachToggle').addEventListener('click',()=>{setCoach(!coach);if(coach&&D)acInit();route()});
 setCoach(coach);
 const pop=document.getElementById('popout');
 const syncPop=()=>{pop.href=location.href};
 let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
 window.addEventListener('hashchange',()=>{route();syncPop()});
-fetch('highlights.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;if(j.publicSite){setCoach(false);document.getElementById('coachToggle').hidden=true;if(framed){pop.hidden=false;syncPop()}}route()}).catch(()=>{app.innerHTML='<p class="empty">Could not load the highlights. Try refreshing.</p>'});
+fetch('highlights.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;if(j.publicSite){setCoach(false);document.getElementById('coachToggle').hidden=true;if(framed){pop.hidden=false;syncPop()}}route();if(coach)acInit()}).catch(()=>{app.innerHTML='<p class="empty">Could not load the highlights. Try refreshing.</p>'});
 }
 </script>
 </body>
