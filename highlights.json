@@ -1030,6 +1030,61 @@
       }
     },
     {
+      "id": "20261211-nfc-1",
+      "game": "2026-12-11-nfc",
+      "type": "against",
+      "order": 1,
+      "status": "approved",
+      "title": "Learning moment: be ready for the draw, and own the front of the net on the PK",
+      "video": "videos/2026-12-11_NFC_Goal_clip1.mp4",
+      "when": "Niagara Falls power play",
+      "keyMoment": null,
+      "concepts": [
+        "Special Teams",
+        "Defensive Zone Play",
+        "Communication",
+        "Net-Front Presence",
+        "Creating Passing Lanes"
+      ],
+      "breakdown": "We're a man down, with a faceoff in our zone, and we aren't ready when the puck drops. After the draw, two of our players end up fighting each other for the same puck. Our top penalty killers don't have active sticks in the passing lanes, and the strong-side forward is late getting out to the point. Niagara Falls moves the puck across. In front of our net, our defenseman is touching his man but doesn't tie up his stick, and our other defenseman is floating instead of staying between the net and his player. The player in front gets the puck and scores.",
+      "didWell": [
+        "Our penalty killers are working hard to win the puck back.",
+        "Our defenseman is right there with the player in front. He's in the right area; now he just needs to finish the job by tying up the stick."
+      ],
+      "think": [
+        {
+          "q": "Why does the center check that everyone is ready before taking the faceoff?",
+          "a": "If one player is out of position when the puck drops, the other team has an open man right away. A quick look and a call ('set!') makes sure all five know their job, especially when we're a man down."
+        },
+        {
+          "q": "You're the D in front of the net. Why tie up the stick instead of just pushing the player?",
+          "a": "Goals are scored with sticks. If his stick is tied up, he can't shoot, tip or take a pass, even if he's standing in front. Pushing his body alone leaves his stick free."
+        }
+      ],
+      "takeaway": "PK: center gets everyone set before the draw, sticks active in the lanes, and in front: tie up the stick and stay between the net and your man.",
+      "learn": [
+        "Centers are the quarterback on faceoffs: make sure everyone is in their spot and ready before you move in to take the draw.",
+        "Give each other room. Two of us on the same puck means somebody's job isn't getting done.",
+        "Top PK forwards: active sticks in the lanes, and anticipate the pass across. Strong-side forward, get out to the point on time.",
+        "D in front: don't just touch your man. Tie up his stick so he can't shoot or tip.",
+        "Other D: no floating. When there's a scoring threat, be between the net and your man."
+      ],
+      "system": {
+        "name": "PK Forecheck",
+        "rule": "Box. Rule 1: No middle. Rule 3: Stay connected.",
+        "note": "In the box, each player has a job: the top forwards take away the lanes and the point, the D protect the house. Stay connected so we're not on top of each other, and never give the middle or the front of the net. Like the Trench D-Zone's Net Man: take away the most dangerous player."
+      },
+      "goalieCorner": {
+        "read": "On the PK, watch for the pass across and the player at the top of your crease. If someone is in front, know where his stick is.",
+        "concept": "Track the pass across and get set, while staying aware of the net-front player who can tip or redirect.",
+        "question": {
+          "q": "The puck goes across on the power play and there's a player at your crease. What are you thinking?",
+          "a": "Push across and get square to the new puck spot, keep your eyes on the puck through traffic, and be ready for a tip or rebound in front. Before the pass, tell your D who's at the net."
+        },
+        "take": "Push, set, find the puck through traffic, and talk."
+      }
+    },
+    {
       "id": "20261211-nfc-2",
       "game": "2026-12-11-nfc",
       "type": "against",
