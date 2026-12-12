@@ -1178,6 +1178,59 @@
       ]
     },
     {
+      "id": "20261211-rja-2",
+      "game": "2026-12-11-rja",
+      "type": "against",
+      "order": 2,
+      "status": "approved",
+      "title": "Learning moment: strong on your stick, get it out of the middle, find the soft spot",
+      "video": "videos/2026-12-11_RJA_Goal_2.mp4",
+      "when": "2nd period, 2:09",
+      "keyMoment": null,
+      "concepts": [
+        "Defensive Zone Play",
+        "Zone Exits",
+        "Puck Protection",
+        "Net-Front Presence",
+        "Communication"
+      ],
+      "breakdown": "Our forwards have chances to get the puck out of our zone, but we're too weak on our sticks, several times. We do a good job forcing the Rochester puck carrier wide. Then he centers the puck to the front of our net, and instead of controlling it, we throw it away right in front. Our forwards are all watching the puck, and a Rochester player in the soft space isn't picked up. He gets the puck and scores with nobody on him.",
+      "didWell": [
+        "We force the puck carrier wide. That's exactly what we want.",
+        "Our defenseman in front gets to the centering pass first."
+      ],
+      "think": [
+        {
+          "q": "The puck lands on your stick in front of our net. Why not just whack it away?",
+          "a": "A puck thrown away in front usually lands on an opponent's stick in the most dangerous spot on the ice. Control it, then move it to the corner or carry it wide, away from the middle."
+        },
+        {
+          "q": "What is a 'soft space,' and why do we need to cover it?",
+          "a": "It's open ice between or behind defenders where an attacker can get the puck with time. If everyone watches the puck, that player is free to shoot, so someone has to find him."
+        }
+      ],
+      "takeaway": "Strong sticks to get it out, control it in front and move it wide, and always find the player in the soft space.",
+      "learn": [
+        "Forwards: be strong on your stick and get the puck out. A weak stick turns into another shift in our zone.",
+        "Net-front D: when the puck comes to you in front, take control of it. Go to the corner or carry it wide and get it out of the middle. Don't throw it away in front of our net.",
+        "Forwards: don't all watch the puck. Find the open player in the soft space and take him away."
+      ],
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 1: Protect the middle. Rule 5: Win it → attack.",
+        "note": "When we win it, it's Win It → Head Up → Attack. That starts with control, not throwing it away in front. Protect the Middle means the puck gets moved away from the slot, and someone always takes away the most dangerous player, even when he's in a soft spot."
+      },
+      "goalieCorner": {
+        "read": "A centering pass comes to the front of your net and the puck gets turned over right in front. The play changes in a second, so re-find the puck and the open shooter.",
+        "concept": "After a turnover in front, recover fast: find the puck, get square to it, and stay compact. Before that, tell your D who's open in the soft spot.",
+        "question": {
+          "q": "Your D gets the centering pass but loses it right in front. What do you do?",
+          "a": "Get back on your angle and square to the new puck spot right away, staying compact. And if you see an open player in the soft spot before it happens, call him out so a teammate picks him up."
+        },
+        "take": "Turnover in front? Recover, square up, stay compact."
+      }
+    },
+    {
       "id": "20261211-nfc-3",
       "game": "2026-12-11-nfc",
       "type": "against",
