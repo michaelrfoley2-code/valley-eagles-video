@@ -113,7 +113,11 @@
       "time": "12:00",
       "opponent": "Glancaster Bombers",
       "event": "MHR Tournament",
-      "result": "Glancaster 4, Valley 2"
+      "result": "Glancaster 4, Valley 2",
+      "fullGame": {
+        "url": "https://benchiq.hockey/gf/9861215d661f4cb79f559bed4ede2a66",
+        "source": "BenchIQ"
+      }
     },
     {
       "id": "2026-12-12-mhr-cons",
