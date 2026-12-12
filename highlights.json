@@ -1338,6 +1338,62 @@
         },
         "take": "See the weak side, square to the shot, steer it away."
       }
+    },
+    {
+      "id": "20261211-rja-4",
+      "game": "2026-12-11-rja",
+      "type": "against",
+      "order": 4,
+      "status": "approved",
+      "title": "Learning moment: skate and angle, possess it, and help your goalie on rebounds",
+      "video": "videos/2026-12-11_RJA_Goal_4.mp4",
+      "when": "3rd period, 9:20",
+      "keyMoment": null,
+      "concepts": [
+        "Defensive Zone Play",
+        "Angling",
+        "Puck Protection",
+        "Rebounds and Secondary Opportunities",
+        "Net-Front Presence",
+        "Communication"
+      ],
+      "breakdown": "We're too focused on the puck and nobody picks up the weak-side player, but our goalie makes the save to bail us out. Then our defenseman gets the puck and throws it away right away. When our D go to play the puck carrier, we're flat-footed and swing our sticks instead of skating at him. Four of our five players get pulled to the puck, and our winger floats by the dot. When the puck squirts out of the pile, Rochester has a player uncovered in front. Our goalie makes the first save, but the rebound goes to that open player and he scores.",
+      "didWell": [
+        "Our goalie makes a big save on the weak-side player, and then makes the first save again in front.",
+        "Our D wins the puck back in our zone."
+      ],
+      "think": [
+        {
+          "q": "Why is skating at the puck carrier and angling him better than standing still and swinging your stick?",
+          "a": "Skating and angling keeps you with him and pushes him where you want him, so you get more than one chance. A stick swing from a standstill is one try. If you miss, he's past you."
+        },
+        {
+          "q": "Our goalie made the first save. Whose job is the rebound?",
+          "a": "Everyone's. Goalies make the first save; skaters tie up sticks in front and clear the threat so nobody gets a second shot."
+        }
+      ],
+      "takeaway": "Skate, angle, stick on puck. Possess it toward the corner. On every shot, tie up sticks and win the rebound for your goalie.",
+      "learn": [
+        "Don't puck watch. Someone always picks up the weak-side player.",
+        "D with the puck: the corner is safe. Skate toward the corner, scan, see your options, and keep the puck. Don't throw it away.",
+        "Playing the puck carrier: skate at him, angle him, and go stick on puck to push him where we want him to go. Standing flat-footed and swinging your stick gives you one try; if you miss, you're beat.",
+        "Don't get sucked into a pile. If four of us are on the puck, someone in front is open.",
+        "Help your goalie: on every shot, tie up sticks in front, clear out the threat, and win the rebound."
+      ],
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 1: Protect the middle. Rule 5: Win it → attack.",
+        "note": "Five players, one unit: protect, pressure, outnumber, but someone always protects the house. When we win it, Win It → Head Up → Attack means control first: skate to the safe space, scan, then go. And from the Backchecking card: don't puck watch, and when in doubt, take the weak side."
+      },
+      "goalieCorner": {
+        "read": "When there's traffic and a pile in front, the second shot is the danger. Know where the open attackers are before the first shot comes.",
+        "concept": "Rebound control: catch or cover it when you can, and if you can't, steer it to the corner, away from the middle.",
+        "question": {
+          "q": "You make the first save with players all around your crease. Where should the rebound go?",
+          "a": "Into your body or glove if you can, and covered for a whistle. If not, steer it hard to the corner. A rebound into the middle gives the open player a free shot."
+        },
+        "take": "First save, then control it: cover it or steer it to the corner."
+      }
     }
   ]
 }
