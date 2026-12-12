@@ -120,18 +120,10 @@
       }
     },
     {
-      "id": "2026-12-12-mhr-cons",
-      "date": "2026-12-12",
-      "time": "20:40",
-      "opponent": "MHR Consolation, 3rd vs 4th (if we play)",
-      "event": "MHR Tournament",
-      "upcoming": true
-    },
-    {
       "id": "2026-12-13-mhr-final",
       "date": "2026-12-13",
       "time": "13:00",
-      "opponent": "MHR Championship (if we play)",
+      "opponent": "MHR Championship",
       "event": "MHR Tournament",
       "upcoming": true
     }
