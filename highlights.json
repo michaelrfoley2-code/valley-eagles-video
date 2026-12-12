@@ -89,7 +89,10 @@
       "time": "11:50",
       "opponent": "Niagara Falls Canucks",
       "event": "MHR Tournament",
-      "upcoming": true
+      "fullGame": {
+        "url": "https://benchiq.hockey/gf/719415e44dfd4766965d7de55cfdc4e5",
+        "source": "BenchIQ"
+      }
     },
     {
       "id": "2026-12-11-rja",
