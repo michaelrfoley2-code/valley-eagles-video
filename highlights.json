@@ -99,8 +99,7 @@
       "date": "2026-12-11",
       "time": "17:00",
       "opponent": "Rochester Jr Americans",
-      "event": "MHR Tournament",
-      "upcoming": true
+      "event": "MHR Tournament"
     },
     {
       "id": "2026-12-12-glb",
@@ -1138,6 +1137,44 @@
         },
         "take": "Count them, call it, be ready to push."
       }
+    },
+    {
+      "id": "20261211-rja-1",
+      "game": "2026-12-11-rja",
+      "type": "against",
+      "order": 1,
+      "status": "approved",
+      "title": "Learning moment: great read, now finish it, use your time",
+      "video": "videos/2026-12-11_RJA_Goal_1.mp4",
+      "when": "2nd period, 8:56",
+      "keyMoment": null,
+      "concepts": [
+        "Transition",
+        "Puck Protection",
+        "Passing and Receiving",
+        "Neutral Zone Play"
+      ],
+      "breakdown": "Our defenseman makes a really nice read and gets to the puck. But he moves it too quickly and throws it away, even though he had time. Rochester gets the puck back, a little bad puck luck goes their way, and they score.",
+      "didWell": [
+        "Our defenseman reads the play early and gets to the puck first. That's a great habit."
+      ],
+      "think": [
+        {
+          "q": "You win the puck and nobody is right on you. What are your options?",
+          "a": "Take a second to control it and look up. Then gain the line and get it deep, or escape and pass to your partner. Either one keeps the puck moving the right way instead of giving it back."
+        },
+        {
+          "q": "The goal had some bad luck in it. Why do we still learn from the play before it?",
+          "a": "We can't control a bounce, but we can control what we do with the puck. If we keep possession or get it deep, the bounce never gets a chance to happen."
+        }
+      ],
+      "takeaway": "Great read? Finish it. When you have time: control it, head up, then gain the line and dump, or escape to your partner.",
+      "learn": [
+        "When you have time, use it. Receive the puck and get control before you make a play.",
+        "Option 1: gain the line and dump it in deep, where our forwards can go get it.",
+        "Option 2: escape away from pressure and use your partner (D to D).",
+        "Don't throw it away just to get rid of it. A rushed play gives the puck right back."
+      ]
     }
   ]
 }
