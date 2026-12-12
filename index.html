@@ -126,7 +126,7 @@ footer button{background:none;border:1px solid var(--line);color:var(--mute);bor
 </style>
 <style>
 .pgh{font-size:clamp(32px,4vw,44px);margin-bottom:6px}
-.acform{display:grid;gap:16px}.acform [hidden]{display:none}
+.acform{display:grid;gap:16px}.acform [hidden]{display:none}.acsheet{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px;font-weight:400}.goalb{font-size:15px}
 .fl{display:grid;gap:6px;font-weight:600}
 .fl input,.fl select,.fl textarea,.acq textarea{font:inherit;font-weight:400;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -280,7 +280,7 @@ function goalies(){
 }
 
 // ---------- Add a clip (coach only, private page) ----------
-const AC={db:null,assets:null,sample:null,ready:false,subs:new Map(),dirty:new Set(),unsub:null,loaded:false,busy:new Set()};
+const AC={db:null,assets:null,sample:null,ready:false,subs:new Map(),dirty:new Set(),unsub:null,loaded:false,busy:new Set(),sheets:new Map()};
 const ROSTER=()=>D.roster||{skaters:['#3','#7','#11','#13','#15','#18','#19','#34','#38','#52','#66','#71','#72','#73','#81','#96'],goalies:['#60','#50']};
 const CATS=['Offensive Zone Play','Defensive Zone Play','Neutral Zone Play','Breakouts','Zone Entries','Zone Exits','Forechecking','Backchecking','Transition','Puck Support','Offensive Spacing','Cycling','Net-Front Presence','Creating Passing Lanes','Moving Without the Puck','Puck Retrievals','Passing and Receiving','Gap Control','Angling','Puck Protection','Shooting and Scoring','Rebounds and Secondary Opportunities','Communication','Teamwork','Goaltending','Special Teams'];
 const PLAYBOOK=`VALLEY EAGLES TEAM SYSTEMS (use these names and rule wording in "system"):
@@ -300,6 +300,7 @@ async function acInit(){
   document.querySelectorAll('.acnav').forEach(a=>a.hidden=!AC.db);
   if(AC.db&&!AC.unsub){
     const t=setTimeout(()=>{if(!AC.loaded){AC.err='Saved clips can’t be reached yet.';acQueue()}},10000);
+    AC.db.collection('sheets').onSnapshot(s=>{AC.sheets=new Map(s.docs.map(d=>[d.id,d.data()]));acRefreshGoals()},()=>{});
     AC.unsub=AC.db.collection('submissions').orderBy('createdAt','desc').onSnapshot(s=>{
       if(!s.metadata.fromCache){AC.loaded=true;clearTimeout(t);AC.err=''}
       AC.subs=new Map(s.docs.map(d=>[d.id,d.data()]));acQueue()},e=>{clearTimeout(t);AC.err='Saved clips couldn’t load ('+e.code+').';acQueue()});
@@ -308,6 +309,61 @@ async function acInit(){
 }
 
 const chipRow=(name,list,sel,multi)=>`<div class="chips" data-chips="${name}" data-multi="${multi?1:0}">${list.map(n=>`<button type="button" class="chipb" aria-pressed="${sel.includes(n)}" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
+
+// ---------- Game sheet → goal list ----------
+const nums=s=>(String(s||'').match(/#?\d+/g)||[]).map(x=>'#'+x.replace('#',''));
+function acGoalList(gid){
+  const g=game(gid),sh=AC.sheets.get(gid),out=[];
+  const mEv=(g.events||[]).filter(e=>e.period);
+  if(mEv.length){for(const e of mEv){const note=String(e.note||'').replace(/\(.*?\)/g,'');const parts=note.split(/\bfrom\b/);
+      const sc=nums(parts[0])[0]||'',as=nums(parts[1]||'');
+      out.push({period:String(e.period),time:String(e.time||'').replace(/\s*left$/,''),type:e.type,strength:e.strength,scorer:sc,assists:as,onIce:e.onIce||[],clip:e.clip||null})}}
+  else if(sh&&Array.isArray(sh.goals)){for(const e of sh.goals)out.push({...e,onIce:[],clip:null})}
+  const pn=p=>p==='OT'?4:+p||9,ts=t=>{const [m,s]=String(t).split(':').map(Number);return (m||0)*60+(s||0)};
+  return out.sort((a,b)=>pn(a.period)-pn(b.period)||(sh?.countDown===false?ts(a.time)-ts(b.time):ts(b.time)-ts(a.time)));
+}
+function acGoalsHtml(gid){
+  const g=game(gid),list=acGoalList(gid),sh=AC.sheets.get(gid),up=AC.busy.has('sheet:'+gid);
+  const lab=e=>`P${e.period} ${e.time} · ${e.type==='for'?'Valley '+(e.scorer||'goal'):esc(g.opponent||'Them').split(' ')[0]+' '+(e.scorer||'goal')}${e.strength&&e.strength!=='EV'?' ('+(e.type==='for'?e.strength:e.strength==='SH'?'their PP':'their SH')+')':''}${e.clip?' ✓':''}`;
+  return `<div class="fl">Which goal? <small class="meta">${list.length?'Tap one to fill in the details below.':'No goals for this game yet. Upload the game sheet and Claude will list them.'}</small>
+   ${list.length?`<div class="chips">${list.map((e,i)=>`<button type="button" class="chipb goalb" data-goal="${i}" aria-pressed="${AC.form?.goalIdx===i}">${esc(lab(e))}</button>`).join('')}</div>`:''}
+   <div class="acsheet"><label class="btn ghost" style="cursor:pointer">${sh||list.length?'Upload a new game sheet':'Upload the game sheet'}<input id="acSheet" type="file" accept="application/pdf,image/*" hidden></label>
+   <span class="meta" id="acSheetMsg" role="status">${up?'Reading the game sheet…':sh?.error?esc(sh.error):sh?`Sheet read${sh.result?': '+esc(sh.result):''}. ✓ = clip already done.`:''}</span></div></div>`;
+}
+async function acPdfImage(file){
+  if(file.type.startsWith('image/'))return file;
+  if(!window.pdfjsLib)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';s.onload=ok;s.onerror=()=>no(new Error('PDF reader would not load'));document.head.append(s)});
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,pg=await pdf.getPage(1),vp=pg.getViewport({scale:2.2}),c=document.createElement('canvas');
+  c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  return await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.85));
+}
+function acStrength(goals,pens,countDown){
+  const ts=t=>{const [m,s]=String(t||'').split(':').map(Number);return (m||0)*60+(s||0)};
+  return goals.map(gl=>{const t=ts(gl.time);
+    const on=team=>pens.filter(p=>p.team===team&&String(p.period)===String(gl.period)&&p.off&&p.on).some(p=>{const a=ts(p.off),b=ts(p.on);return countDown!==false?(t<=a&&t>=b&&t!==a):(t>=a&&t<=b&&t!==a)});
+    const v=on('valley'),o=on('opp');let st='EV';
+    if(v!==o)st=gl.team==='valley'?(o?'PP':'SH'):(v?'SH':'PP');
+    return {period:String(gl.period),time:String(gl.time),type:gl.team==='valley'?'for':'against',strength:st,scorer:gl.scorer?'#'+String(gl.scorer).replace(/\D/g,''):'',assists:(gl.assists||[]).map(a=>'#'+String(a).replace(/\D/g,'')).filter(a=>a!=='#')}});
+}
+async function acSheet(file,gid){
+  const g=game(gid),key='sheet:'+gid,msg=t=>{const m=document.getElementById('acSheetMsg');if(m)m.textContent=t};
+  if(!AC.sample)return msg('Reading sheets needs Claude, which isn’t available in this view.');
+  AC.busy.add(key);msg('Reading the game sheet…');
+  try{
+    const img=await acPdfImage(file);
+    const r=await AC.sample.json(`Read this youth hockey game sheet. Valley's team is the "Valley Eagles" (may appear as "Syracuse Valley Eagles" or "Valley"); the opponent is ${g.opponent||'the other team'}.
+Return ONLY JSON: {"valleyGoals":0,"oppGoals":0,"countDown":true,"goals":[{"period":"1","time":"9:43","team":"valley"|"opp","scorer":"71","assists":["96","13"]}],"penalties":[{"period":"2","team":"valley"|"opp","number":"18","minutes":1.5,"off":"10:43","on":"10:33"}]}
+Rules: jersey NUMBERS only, never any player or coach names. "time" exactly as written in the scoring table (m:ss). countDown is true when times within a period decrease down the list (clock time left), false if they are elapsed time. For penalties, "off" is the OFF/start time and "on" is the ON time (when the player returned). List every goal for both teams in sheet order.`,{images:[img],modelTier:'complex'});
+    if(!r||!Array.isArray(r.goals))throw new Error('Claude couldn’t read goals from that file. Try a clearer photo or the PDF.');
+    const goals=acStrength(r.goals,Array.isArray(r.penalties)?r.penalties:[],r.countDown);
+    const result=Number.isFinite(+r.valleyGoals)&&Number.isFinite(+r.oppGoals)?(+r.valleyGoals>+r.oppGoals?`Valley ${+r.valleyGoals}, ${g.opponent} ${+r.oppGoals}`:+r.valleyGoals<+r.oppGoals?`${g.opponent} ${+r.oppGoals}, Valley ${+r.valleyGoals}`:`Valley ${+r.valleyGoals}, ${g.opponent} ${+r.oppGoals} (tie)`):'';
+    const pens=(r.penalties||[]).map(p=>({period:String(p.period),team:p.team==='valley'?'valley':'opp',number:String(p.number||'').replace(/\D/g,''),minutes:+p.minutes||0,off:String(p.off||''),on:String(p.on||'')}));
+    await AC.db.collection('sheets').doc(gid).set({game:gid,goals,penalties:pens,countDown:r.countDown!==false,result,status:'read',uploadedAt:new Date().toISOString()});
+  }catch(err){msg((err&&err.message)||String(err))}
+  finally{AC.busy.delete(key);acRefreshGoals()}
+}
+function acRefreshGoals(){const box=document.getElementById('acGoals');if(box&&AC.form)box.innerHTML=acGoalsHtml(AC.form.game)}
 
 function addClip(){
   navSet('add');
@@ -318,6 +374,7 @@ function addClip(){
   app.innerHTML=`<h1 class="pgh">Add a clip</h1><p class="meta" style="margin:0 0 16px">Coach only. Upload the clip, tap who was involved, add your notes. Claude drafts the review here for you to edit and approve. Nothing reaches players until you approve it and it’s published.</p>
   <form id="acf" class="panel acform" novalidate>
    <label class="fl">Game<select id="acGame">${gs.map(g=>`<option value="${esc(g.id)}"${g.id===F.game?' selected':''}>${esc(fmtDate(g.date))} · vs ${esc(g.opponent)}${g.upcoming?' (upcoming)':''}</option>`).join('')}</select></label>
+   <div id="acGoals">${acGoalsHtml(F.game)}</div>
    <div class="fl">Goal${chipRow('type',['Valley goal','Goal against'],[F.type==='for'?'Valley goal':'Goal against'],false)}</div>
    <div class="row3"><div class="fl">Period${chipRow('period',['1','2','3','OT'],[F.period],false)}</div>
     <label class="fl">Clock (time left)<input id="acTime" inputmode="numeric" placeholder="8:56" value="${esc(F.time)}" autocomplete="off"></label>
@@ -336,7 +393,13 @@ function addClip(){
   <section class="sec"><h2>Clip queue</h2><p class="meta" style="margin:4px 0 12px">Edit any draft, then Approve. Approved clips wait here until they’re published to the public site.</p><div id="acQ"></div></section>`;
   const f=document.getElementById('acf'),count=()=>{const n=F.onIce.length,need=F.strength==='SH'?4:5;document.getElementById('acCount').textContent=`${n} selected${n&&n!==need?` · usually ${need}`:''}`};
   const paint=()=>f.querySelectorAll('[data-chips]').forEach(row=>{const k=row.dataset.chips;const sel=k==='type'?[F.type==='for'?'Valley goal':'Goal against']:k==='period'?[F.period]:k==='strength'?[F.strength]:F[k];row.querySelectorAll('.chipb').forEach(b=>b.setAttribute('aria-pressed',sel.includes(b.dataset.v)))});
-  f.addEventListener('click',e=>{const b=e.target.closest('.chipb');if(!b)return;const row=b.closest('[data-chips]'),k=row.dataset.chips,v=b.dataset.v;
+  const setVal=(id,v)=>{const x=document.getElementById(id);if(x)x.value=v};
+  const pick=i=>{const e=acGoalList(F.game)[i];if(!e)return;F.goalIdx=i;F.type=e.type;F.period=e.period;F.time=e.time;F.strength=e.strength||'EV';
+    if(e.type==='for'){F.scorer=e.scorer?[e.scorer]:[];F.assists=e.assists||[];F.onIce=[...new Set([...(e.onIce||[]),...F.scorer,...F.assists])]}
+    else{F.scorer=[];F.assists=[];F.opp=(e.scorer||'').replace('#','');F.oppA=(e.assists||[]).map(x=>x.replace('#','')).join(', ');F.onIce=[...(e.onIce||[])];setVal('acOpp',F.opp);setVal('acOppA',F.oppA)}
+    setVal('acTime',F.time);document.getElementById('acFor').hidden=F.type!=='for';document.getElementById('acAg').hidden=F.type==='for';paint();count();acRefreshGoals()};
+  f.addEventListener('change',e=>{if(e.target.id==='acSheet'&&e.target.files[0])acSheet(e.target.files[0],F.game)});
+  f.addEventListener('click',e=>{const gb=e.target.closest('.goalb');if(gb){pick(+gb.dataset.goal);return}const b=e.target.closest('.chipb');if(!b||!b.closest('[data-chips]'))return;const row=b.closest('[data-chips]'),k=row.dataset.chips,v=b.dataset.v;
     if(k==='type'){F.type=v==='Valley goal'?'for':'against';document.getElementById('acFor').hidden=F.type!=='for';document.getElementById('acAg').hidden=F.type==='for'}
     else if(k==='period')F.period=F.period===v?'':v;else if(k==='strength')F.strength=v;
     else if(k==='scorer'){F.scorer=F.scorer[0]===v?[]:[v];F.assists=F.assists.filter(x=>x!==v);if(F.scorer.length&&!F.onIce.includes(v))F.onIce.push(v)}
@@ -345,7 +408,7 @@ function addClip(){
     else if(k==='goalie')F.goalie=F.goalie[0]===v?[]:[v];
     paint();count()});
   const bind=(id,k,fix)=>document.getElementById(id).addEventListener('input',e=>{let v=e.target.value;if(fix){v=fix(v);if(v!==e.target.value)e.target.value=v}F[k]=v});
-  bind('acGame','game');bind('acNotes','notes');bind('acOpp','opp');bind('acOppA','oppA');
+  document.getElementById('acGame').addEventListener('change',e=>{F.game=e.target.value;F.goalIdx=null;acRefreshGoals()});bind('acNotes','notes');bind('acOpp','opp');bind('acOppA','oppA');
   bind('acTime','time',v=>{const d=v.replace(/\D/g,'').slice(0,4);return d.length>2?d.slice(0,-2)+':'+d.slice(-2):d});
   count();
   f.addEventListener('submit',e=>{e.preventDefault();acSubmit(F)});
