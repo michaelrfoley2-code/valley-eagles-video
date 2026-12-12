@@ -89,6 +89,7 @@
       "time": "11:50",
       "opponent": "Niagara Falls Canucks",
       "event": "MHR Tournament",
+      "result": "Valley 6, Niagara Falls 3",
       "fullGame": {
         "url": "https://benchiq.hockey/gf/719415e44dfd4766965d7de55cfdc4e5",
         "source": "BenchIQ"
@@ -1036,7 +1037,7 @@
       "status": "approved",
       "title": "Learning moment: be ready for the draw, and own the front of the net on the PK",
       "video": "videos/2026-12-11_NFC_Goal_clip1.mp4",
-      "when": "Niagara Falls power play",
+      "when": "2nd period, 10:33 left (Niagara Falls power play)",
       "keyMoment": null,
       "concepts": [
         "Special Teams",
@@ -1091,7 +1092,7 @@
       "status": "approved",
       "title": "Learning moment: short shifts, stay spread out, and backcheck all the way",
       "video": "videos/2026-12-11_NFC_Goal_clip2.mp4",
-      "when": "",
+      "when": "1st period, 2:19 left",
       "keyMoment": null,
       "concepts": [
         "Offensive Spacing",
@@ -1184,7 +1185,7 @@
       "status": "approved",
       "title": "Learning moment: stop watching, sticks active, and own the front for the rebound",
       "video": "videos/2026-12-11_NFC_Goal_3.mp4",
-      "when": "",
+      "when": "2nd period, 1:48 left (Niagara Falls power play)",
       "keyMoment": null,
       "concepts": [
         "Defensive Zone Play",
