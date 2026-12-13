@@ -1453,6 +1453,60 @@
         "#18",
         "#52"
       ]
+    },
+    {
+      "id": "20261212-glb-1",
+      "game": "2026-12-12-glb",
+      "type": "against",
+      "order": 1,
+      "status": "approved",
+      "title": "Learning moment: angle them where we want, don't puck watch, and own the front of the net",
+      "video": "videos/2026-12-12_GLB_Goal_1.mp4",
+      "when": "3rd period, 11:24 left (Glancaster power play)",
+      "keyMoment": null,
+      "concepts": [
+        "Special Teams",
+        "Forechecking",
+        "Angling",
+        "Defensive Zone Play",
+        "Net-Front Presence",
+        "Goaltending"
+      ],
+      "breakdown": "We're on the penalty kill. Our forechecker works hard and gets on the puck, but doesn't angle the carrier where we want him to go. He cuts back and goes the other way. As the play comes into our zone, all of our players watch the puck. Their goal scorer finds a soft spot in front of our net, nobody covers him, and he scores. Our D also had a chance to match the carrier's speed, get a stick on the puck and keep him outside. On the PK we usually don't chase, but in this situation it would have been okay.",
+      "didWell": [
+        "Our forechecker works hard and gets on the puck quickly, making them react to our pressure."
+      ],
+      "learn": [
+        "PK forechecker: pressure with an angle. Take away the cutback and push the carrier where we want him, toward the boards and outside. Pressure without an angle lets him turn and go the other way.",
+        "Don't puck watch. Before the puck gets to our net, scan and find the open player. Someone always owns the front of the net.",
+        "Know the soft spots. Attackers look for open ice in front. If you see one, fill it or take the player standing in it.",
+        "D reading the rush: if the carrier comes at you with speed, match his speed, get your stick on the puck and keep him outside. We usually don't chase on the PK, but here staying with him is the right read."
+      ],
+      "think": [
+        {
+          "q": "Our forechecker got to the puck. Why did they still get out and come back at us?",
+          "a": "Getting there isn't enough. You have to angle him. If you take away the cutback, he has to go where you want him, and your teammates know where the puck is going."
+        },
+        {
+          "q": "When everyone is watching the puck, who is watching the front of the net?",
+          "a": "Nobody, and that's the problem. On every play in our zone, someone has to find the most dangerous player in front and take him away."
+        }
+      ],
+      "takeaway": "On the PK: angle the carrier where we want him, take away the cutback, and every time the puck comes in, scan and cover the front of the net.",
+      "system": {
+        "name": "PK Forecheck",
+        "rule": "Pressure → Box → Outside → Stack. Rule 1: No middle. Rule 2: Don't chase. Rule 3: Stay connected.",
+        "note": "Pressure works when it sends the puck outside. Our forechecker's angle should take away the cutback. Once in our zone, the box protects the middle and someone owns the front of the net. 'Don't chase' is our rule, but if the carrier is coming at our D with speed, matching speed with a stick on puck to keep him outside is the right read. From the Backchecking card: don't puck watch, find your man."
+      },
+      "goalieCorner": {
+        "read": "On the penalty kill, they always have an open player. When the puck carrier cuts back and the play comes into our zone, take a quick look for the player sneaking into a soft spot in front.",
+        "concept": "Scan early, track the puck late. Know where the player in front is before the pass comes, call him out to your D, then get set square to the puck.",
+        "question": {
+          "q": "Your teammates are all watching the puck, and you see a player alone in front of your net. What do you do?",
+          "a": "Call it out loud (\"man in front!\") so a teammate picks him up. Then stay square to the puck, stick on the ice, ready for a quick pass or tip in front. You see the whole ice, so you're the best communicator out there."
+        },
+        "take": "Look, call it, set."
+      }
     }
   ]
 }
