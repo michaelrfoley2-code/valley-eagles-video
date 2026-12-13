@@ -1729,6 +1729,60 @@
         },
         "take": "Puck first, know the back door, ready to push."
       }
+    },
+    {
+      "id": "20261212-glb-3",
+      "game": "2026-12-12-glb",
+      "type": "against",
+      "order": 3,
+      "status": "approved",
+      "title": "Learning moment: point man and slot man stay in range, and cover both posts",
+      "video": "videos/2026-12-12_GLB_Goal_3.mp4",
+      "when": "3rd period, 1:48 left",
+      "keyMoment": null,
+      "concepts": [
+        "Defensive Zone Play",
+        "Creating Passing Lanes",
+        "Net-Front Presence",
+        "Communication",
+        "Goaltending"
+      ],
+      "breakdown": "The play is in our end and we collapse too far toward our net. Our point man and slot man are too far away, so when the puck moves out to the point, we can't get there to block the shot or cut off the pass. We puck watch again, and Glancaster has two players down low, one on each post, with nobody covering them. The goal comes from there.",
+      "didWell": [
+        "We have numbers back in our zone, protecting the front of the net.",
+        "Everyone is working in our zone; now we need the right spacing."
+      ],
+      "think": [
+        {
+          "q": "Why can collapsing on our net actually make it easier for them to score?",
+          "a": "If our point man and slot man are too deep, the point is wide open. They get a free shot through traffic, and their players at the posts are waiting for a tip or rebound."
+        },
+        {
+          "q": "Glancaster has a player on each post. Who should be on them?",
+          "a": "Our defensemen and low players take the bodies at the net, sticks tied up. If everyone watches the puck, both posts are open, and one tip or rebound is a goal."
+        }
+      ],
+      "takeaway": "In our zone: point man and slot man stay in range of the point, get in the lanes, and someone always has each post.",
+      "learn": [
+        "Point man and slot man: don't collapse too deep. Stay in range so you can get to the point to block the shot or take away the pass.",
+        "Get in the lane: a stick or body in the shooting lane stops the puck before it gets to our net.",
+        "Don't puck watch. Know who's at our posts; two players down low means two of us need to be on them.",
+        "Talk: call out the players at the posts so they get covered."
+      ],
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 1: Protect the middle. Five players, one unit.",
+        "note": "Protecting the middle doesn't mean everyone collapses on the net. Our forwards still have to be close enough to get to the point and the lanes, while the D and the Net Man take the bodies at the posts. Same as the Backchecking card: don't puck watch, find your man."
+      },
+      "goalieCorner": {
+        "read": "When the puck goes to the point and you see attackers on both posts, expect a shot through traffic and a tip or rebound in tight.",
+        "concept": "Find the puck through the screen, get set before the shot, and be compact for the tip or rebound. Tell your D who's at the posts.",
+        "question": {
+          "q": "The puck goes to the point, the shooter is open, and there are attackers on both of your posts. What are you thinking?",
+          "a": "Find the puck around the traffic and get set before he shoots. Stay compact and ready for a tip or a rebound to either post. And call out the men at the posts so your D take them."
+        },
+        "take": "Find it through traffic, set, compact for the tip."
+      }
     }
   ]
 }
