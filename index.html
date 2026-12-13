@@ -437,7 +437,7 @@ async function acSubmit(F){
   }catch(err){go.disabled=false;acMsg('Upload failed: '+(err&&err.message||err)+'. Nothing was lost from the form; try again.');try{await ref.update({status:'error',error:String(err&&err.message||err)})}catch(e){}}
 }
 
-async function acFrames(src,n=8){
+async function acFrames(src,n=4){
   const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
   v.src=typeof src==='string'?src:URL.createObjectURL(src);
   await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error('video would not load'))});
