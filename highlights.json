@@ -1617,6 +1617,63 @@
         "#71",
         "#19"
       ]
+    },
+    {
+      "id": "20261212-glb-2",
+      "game": "2026-12-12-glb",
+      "type": "against",
+      "order": 2,
+      "status": "approved",
+      "title": "Learning moment: smart changes, don't overload the corner, find the man behind the net",
+      "video": "videos/2026-12-12_GLB_Goal_2.mp4",
+      "when": "3rd period, 3:30 left",
+      "keyMoment": null,
+      "concepts": [
+        "Defensive Zone Play",
+        "Communication",
+        "Teamwork",
+        "Net-Front Presence",
+        "Rebounds and Secondary Opportunities",
+        "Goaltending"
+      ],
+      "breakdown": "It starts with a tough line change: two of our players come off while the play is headed into our zone. The puck goes into the corner and four of our players go with it. Now we're playing catch-up and running around, and because we're so close together, two of us run into each other. We lose track of the Glancaster player behind the net. He plants himself at the far post, has time to poke at the puck at our goalie several times, and scores. After the whistle, one of our players hit the scorer from behind into our goalie and toward the goal frame. It wasn't called, but it's a safety issue and not how we play the game.",
+      "didWell": [
+        "We keep working to get back into the play after a tough change.",
+        "Our Net Man is in the right position in front of the net while the others are in the corner. That's exactly his job.",
+        "Our goalie keeps battling on the puck through several pokes in tight."
+      ],
+      "learn": [
+        "Change smart: don't come off when the puck is headed into our zone. Change when we have it or it's deep in their end.",
+        "Don't overload the corner. One or two on the puck; everyone else finds a man or protects the house.",
+        "Spread out so we don't run into each other. Know where your teammates are.",
+        "Someone always finds the man behind the net and at the far post. Tie up his stick.",
+        "No hits after the whistle, ever, especially from behind or toward our goalie and the net. It's a safety issue, and it isn't who we are."
+      ],
+      "think": [
+        {
+          "q": "Why is it a problem when four of us go into the corner?",
+          "a": "Only one or two of us can play the puck. The others leave their men open, and when the puck comes out, we're running around trying to catch up. That's how the player behind the net got free."
+        },
+        {
+          "q": "Why is hitting a player after the whistle never okay, even if he just scored?",
+          "a": "It can seriously hurt someone, especially from behind or into the net and our goalie. It can also cost us a penalty. We play hard until the whistle, and then we stop."
+        }
+      ],
+      "takeaway": "Change smart, two on the puck max, find the man behind the net, and play hard to the whistle, then stop.",
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 1: Protect the middle. Net Man: protect the house. Rule 3: Second man wins it.",
+        "note": "Five players, one unit: the first player pressures, the second supports, and the others protect the house and find the dangerous players. When four of us chase the puck into the corner, nobody is protecting the house or covering the man at the far post."
+      },
+      "goalieCorner": {
+        "read": "When the puck goes behind your net or into the corner with bodies everywhere, know where the attackers are, especially one sneaking to your far post.",
+        "concept": "Seal your posts and stay compact. Track the puck behind the net, get your post set on the side it's on, and when it's loose in the crease, cover it or keep your body over it until the whistle.",
+        "question": {
+          "q": "The puck is loose in your crease and an attacker keeps poking at it. What's your job?",
+          "a": "Find the puck, stay compact so it can't slip through, and cover it if you can reach it. Get the whistle. Call for help too: your D's job is to tie up his stick."
+        },
+        "take": "Find it, seal it, cover it."
+      }
     }
   ]
 }
