@@ -1507,6 +1507,62 @@
         },
         "take": "Look, call it, set."
       }
+    },
+    {
+      "id": "20261212-glb-val-1",
+      "game": "2026-12-12-glb",
+      "type": "for",
+      "order": 1,
+      "status": "approved",
+      "title": "Work through it, chip it out, attack with speed, drive the net",
+      "scorer": "#71",
+      "assists": [],
+      "when": "3rd period, 9:43 left",
+      "video": "videos/2026-12-12_GLB_Valley_Goal_1.mp4",
+      "keyMoment": null,
+      "concepts": [
+        "Breakouts",
+        "Zone Exits",
+        "Transition",
+        "Zone Entries",
+        "Shooting and Scoring",
+        "Net-Front Presence",
+        "Rebounds and Secondary Opportunities"
+      ],
+      "breakdown": "Our defenseman has the right idea with an escape turn but falls. We keep working through it and eventually break the puck out with a chip to ourselves off the wall. Two forwards go on the attack. #71 carries the puck in with speed and rips a shot that goes in, with our net driver right there in case of a rebound.",
+      "didWell": [
+        "Our D has the right idea: an escape turn to get away from pressure.",
+        "When things go wrong, we keep working and still get the puck out with a smart chip to ourselves on the wall.",
+        "#71 takes it in with speed and rips a shot on net, and scores.",
+        "Our net driver goes to the net for a rebound, so we have a second chance if the goalie makes the save."
+      ],
+      "think": [
+        {
+          "q": "The net driver gets to the blue line before the puck. What should he do?",
+          "a": "Stay onside. Glide along the blue line, wait for the puck to cross, then quick turn and drive hard to the net. Going offside kills the rush."
+        },
+        {
+          "q": "The shot went in, so why does it matter that our net driver went to the net?",
+          "a": "Most shots get stopped. When the net driver is already there, every save can become a rebound and a second chance. Do it every time, even when the shot goes in."
+        }
+      ],
+      "takeaway": "Get it out, attack with speed, shoot to create rebounds, and drive the net. Stay onside, then drive.",
+      "learn": [
+        "We have two forwards going here. A third attacker can join the rush, including a D who activates, so we fill all three lanes.",
+        "Net driver: if you get ahead of the puck, slow down along the blue line to stay onside, then quick turn and drive the net."
+      ],
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 5: Win it → attack.",
+        "note": "Win It → Head Up → Attack. Even after a fall, we get it out and transition fast. Defensemen can activate and forwards fill, so we can attack with three lanes, and one player always drives the net."
+      },
+      "onIce": [
+        "#3",
+        "#7",
+        "#19",
+        "#71",
+        "#66"
+      ]
     }
   ]
 }
