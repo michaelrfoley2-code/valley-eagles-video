@@ -1563,6 +1563,60 @@
         "#71",
         "#66"
       ]
+    },
+    {
+      "id": "20261212-glb-val-2",
+      "game": "2026-12-12-glb",
+      "type": "for",
+      "order": 2,
+      "status": "approved",
+      "title": "Backcheck hard, take it back, pressure, and attack with speed",
+      "scorer": "#71",
+      "assists": [],
+      "when": "3rd period, 6:47 left",
+      "video": "videos/2026-12-12_GLB_Valley_Goal_2.mp4",
+      "keyMoment": null,
+      "concepts": [
+        "Backchecking",
+        "Transition",
+        "Neutral Zone Play",
+        "Forechecking",
+        "Zone Entries",
+        "Shooting and Scoring"
+      ],
+      "breakdown": "It starts rough: we don't control the puck or get it deep, and Glancaster goes the other way. But we recover. The star of this play is #19, our backchecker, who skates hard all the way back, takes the puck from their weak-side player, and moves it to an area where we can get it. Then we pressure them in the neutral zone, win it back, attack the zone with speed, and #71 finishes with a nice shot.",
+      "didWell": [
+        "#19 skates hard all the way back and takes the puck away from the weak-side player. That effort turns defense into offense.",
+        "After winning it, #19 moves the puck to space where a teammate can get it.",
+        "We apply pressure in the neutral zone and win it back.",
+        "We enter the zone with speed, and #71 finishes with a nice shot."
+      ],
+      "learn": [
+        "Control the puck and get it deep. A puck we can't control in the neutral zone turns into a rush against."
+      ],
+      "think": [
+        {
+          "q": "Why does #19 go to the weak-side player instead of the puck carrier?",
+          "a": "Teammates are already on the puck carrier. The weak-side player is the one nobody has, and he's the dangerous one. Taking him away (and his puck) stops the rush and starts ours."
+        },
+        {
+          "q": "What turned a bad start into a goal?",
+          "a": "Effort and the next play: we didn't quit after the mistake. A hard backcheck, pressure in the neutral zone, then speed into the zone."
+        }
+      ],
+      "takeaway": "Mistakes happen; the next effort matters. Backcheck hard to the weak side, then pressure and attack with speed.",
+      "system": {
+        "name": "Backchecking",
+        "rule": "Count → Scan → Communicate → Match up. When in doubt, take the weak side. Skate until goal-side.",
+        "note": "#19 does exactly what the card asks: skates hard, takes the weak side, and wins the puck. Then it's Win It → Head Up → Attack."
+      },
+      "onIce": [
+        "#34",
+        "#66",
+        "#7",
+        "#71",
+        "#19"
+      ]
     }
   ]
 }
