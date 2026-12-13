@@ -1674,6 +1674,61 @@
         },
         "take": "Find it, seal it, cover it."
       }
+    },
+    {
+      "id": "20261212-glb-4",
+      "game": "2026-12-12-glb",
+      "type": "against",
+      "order": 4,
+      "status": "approved",
+      "title": "Learning moment: play our neutral zone forecheck, and backcheck to the goal side",
+      "video": "videos/2026-12-12_GLB_Goal_4.mp4",
+      "when": "3rd period, 1:35 left",
+      "keyMoment": null,
+      "concepts": [
+        "Offensive Spacing",
+        "Transition",
+        "Backchecking",
+        "Neutral Zone Play",
+        "Defensive Zone Play",
+        "Goaltending"
+      ],
+      "breakdown": "This comes right after Glancaster's third goal, 13 seconds later. We had time, but when the faceoff moves toward their end, all three of our forwards chase it. When the puck comes back toward our zone, we've given them an odd-man rush because we overcommitted. In our zone, our winger battles hard but ends up on the wrong side of the player at the back door, between him and the boards instead of between him and our net. That player scores.",
+      "didWell": [
+        "Our winger battles hard to get back and into the play.",
+        "We push to get the puck after the faceoff. The energy is right; the spacing needs work."
+      ],
+      "learn": [
+        "Off a neutral-zone faceoff, play our 2-3 Neutral Zone Forecheck: F1 and F2 pressure, but F3 locks onto a man and stays on the defensive side until we have the puck. All three chasing leaves nobody back.",
+        "When the puck goes up ice, F1 and F2 stop and backcheck inside the dots with sticks on the ice. Right after a goal against, stay calm and in our structure.",
+        "Backcheck to the goal side: get between your man and our net, not on the outside of him.",
+        "Know the back door. On a rush against, someone always takes the far-side player."
+      ],
+      "think": [
+        {
+          "q": "In our neutral zone forecheck, what is F3's job, and what happens when F3 chases too?",
+          "a": "F3 locks onto an opponent and stays on the defensive side until we get the puck. If F3 chases with F1 and F2, nobody is back, and one pass gives them an odd-man rush."
+        },
+        {
+          "q": "What does it mean to be on the 'goal side' of your man?",
+          "a": "You're between him and our net. From there you can block the pass, lift his stick, or take him away. On the outside of him, he has a clear path to the net."
+        }
+      ],
+      "takeaway": "Neutral zone forecheck: F1/F2 pressure, F3 locks on and stays back. On the way back, get goal side of your man and know who has the back door.",
+      "system": {
+        "name": "2-3 Neutral Zone Forecheck",
+        "rule": "F1/F2 pressure; F3 locks on and stays on the defensive side until possession. When the puck goes up ice, F1/F2 stop and backcheck inside the dots.",
+        "note": "It's like the O-zone 'two go, three hold', but in the neutral zone: two forwards pressure their D, F3 locks onto a man, the strong-side D pressures the puck and the weak-side D stays a little softer and watches the weak side. When all three forwards chase, F3 isn't there and we give up the odd-man rush. On the way back, the Backchecking card: skate until you're goal side."
+      },
+      "goalieCorner": {
+        "read": "On an odd-man rush, count the attackers and find the back-door player early. He's the most dangerous one if the puck gets across.",
+        "concept": "Front door first, back door aware: stay square to the puck carrier, know where the back-door player is, and be ready to push across hard and get set if the pass comes.",
+        "question": {
+          "q": "A 2-on-1 is coming and you see a player sneaking to your back door. What are you thinking?",
+          "a": "Stay square to the puck carrier first. Trust your D to take the pass. Keep a depth you can push across from, so if the puck goes to the back door, you can get there square and set."
+        },
+        "take": "Puck first, know the back door, ready to push."
+      }
     }
   ]
 }
