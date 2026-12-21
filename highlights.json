@@ -1854,6 +1854,53 @@
         },
         "take": "Save, recover, call the man in front."
       }
+    },
+    {
+      "id": "20261220-skn-val-5",
+      "game": "2026-12-20-skn",
+      "type": "for",
+      "order": 5,
+      "status": "approved",
+      "title": "Pass on the diagonal, use the boards, skate into space",
+      "scorer": "#7",
+      "assists": [],
+      "when": "3rd period, 0:29 left",
+      "video": "videos/2026-12-20_SKN_Valley_Goal_5.mp4",
+      "keyMoment": null,
+      "concepts": [
+        "Passing and Receiving",
+        "Creating Passing Lanes",
+        "Moving Without the Puck",
+        "Transition",
+        "Shooting and Scoring"
+      ],
+      "breakdown": "This is exactly what we talked about before the game. We move the puck on the diagonal. The tape-to-tape pass isn't there, so the puck goes off the boards into open space, and #7 skates to it. Because #7 is already skating hard toward the puck, he has momentum and gets position on a defender who isn't ready for it, then finishes the play.",
+      "didWell": [
+        "We pass on the diagonal, which is harder for defenders to read and cut off.",
+        "When the tape-to-tape pass isn't there, we use the boards to put the puck into open space instead of forcing it.",
+        "#7 skates hard into space to get to the puck. His speed lets him win position on the defender.",
+        "#7 finishes the play. Great job, boys!"
+      ],
+      "think": [
+        {
+          "q": "The tape-to-tape pass isn't open. Why is bouncing it off the boards into space a good choice?",
+          "a": "The boards can get the puck past a defender's stick. If your teammate is already skating into that space, he gets there first with speed, and the defender has to turn and chase."
+        },
+        {
+          "q": "Why did #7 get position on the defender?",
+          "a": "He was already moving hard toward the open space, so he had momentum. The defender was standing still and wasn't ready for it."
+        }
+      ],
+      "takeaway": "Pass on the diagonal. No tape-to-tape? Use the boards to open space, and skate hard to it.",
+      "learn": [],
+      "system": null,
+      "onIce": [
+        "#7",
+        "#71",
+        "#19",
+        "#52",
+        "#18"
+      ]
     }
   ]
 }
