@@ -137,7 +137,11 @@
       "time": "09:15",
       "opponent": "Skaneateles Selects",
       "event": "NYSAHA",
-      "result": "Skaneateles 9, Valley 5"
+      "result": "Skaneateles 9, Valley 5",
+      "fullGame": {
+        "url": "https://benchiq.hockey/gf/627e0e5213434c3697131244739c1068",
+        "source": "BenchIQ"
+      }
     }
   ],
   "clips": [
