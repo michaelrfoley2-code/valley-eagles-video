@@ -1856,6 +1856,62 @@
       }
     },
     {
+      "id": "20261220-skn-val-1",
+      "game": "2026-12-20-skn",
+      "type": "for",
+      "order": 1,
+      "status": "approved",
+      "title": "Recover, then a patient 2-on-1: wait for the D to bite",
+      "scorer": "#72",
+      "assists": [
+        "#13"
+      ],
+      "when": "1st period, 8:29 left",
+      "video": "videos/2026-12-20_SKN_Valley_Goal_1.mp4",
+      "keyMoment": null,
+      "concepts": [
+        "Transition",
+        "Puck Protection",
+        "Zone Entries",
+        "Passing and Receiving",
+        "Net-Front Presence",
+        "Shooting and Scoring"
+      ],
+      "breakdown": "At the start, we throw the puck away twice at the blue line and Skaneateles takes it. But we recover and go back the other way on a 2-on-1. #13 carries and waits until the defenseman commits, then dishes it to #72 driving the net, and #72 finishes.",
+      "didWell": [
+        "We recover after giving the puck away and turn it into a rush.",
+        "#13 is patient on the 2-on-1. He waits for the defenseman to bite before passing.",
+        "#72 drives the net as the second attacker and is ready for the pass.",
+        "A good finish by #72."
+      ],
+      "think": [
+        {
+          "q": "On a 2-on-1, why does the puck carrier wait before passing?",
+          "a": "He wants the defenseman to commit to him. Once the D bites, the passing lane to the net driver opens, and the pass is much harder to stop."
+        },
+        {
+          "q": "What's the net driver's job on a 2-on-1?",
+          "a": "Skate hard to the net with your stick on the ice, ready for the pass. If the D takes you, the carrier shoots; if the D takes the carrier, you get the puck."
+        }
+      ],
+      "takeaway": "Keep the puck at the blue line. On a 2-on-1: carrier waits for the D to bite, net driver keeps his stick on the ice.",
+      "learn": [
+        "At the blue line, don't throw the puck away. Protect it, make a short pass, or get it deep. Giving it away twice gives them chances."
+      ],
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Rule 5: Win it → attack.",
+        "note": "Win It → Head Up → Attack. After the turnover, we win it back and transition fast, and a defenseman can join as the net driver. On the rush, one player always drives the net."
+      },
+      "onIce": [
+        "#72",
+        "#13",
+        "#96",
+        "#3",
+        "#73"
+      ]
+    },
+    {
       "id": "20261220-skn-2",
       "game": "2026-12-20-skn",
       "type": "against",
