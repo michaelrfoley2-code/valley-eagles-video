@@ -130,6 +130,14 @@
         "url": "https://benchiq.hockey/gf/6b2c3a6acb884b31b18c0960228d70b0",
         "source": "BenchIQ"
       }
+    },
+    {
+      "id": "2026-12-20-skn",
+      "date": "2026-12-20",
+      "time": "09:15",
+      "opponent": "Skaneateles Selects",
+      "event": "NYSAHA",
+      "result": "Skaneateles 9, Valley 5"
     }
   ],
   "clips": [
