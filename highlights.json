@@ -1956,6 +1956,60 @@
       "goalieCorner": null
     },
     {
+      "id": "20261220-skn-3",
+      "game": "2026-12-20-skn",
+      "type": "against",
+      "order": 3,
+      "status": "approved",
+      "title": "Learning moment: know your faceoff job, and get between your man and the puck",
+      "video": "videos/2026-12-20_SKN_Goal_3.mp4",
+      "when": "1st period, 5:46 left",
+      "keyMoment": null,
+      "concepts": [
+        "Defensive Zone Play",
+        "Net-Front Presence",
+        "Communication",
+        "Teamwork",
+        "Goaltending"
+      ],
+      "breakdown": "It's a faceoff in our end. We lose the draw and the puck gets stuck in our feet. Our winger skates by and pokes at it, but that doesn't help, and Skaneateles gets a shot on net. Their winger then sneaks around the back side of the defenseman who was supposed to tie him up. Our goalie makes another save, but there are at least seven whacks at the puck in front before it goes in. We stand beside their player and watch instead of getting between him and the puck.",
+      "didWell": [
+        "Our goalie keeps making saves and battling through a long scramble in front.",
+        "Our players get to the front of the net. Now we have to do our jobs once we're there."
+      ],
+      "think": [
+        {
+          "q": "On a D-zone faceoff, what is the inside winger's job?",
+          "a": "Streak to the shooting lane of their board-side defenseman, so if they win the draw back to the point, you're there to block or take away the shot."
+        },
+        {
+          "q": "Their player is fighting for a loose puck in front of our net. Where should you be?",
+          "a": "Between him and the puck, and between him and our net, with his stick tied up. Standing beside him and poking lets him keep whacking at it."
+        }
+      ],
+      "takeaway": "Know your job on every D-zone faceoff, and in front: body between your man and the puck, stick tied up.",
+      "learn": [
+        "D-zone faceoff jobs: the center wins it clean and ties up his man. The inside winger streaks to the shooting lane of the board-side D.",
+        "Net-front D: tie up your man, stay on the defensive side of him (between him and our net), and tie up his stick if he becomes a threat.",
+        "When the puck is loose in front, get between your man and the puck. Standing beside him and poking at it doesn't stop him.",
+        "Everyone has a job on a faceoff. If each player does his, we win the puck or at least take away the chance."
+      ],
+      "system": {
+        "name": "Trench D-Zone",
+        "rule": "Net Man: protect the house. Rule 1: Protect the middle.",
+        "note": "The Net Man takes away the most dangerous player and stays on the defensive side of him. On the draw, our faceoff card's idea applies in our end too: everyone engages their man, center ties up, wingers take lanes. Five players, one unit."
+      },
+      "goalieCorner": {
+        "read": "Off a lost faceoff with bodies everywhere, expect a shot and then traffic and whacks in tight.",
+        "concept": "In a long scramble, stay compact, find the puck, and cover it the moment you can. Every whistle you get ends their chance.",
+        "question": {
+          "q": "The puck is loose at your feet and players keep whacking at it. What are you trying to do?",
+          "a": "Stay compact so nothing slips through, find the puck, and smother it to get the whistle. Call for your D to tie up the sticks."
+        },
+        "take": "Find it, stay compact, cover it."
+      }
+    },
+    {
       "id": "20261220-skn-val-5",
       "game": "2026-12-20-skn",
       "type": "for",
