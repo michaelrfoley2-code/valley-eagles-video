@@ -1799,6 +1799,61 @@
         },
         "take": "Find it through traffic, set, compact for the tip."
       }
+    },
+    {
+      "id": "20261220-skn-1",
+      "game": "2026-12-20-skn",
+      "type": "against",
+      "order": 1,
+      "status": "approved",
+      "title": "Learning moment: manage the puck, then everyone does their job in front",
+      "video": "videos/2026-12-20_SKN_Goal_1.mp4",
+      "when": "1st period, 14:19 left",
+      "keyMoment": null,
+      "concepts": [
+        "Offensive Zone Play",
+        "Transition",
+        "Backchecking",
+        "Defensive Zone Play",
+        "Net-Front Presence",
+        "Communication"
+      ],
+      "breakdown": "We mishandle the puck in their zone, and Skaneateles goes the other way on a quick rush. Our goalie makes the save to bail us out. Then a Skaneateles player stands in front of our net for six seconds without anyone touching him, because every one of our players is watching the puck. He gets the puck and scores.",
+      "didWell": [
+        "Our goalie makes a big save on the rush to give us a second chance.",
+        "Our players get back into our zone after the turnover."
+      ],
+      "think": [
+        {
+          "q": "Our goalie made the first save. Why did they still score?",
+          "a": "Everyone watched the puck and nobody took the player in front. He had six seconds alone to wait for the puck. Our goalie gave us a second chance; we have to help him by taking the man in front."
+        },
+        {
+          "q": "What should you do with the puck in their zone when you don't have a good play?",
+          "a": "Keep it simple: put it deep or keep it on the wall where it's safe. Losing it in the middle gives them a quick rush the other way."
+        }
+      ],
+      "takeaway": "Take care of the puck in their zone, and in our zone: eyes off the puck long enough to find your man in front.",
+      "learn": [
+        "Manage the puck in their zone. If you can't make a play, get it deep or keep it on the wall. A mishandled puck turns into a rush against.",
+        "Don't puck watch. Every player has a job: find your man, especially the one in front of our net.",
+        "Six seconds is a long time. If a player is standing in front of our net, someone has to tie him up right away.",
+        "Talk: call out the man in front so he never gets left alone."
+      ],
+      "system": {
+        "name": "Backchecking",
+        "rule": "Count → Scan → Communicate → Match up. Don't puck watch, find your man.",
+        "note": "After a turnover, count heads, scan for the dangerous players, talk, and match up. The Trench D-Zone's Net Man protects the house, but that only works if everyone else has a man too. In their zone, Two go, three hold keeps someone high if we lose it."
+      },
+      "goalieCorner": {
+        "read": "After you make the first save on a rush, the play isn't over. Find the puck and find the player standing in front of you.",
+        "concept": "Recover after the first save: get square to the puck again, know where the net-front player is, and call him out to your teammates.",
+        "question": {
+          "q": "You just stopped a rush, and an opponent is standing at the top of your crease. What's next?",
+          "a": "Get set again, square to the puck, and yell so a teammate ties him up. If the puck is loose near you, cover it and get the whistle."
+        },
+        "take": "Save, recover, call the man in front."
+      }
     }
   ]
 }
