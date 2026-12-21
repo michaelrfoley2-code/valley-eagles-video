@@ -1856,6 +1856,50 @@
       }
     },
     {
+      "id": "20261220-skn-2",
+      "game": "2026-12-20-skn",
+      "type": "against",
+      "order": 2,
+      "status": "approved",
+      "title": "Learning moment: handle the bouncing puck, and weak-side D cheats back",
+      "video": "videos/2026-12-20_SKN_Goal_2.mp4",
+      "when": "1st period, 12:27 left",
+      "keyMoment": null,
+      "concepts": [
+        "Puck Protection",
+        "Gap Control",
+        "Transition",
+        "Backchecking",
+        "Teamwork"
+      ],
+      "breakdown": "This one starts with a bad bounce and no puck luck. The puck bounces past us, Skaneateles is off to the races going the other way, and the puck trickles in. We can't control a bounce, but we can control how we handle a bouncing puck and how we prepare for one.",
+      "didWell": [
+        "Our players keep working to get back after the bad bounce."
+      ],
+      "think": [
+        {
+          "q": "The puck is bouncing toward you. Why use your feet or body instead of just your stick?",
+          "a": "A bouncing puck can jump right over your stick. Your skates and body are bigger, so they're more likely to stop it and keep it in front of you."
+        },
+        {
+          "q": "Why should the weak-side D cheat back when the puck is bouncing?",
+          "a": "A bouncing puck is hard to control, so a turnover is more likely. Being a few strides back means you're already in position if they get it and go the other way."
+        }
+      ],
+      "takeaway": "Bouncing puck: block it with your feet or body. Weak-side D: see it coming and cheat back.",
+      "learn": [
+        "When the puck is bouncing, use your feet or body to block it and settle it. Don't just reach with your stick.",
+        "Weak-side D: when you see a bouncing puck, anticipate trouble and cheat back a few strides, so you're ready if it gets past us.",
+        "Expect the unexpected. A bouncing puck means a possible turnover, so the players away from the puck get ready to defend."
+      ],
+      "system": {
+        "name": "2-3 Neutral Zone Forecheck",
+        "rule": "Weak-side D plays a little softer: be first back, and watch the weak side.",
+        "note": "On our NZ card, the weak-side D plays a little softer and has to be ready to be the first one back. A bouncing puck is exactly the time to read that early and drop back a few strides."
+      },
+      "goalieCorner": null
+    },
+    {
       "id": "20261220-skn-val-5",
       "game": "2026-12-20-skn",
       "type": "for",
