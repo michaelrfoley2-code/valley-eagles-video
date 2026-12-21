@@ -2055,6 +2055,54 @@
         "#52",
         "#18"
       ]
+    },
+    {
+      "id": "20261220-skn-5",
+      "game": "2026-12-20-skn",
+      "type": "against",
+      "order": 5,
+      "status": "approved",
+      "title": "Learning moment: attack with speed, backcheck hard, curl and angle",
+      "video": "videos/2026-12-20_SKN_Goal_5.mp4",
+      "when": "2nd period, 0:16 left",
+      "keyMoment": null,
+      "concepts": [
+        "Zone Entries",
+        "Transition",
+        "Backchecking",
+        "Angling",
+        "Gap Control",
+        "Defensive Zone Play"
+      ],
+      "breakdown": "Our D does a good job chipping the puck off the wall, and our forward takes it into their zone. Then we try to get too cute with a move instead of using our speed to drive at the defender, and Skaneateles takes it the other way. Our backchecker is going at half speed. Our winger who just came on skates straight at the puck carrier and swings his stick and misses. Our D tries to block the shot, and our other D who just came on watches, then takes the body instead of the puck. The puck ends up in the back of the net with 16 seconds left in the 2nd.",
+      "didWell": [
+        "Our D makes a smart play chipping the puck off the wall to get it out.",
+        "Our forward carries the puck into their zone."
+      ],
+      "think": [
+        {
+          "q": "Why is driving at the defender with speed better than trying a fancy move?",
+          "a": "Speed backs the defender up and makes him react. A move at slow speed gives him time to take the puck, and then they're going the other way."
+        },
+        {
+          "q": "Why curl and angle instead of skating straight at the puck carrier?",
+          "a": "Skating straight at him and swinging gives you one chance. If you miss, he's past you. Curling with him and angling to the wall keeps you between him and the net and pushes him where you want."
+        }
+      ],
+      "takeaway": "Attack with speed. On the way back: full-speed backcheck, curl and angle to the wall, and play the puck.",
+      "learn": [
+        "On the attack, use your speed and drive at the defender. Trying to get too cute with a move often gives the puck away.",
+        "Backcheck at full speed, all the way until you're goal-side of your man.",
+        "Don't skate straight at the puck carrier and swing. Curl with him and angle him to the wall.",
+        "D: play the puck first. Taking the body while the puck goes by doesn't stop the shot.",
+        "Coming on during a change? Read the play right away and find your job."
+      ],
+      "system": {
+        "name": "Backchecking",
+        "rule": "Skate until goal-side. Strong-side D: tight gap, force the attacker outside the dots.",
+        "note": "Count → Scan → Communicate → Match up, at full speed. Backcheckers skate until they're goal-side; the strong-side D keeps a tight gap and forces the puck carrier wide. Angling to the wall, not swinging, is how we take the puck."
+      },
+      "goalieCorner": null
     }
   ]
 }
